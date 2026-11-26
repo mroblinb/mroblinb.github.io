@@ -1,583 +1,556 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marco Roblin Bianchi | Portfolio</title>
-    <meta name="description" content="Portfolio de Marco Roblin Bianchi, estudiante de Administración de Sistemas Informáticos en Red (ASIR).">
-    <meta name="theme-color" content="#0d0d0d">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marco Roblin Bianchi | Portfolio</title>
+  <meta name="description" content="Portfolio de Marco Roblin Bianchi, estudiante de Administración de Sistemas Informáticos en Red (ASIR).">
+  <meta name="theme-color" content="#0d0d0d">
 
-    <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, X, Discord...) -->
-    <link rel="canonical" href="https://mroblinb.github.io/">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="es_ES">
-    <meta property="og:site_name" content="Marco Roblin Bianchi">
-    <meta property="og:url" content="https://mroblinb.github.io/">
-    <meta property="og:title" content="Marco Roblin Bianchi | Portfolio">
-    <meta property="og:description" content="Estudiante de Administración de Sistemas Informáticos en Red (ASIR). Redes, sistemas, bases de datos y desarrollo web.">
-    <meta property="og:image" content="https://mroblinb.github.io/img/og-image.jpg?v=2">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Marco Roblin Bianchi, portfolio de ASIR">
-    <meta name="twitter:card" content="summary_large_image">
+  <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, X, Discord...) -->
+  <link rel="canonical" href="https://mroblinb.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Marco Roblin Bianchi">
+  <meta property="og:url" content="https://mroblinb.github.io/">
+  <meta property="og:title" content="Marco Roblin Bianchi | Portfolio">
+  <meta property="og:description" content="Estudiante de Administración de Sistemas Informáticos en Red (ASIR). Redes, sistemas, bases de datos y desarrollo web.">
+  <meta property="og:image" content="https://mroblinb.github.io/img/og-image.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marco Roblin Bianchi, portfolio de ASIR">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Icono de la pestaña -->
-    <link rel="icon" href="favicon.ico" sizes="32x32">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Special+Elite&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Número de versión (?v=6): súbelo (v=7, v=8...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
-    <link rel="stylesheet" href="css/style.css?v=6">
+  <!-- Icono de la pestaña -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Número de versión (?v=7): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
+  <link rel="stylesheet" href="css/style.css?v=7">
 
   <!-- Activa las animaciones solo si JavaScript funciona -->
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <!-- Efecto "grano de película" -->
-  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#sobre-mi">Saltar al contenido</a>
 
-  <!-- ============ NAVEGACIÓN ============ -->
-  <header class="nav" id="nav">
-    <a href="#inicio" class="nav__logo" aria-label="Ir al inicio">MRB</a>
+  <!-- ===================================================== -->
+  <!-- PORTADA                                               -->
+  <!-- ===================================================== -->
+  <header class="hero" id="inicio">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__slab"></div>
+      <div class="hero__shard hero__shard--1"></div>
+      <div class="hero__shard hero__shard--2"></div>
+      <svg class="hero__star" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg>
+    </div>
 
-    <nav class="nav__links" id="navLinks" aria-label="Principal">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#skills">Skills</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#formacion">Formación</a>
-      <a href="#cursos">Cursos</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#idiomas">Idiomas</a>
-      <a href="#contacto">Contacto</a>
+    <div class="hero__top">
+      <a class="logo" href="#inicio" aria-label="Inicio">M<b>R</b>B</a>
+      <div class="clock" aria-hidden="true">
+        <div class="clock__time" id="clockTime">00:00</div>
+        <div class="clock__date"><span class="tag" id="clockDate">--/-- ---</span></div>
+      </div>
+    </div>
+
+    <div class="hero__main">
+      <span class="tag tag--red hero__eyebrow">Portfolio · Madrid</span>
+      <h1 class="name">
+        <span class="name__word name__word--1">Marco</span>
+        <span class="name__word name__word--2">Roblin</span>
+        <span class="name__word name__word--3">Bianchi</span>
+      </h1>
+      <p class="tagline">
+        <strong>Estudiante de ASIR</strong>
+        <span>Administración de Sistemas Informáticos en Red · Redes, sistemas, bases de datos y desarrollo web</span>
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--white" href="#portfolio">Ver proyectos</a>
+        <a class="btn btn--dark" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">Descargar CV</a>
+      </div>
+    </div>
+
+    <!-- Menú principal estilo Persona 5 (ratón o flechas ↑ ↓ y Enter) -->
+    <nav class="menu" id="menu" aria-label="Secciones">
+      <a class="menu__item" style="--i:0" href="#sobre-mi">Sobre mí <small>01</small></a>
+      <a class="menu__item" style="--i:1" href="#skills">Skills <small>02</small></a>
+      <a class="menu__item" style="--i:2" href="#experiencia">Experiencia <small>03</small></a>
+      <a class="menu__item" style="--i:3" href="#formacion">Formación <small>04</small></a>
+      <a class="menu__item" style="--i:4" href="#cursos">Cursos <small>05</small></a>
+      <a class="menu__item" style="--i:5" href="#portfolio">Proyectos <small>06</small></a>
+      <a class="menu__item" style="--i:6" href="#idiomas">Idiomas <small>07</small></a>
+      <a class="menu__item" style="--i:7" href="#contacto">Contacto <small>08</small></a>
     </nav>
 
-    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span>
-    </button>
+    <div class="hints" aria-hidden="true">
+      <span class="hint"><span class="key">↑</span><span class="key">↓</span> Elegir</span>
+      <span class="hint"><span class="key">Enter</span> Confirmar</span>
+    </div>
   </header>
+
+  <!-- Banda de skills en movimiento -->
+  <div class="band" aria-hidden="true">
+    <div class="band__track" id="bandTrack"></div>
+  </div>
 
   <main>
 
-    <!-- ============ INICIO ============ -->
-    <section class="hero" id="inicio">
-      <div class="hero__inner">
-        <p class="eyebrow reveal" style="--d:.1s">Portfolio · Madrid</p>
-        <h1 class="hero__title">
-          <span class="reveal" style="--d:.2s">Marco</span>
-          <span class="reveal" style="--d:.35s">Roblin</span>
-          <span class="reveal" style="--d:.5s">Bianchi</span>
-        </h1>
-        <p class="hero__subtitle reveal" style="--d:.7s">
-          Estudiante de Administración de Sistemas Informáticos en Red (ASIR)
-        </p>
-        <div class="hero__actions reveal" style="--d:.85s">
-          <a class="btn btn--solid" href="#portfolio">Ver proyectos</a>
-          <a class="btn" href="#contacto">Contacto</a>
-        </div>
-      </div>
-      <a href="#sobre-mi" class="hero__scroll" aria-label="Bajar a la siguiente sección">
-        <span>Scroll</span>
-        <i></i>
-      </a>
-    </section>
-
-    <!-- ============ SOBRE MÍ ============ -->
+    <!-- ===================================================== -->
+    <!-- 01 · SOBRE MÍ                                         -->
+    <!-- ===================================================== -->
     <section class="section" id="sobre-mi">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">01</span>
-          <h2>Sobre mí</h2>
-        </header>
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">01</span>
+        <h2 class="section__title">Sobre mí</h2>
+        <span class="section__ghost" aria-hidden="true">01</span>
+      </header>
 
-        <div class="about">
-          <figure class="about__photo reveal" style="--d:.1s">
-            <div class="about__initials" aria-hidden="true">MR</div>
+      <div class="about">
+        <figure class="dossier reveal">
+          <span class="tag dossier__label">Expediente</span>
+          <div class="dossier__photo">
             <img src="img/foto.jpg" alt="Foto de Marco Roblin Bianchi" onerror="this.remove()">
-          </figure>
+          </div>
+          <figcaption class="dossier__caption">
+            <strong>Marco Roblin Bianchi</strong>
+            <span>ASIR · Madrid</span>
+          </figcaption>
+        </figure>
 
-          <div class="about__text">
-            <p class="lead reveal" style="--d:.15s">
-              Estudiante de Administración de Sistemas Informáticos en Red (ASIR).
-            </p>
-            <p class="reveal" style="--d:.25s">
-              Persona aplicada y responsable, con ganas de aprender y mejorar.
-              Me adapto bien a entornos de trabajo nuevos y tengo un buen desempeño en equipo
-              gracias a mis experiencias prácticas.
-            </p>
-            <p class="reveal" style="--d:.35s">
-              Me interesan las redes y su administración, las bases de datos y el desarrollo web, y utilizo este portfolio para mostrar lo que voy aprendiendo y construyendo.
-            </p>
+        <div class="panel about__text reveal">
+          <p class="lead">Estudiante de Administración de Sistemas Informáticos en Red (ASIR).</p>
+          <p>
+            Persona aplicada y responsable, con ganas de aprender y mejorar.
+            Me adapto bien a entornos de trabajo nuevos y tengo un buen desempeño en equipo
+            gracias a mis experiencias prácticas.
+          </p>
+          <p>
+            Me interesan las redes y su administración, las bases de datos y el desarrollo web,
+            y utilizo este portfolio para mostrar lo que voy aprendiendo y construyendo.
+          </p>
 
-            <!-- Botón para descargar el CV: guarda el PDF en cv/CV-Marco-Roblin-Bianchi.pdf -->
-            <div class="about__cta reveal" style="--d:.45s">
-              <a class="btn btn--solid btn--cv" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">
-                <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v10M3.5 7 8 11.5 12.5 7M2 15h12"/></svg>
-                Descargar CV
-              </a>
-              <span class="about__cta-note">PDF · Actualizado 2026</span>
-            </div>
+          <!-- Botón para descargar el CV: el PDF está en cv/CV-Marco-Roblin-Bianchi.pdf -->
+          <div class="about__cta">
+            <a class="btn btn--white" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">
+              <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v10M3.5 7 8 11.5 12.5 7M2 15h12"/></svg>
+              Descargar CV
+            </a>
+            <span class="about__note">PDF · Actualizado 2026</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ SKILLS  ============ -->
+    <!-- ===================================================== -->
+    <!-- 02 · SKILLS (estadísticas)                            -->
+    <!-- Las áreas, sus skills y su rango están en js/main.js  -->
+    <!-- (busca "AREAS")                                       -->
+    <!-- ===================================================== -->
     <section class="section" id="skills">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">02</span>
-          <h2>Skills</h2>
-        </header>
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">02</span>
+        <h2 class="section__title">Skills</h2>
+        <span class="section__ghost" aria-hidden="true">02</span>
+      </header>
 
-        <div class="skills">
-
-          <article class="card reveal" style="--d:.05s">
-            <h3>Redes</h3>
-            <ul class="tags">
-              <li>Cisco Packet Tracer</li>
-              <li>Configuración de red</li>
-              <li>DNS</li>
-              <li>TFTP</li>
-              <li>DHCP</li>
-              <li>IPv4 / IPv6</li>
-              <li>Enrutamiento estático</li>
-              <li>RIP</li>
-              <li>EIGRP</li>
-              <li>OSPF</li>
-              <li>SSH</li>
-              <li>ACL</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.12s">
-            <h3>Sistemas</h3>
-            <ul class="tags">
-              <li>Microsoft Windows</li>
-              <li>Linux</li>
-              <li>Administración de servidores</li>
-              <li>Instalación de hardware y software</li>
-              <li>Oracle VirtualBox</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.19s">
-            <h3>Desarrollo web</h3>
-            <ul class="tags">
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-              <li>XML</li>
-              <li>Visual Studio Code</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.26s">
-            <h3>Desarrollo de software</h3>
-            <ul class="tags">
-              <li>Python</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.33s">
-            <h3>Bases de datos</h3>
-            <ul class="tags">
-              <li>MySQL</li>
-              <li>Oracle</li>
-              <li>Diseño entidad-relación</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.4s">
-            <h3>Contenedores</h3>
-            <ul class="tags">
-              <li>Docker</li>
-              <li>Administración de imágenes</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.4s">
-            <h3>Ciberseguridad</h3>
-            <ul class="tags">
-              <li>Firewall</li>
-              <li>Seguridad en red</li>
-              <li>VPN</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.4s">
-            <h3>Sostenibilidad aplicada al sistema productivo</h3>
-            <ul class="tags">
-              <li>ODS</li>
-              <li>Agenda 2030</li>
-              <li>ASG</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.4s">
-            <h3>Otras Skills</h3>
-            <ul class="tags">
-              <li>Canva</li>
-              <li>Notion</li>
-              <li>GitHub</li>
-              <li>IA</li>
-            </ul>
-          </article>
-
+      <div class="stats reveal" id="stats">
+        <span class="tag stats__label">Estadísticas</span>
+        <svg class="radar" id="radar" viewBox="-95 -25 590 450" role="img" aria-label="Gráfico de nivel por área"></svg>
+        <div class="stats__side">
+          <div class="statlist" id="statlist" role="tablist" aria-label="Áreas"></div>
+          <div class="detail" id="detail" aria-live="polite">
+            <h3 class="detail__title" id="detailTitle"></h3>
+            <ul class="chips" id="detailChips"></ul>
+          </div>
         </div>
+      </div>
+
+      <!-- Otras skills (fuera del gráfico) -->
+      <div class="extras">
+        <article class="mini reveal">
+          <h3 class="mini__title">Sostenibilidad aplicada al sistema productivo</h3>
+          <ul class="chips chips--static">
+            <li class="chip">ODS</li>
+            <li class="chip">Agenda 2030</li>
+            <li class="chip">ASG</li>
+          </ul>
+        </article>
+        <article class="mini reveal">
+          <h3 class="mini__title">Otras skills</h3>
+          <ul class="chips chips--static">
+            <li class="chip">Canva</li>
+            <li class="chip">Notion</li>
+            <li class="chip">GitHub</li>
+            <li class="chip">IA</li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <!-- ============ EXPERIENCIA LABORAL ============ -->
+    <!-- ===================================================== -->
+    <!-- 03 · EXPERIENCIA LABORAL                              -->
+    <!-- ===================================================== -->
     <section class="section" id="experiencia">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">03</span>
-          <h2>Experiencia laboral</h2>
-        </header>
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">03</span>
+        <h2 class="section__title">Experiencia</h2>
+        <span class="section__ghost" aria-hidden="true">03</span>
+      </header>
 
-        <div class="rows">
+      <div class="timeline">
+        <article class="entry reveal">
+          <span class="tag entry__date">Junio 2026 – Agosto 2026</span>
+          <div class="entry__body">
+            <h3 class="entry__title">Recepcionista de hotel</h3>
+            <p class="entry__org">Jamax Ibiza SL</p>
+            <ul class="list">
+              <li>Atención a las necesidades del cliente</li>
+              <li>Atención al cliente</li>
+              <li>Reserva de servicios</li>
+              <li>Administración de alojamiento</li>
+            </ul>
+          </div>
+        </article>
 
-          <article class="row reveal">
-            <p class="row__meta">Junio 2026 - Agosto 2026</p>
-            <div class="row__body">
-              <h3>Recepcionista de hotel</h3>
-              <p class="row__org">Jamax Ibiza SL</p>
-              <ul class="list">
-                <li>Atención a las necesidades del cliente</li>
-                <li>Atención al cliente</li>
-                <li>Reserva de servicios</li>
-                <li>Administración de alojamiento</li>
-              </ul>
-            </div>
-          </article>
+        <article class="entry reveal">
+          <span class="tag entry__date">Junio 2023 – Septiembre 2023</span>
+          <div class="entry__body">
+            <h3 class="entry__title">Asistente personal</h3>
+            <p class="entry__org">Ibiza Exclu SL</p>
+            <ul class="list">
+              <li>Atención a las necesidades del cliente</li>
+              <li>Atención al cliente</li>
+              <li>Reserva de servicios</li>
+            </ul>
+          </div>
+        </article>
 
-          <article class="row reveal">
-            <p class="row__meta">Junio 2023 - Septiembre 2023</p>
-            <div class="row__body">
-              <h3>Asistente personal</h3>
-              <p class="row__org">Ibiza Exclu SL</p>
-              <ul class="list">
-                <li>Atención a las necesidades del cliente</li>
-                <li>Atención al cliente</li>
-                <li>Reserva de servicios</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="row reveal">
-            <p class="row__meta">Junio 2022 - Septiembre 2022</p>
-            <div class="row__body">
-              <h3>Bartender</h3>
-              <p class="row__org">CBbC Group</p>
-              <ul class="list">
-                <li>Preparación del servicio</li>
-                <li>Atención a clientes</li>
-                <li>Elaboración de productos</li>
-                <li>Gestión de productos en almacén</li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
+        <article class="entry reveal">
+          <span class="tag entry__date">Junio 2022 – Septiembre 2022</span>
+          <div class="entry__body">
+            <h3 class="entry__title">Bartender</h3>
+            <p class="entry__org">CBbC Group</p>
+            <ul class="list">
+              <li>Preparación del servicio</li>
+              <li>Atención a clientes</li>
+              <li>Elaboración de productos</li>
+              <li>Gestión de productos en almacén</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ============ FORMACIÓN ACADÉMICA ============ -->
+    <!-- ===================================================== -->
+    <!-- 04 · FORMACIÓN ACADÉMICA                              -->
+    <!-- ===================================================== -->
     <section class="section" id="formacion">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">04</span>
-          <h2>Formación académica</h2>
-        </header>
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">04</span>
+        <h2 class="section__title">Formación</h2>
+        <span class="section__ghost" aria-hidden="true">04</span>
+      </header>
 
-        <div class="rows">
-          <article class="row reveal">
-            <p class="row__meta">Septiembre 2025 - Actualidad</p>
-            <div class="row__body">
-              <h3>Grado Superior en Administración de Sistemas Informáticos en Red</h3>
-              <p class="row__org">Digitech</p>
-            </div>
-          </article>
+      <div class="timeline">
+        <article class="entry reveal">
+          <span class="tag entry__date">Septiembre 2025 – Actualidad</span>
+          <div class="entry__body">
+            <h3 class="entry__title">Grado Superior en Administración de Sistemas Informáticos en Red</h3>
+            <p class="entry__org">Digitech</p>
+          </div>
+        </article>
 
-          <article class="row reveal">
-            <p class="row__meta">Septiembre 2020 - Junio 2022</p>
-            <div class="row__body">
-              <h3>Bachillerato Científico</h3>
-              <p class="row__org">IES SaSerra</p>
-            </div>
-          </article>
-        </div>
+        <article class="entry reveal">
+          <span class="tag entry__date">Septiembre 2020 – Junio 2022</span>
+          <div class="entry__body">
+            <h3 class="entry__title">Bachillerato Científico</h3>
+            <p class="entry__org">IES SaSerra</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ============ CURSOS Y ACREDITACIONES ============ -->
+    <!-- ===================================================== -->
+    <!-- 05 · CURSOS Y ACREDITACIONES                          -->
+    <!-- ===================================================== -->
     <section class="section" id="cursos">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">05</span>
-          <h2>Cursos y acreditaciones</h2>
-        </header>
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">05</span>
+        <h2 class="section__title">Cursos y acreditaciones</h2>
+        <span class="section__ghost" aria-hidden="true">05</span>
+      </header>
 
-        <div class="courses">
+      <div class="courses">
+        <article class="card card--featured reveal">
+          <span class="tag tag--red card__label">ASTI Talent&amp;Tech Foundation</span>
+          <h3 class="card__title">ASTI Robotics Challenge</h3>
+          <ul class="list"><li>Finalista 2026</li></ul>
+          <span class="stamp" aria-hidden="true">Finalista</span>
+        </article>
 
-          <article class="card reveal" style="--d:.05s">
-            <p class="card__label">ASTI Talent&amp;Tech Foundation</p>
-            <h3>ASTI Robotic Challenge</h3>
-            <ul class="list">
-              <li>Finalista 2026</li>
-            </ul>
-          </article>
+        <article class="card reveal">
+          <span class="tag tag--red card__label">Cisco Networking Academy</span>
+          <h3 class="card__title">Redes (CCNA)</h3>
+          <ul class="list">
+            <li>CCNA: Introducción a las redes</li>
+            <li>CCNA: Fundamentos de conmutación, enrutamiento y redes inalámbricas</li>
+            <li>CCNA: Redes Empresariales, Seguridad y Automatización</li>
+          </ul>
+        </article>
 
-          <article class="card reveal" style="--d:.15s">
-            <p class="card__label">Cisco Networking Academy</p>
-            <h3>Certificaciones Redes (CCNA)</h3>
-            <ul class="list">
-              <li>CCNA: Introducción a las redes</li>
-              <li>CCNA: Fundamentos de conmutación, enrutamiento y redes inalámbricas</li>
-              <li>CCNA: Redes Empresariales, Seguridad y Automatización</li>
-            </ul>
-          </article>
+        <article class="card reveal">
+          <span class="tag tag--red card__label">Cisco Networking Academy</span>
+          <h3 class="card__title">Ciberseguridad</h3>
+          <ul class="list">
+            <li>Introducción a Ciberseguridad</li>
+            <li>Fundamentos de Ciberseguridad</li>
+            <li>Hacker ético</li>
+          </ul>
+        </article>
 
-          <article class="card reveal" style="--d:.25s">
-            <p class="card__label">Cisco Networking Academy</p>
-            <h3>Certificaciones Ciberseguridad</h3>
-            <ul class="list">
-              <li>Introducción a Ciberseguridad</li>
-              <li>Fundamentos de Ciberseguridad</li>
-              <li>Hacker ético</li>
-            </ul>
-          </article>
+        <article class="card reveal">
+          <span class="tag tag--red card__label">Cisco Networking Academy</span>
+          <h3 class="card__title">Programación y desarrollo web</h3>
+          <ul class="list">
+            <li>Fundamentos de Python 1</li>
+            <li>Fundamentos de Python 2</li>
+            <li>JavaScript Essentials 1</li>
+            <li>JavaScript Essentials 2</li>
+            <li>HTML Essentials</li>
+            <li>CSS Essentials</li>
+          </ul>
+        </article>
 
-          <article class="card reveal" style="--d:.35s">
-            <p class="card__label">Cisco Networking Academy</p>
-            <h3>Certificaciones Programación y Desarrollo Web</h3>
-            <ul class="list">
-              <li>Fundamentos de Python 1</li>
-              <li>Fundamentos de Python 2</li>
-              <li>JavaScript Essentials 1</li>
-              <li>JavaScript Essentials 2</li>
-              <li>HTML Essentials</li>
-              <li>CSS Essentials</li>
-            </ul>
-          </article>
+        <article class="card reveal">
+          <span class="tag tag--red card__label">Cisco Networking Academy</span>
+          <h3 class="card__title">Inteligencia artificial y datos</h3>
+          <ul class="list">
+            <li>Introducción a la IA moderna</li>
+            <li>Fundamentos de IA: Bases para comprender la IA</li>
+            <li>Fundamentos de IA: Lenguajes y Visión en la IA</li>
+            <li>Fundamentos de Análisis de Datos</li>
+          </ul>
+        </article>
 
-          <article class="card reveal" style="--d:.45s">
-            <p class="card__label">Cisco Networking Academy</p>
-            <h3>Certificaciones Inteligencia Artificial y Datos</h3>
-            <ul class="list">
-              <li>Introducción a la IA moderna</li>
-              <li>Fundamentos de IA: Bases para comprender la IA</li>
-              <li>Fundamentos de IA: Lenguajes y Visión en la IA</li>
-              <li>Fundamentos de Análisis de Datos</li>
-            </ul>
-          </article>
-
-          <article class="card reveal" style="--d:.55s">
-            <p class="card__label">Cisco Networking Academy</p>
-            <h3>Certificaciones Inglés técnico</h3>
-            <ul class="list">
-              <li>English for IT 1</li>
-              <li>English for IT 2</li>
-            </ul>
-          </article>
-
-        </div>
+        <article class="card reveal">
+          <span class="tag tag--red card__label">Cisco Networking Academy</span>
+          <h3 class="card__title">Inglés técnico</h3>
+          <ul class="list">
+            <li>English for IT 1</li>
+            <li>English for IT 2</li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <!-- ============ PORTFOLIO (PROYECTOS) ============ -->
+    <!-- ===================================================== -->
+    <!-- 06 · PROYECTOS                                        -->
+    <!-- ===================================================== -->
     <section class="section" id="portfolio">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">06</span>
-          <h2>Portfolio</h2>
-        </header>
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">06</span>
+        <h2 class="section__title">Proyectos</h2>
+        <span class="section__ghost" aria-hidden="true">06</span>
+      </header>
 
-        <div class="projects">
+      <div class="projects">
 
-          <article class="project reveal" style="--d:.05s">
-            <div class="project__img project__img--photo">
-              <img src="img/proyecto-asti.jpg" alt="Robot del equipo en el ASTI Robotics Challenge 2026" loading="lazy">
-              <span>01</span>
-            </div>
-            <div class="project__info">
-              <p class="card__label">Finalista 2026</p>
-              <h3>ASTI Robotics Challenge 2026</h3>
-              <p>Finalistas de la 10.ª edición del ASTI Robotics Challenge con un robot de ruedas mecanum diseñado, programado y probado por nuestro equipo: modo automático para 8 pruebas (siguelíneas, sumo, tirabolos...) y control remoto con mando de Xbox por WiFi.</p>
-              <ul class="list">
-                <li>Diseño y organización del trabajo del equipo</li>
-                <li>Presentación del proyecto y pseudocódigo de la programación</li>
-                <li>Investigación de materiales y elaboración del presupuesto</li>
-                <li>Modelo de financiación del proyecto</li>
-              </ul>
-              <ul class="tags tags--small">
-                <li>Arduino</li>
-                <li>Python</li>
-                <li>WiFi</li>
-                <li>UDP</li>
-                <li>Electrónica</li>
-                <li>Robótica</li>
-                <li>Competición</li>
-                <li>Finalista</li>
-              </ul>
+        <article class="project reveal">
+          <div class="project__img">
+            <img src="img/proyecto-asti.jpg" alt="Robot del equipo en el ASTI Robotics Challenge 2026" loading="lazy">
+            <span class="project__num">01</span>
+          </div>
+          <div class="project__info">
+            <span class="tag tag--red">Finalista 2026</span>
+            <h3 class="project__title">ASTI Robotics Challenge 2026</h3>
+            <p>Finalistas de la 10.ª edición del ASTI Robotics Challenge con un robot de ruedas mecanum diseñado, programado y probado por nuestro equipo: modo automático para 8 pruebas (siguelíneas, sumo, tirabolos...) y control remoto con mando de Xbox por WiFi.</p>
+            <ul class="list">
+              <li>Diseño y organización del trabajo del equipo</li>
+              <li>Presentación del proyecto y pseudocódigo de la programación</li>
+              <li>Investigación de materiales y elaboración del presupuesto</li>
+              <li>Modelo de financiación del proyecto</li>
+            </ul>
+            <ul class="chips chips--static chips--small">
+              <li class="chip">Arduino</li>
+              <li class="chip">Python</li>
+              <li class="chip">WiFi</li>
+              <li class="chip">UDP</li>
+              <li class="chip">Electrónica</li>
+              <li class="chip">Robótica</li>
+              <li class="chip">Competición</li>
+              <li class="chip">Finalista</li>
+            </ul>
+            <div class="project__links">
               <a class="link" href="https://github.com/mroblinb/ASTI-Robotic-Challenge-2026" target="_blank" rel="noopener">Ver en GitHub →</a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="project reveal" style="--d:.15s">
-            <div class="project__img project__img--photo">
-              <img src="img/proyecto-twojeys.jpg" alt="Página de inicio de la web no oficial de TwoJeys" loading="lazy">
-              <span>02</span>
+        <article class="project reveal">
+          <div class="project__img">
+            <img src="img/proyecto-twojeys.jpg" alt="Página de inicio de la web no oficial de TwoJeys" loading="lazy">
+            <span class="project__num">02</span>
+          </div>
+          <div class="project__info">
+            <span class="tag tag--red">Lenguajes de Marcas</span>
+            <h3 class="project__title">TwoJeys · Web no oficial</h3>
+            <p>Recreación de la tienda online de la marca TwoJeys, hecha a mano con HTML, CSS y JavaScript como trabajo final del módulo: 44 páginas con catálogo, colecciones, fichas de producto y carrito.</p>
+            <ul class="list">
+              <li>Mega menú desplegable hecho solo con CSS</li>
+              <li>Carrito con cantidad y precio dinámicos</li>
+              <li>Formulario de contacto con validación en JavaScript</li>
+              <li>Intro de vídeo, aviso de cookies y zoom de producto</li>
+            </ul>
+            <ul class="chips chips--static chips--small">
+              <li class="chip">HTML</li>
+              <li class="chip">CSS</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">Diseño web</li>
+              <li class="chip">E-commerce</li>
+              <li class="chip">GitHub Pages</li>
+            </ul>
+            <div class="project__links">
+              <a class="link" href="https://mroblinb.github.io/twojeys-web/" target="_blank" rel="noopener">Ver web →</a>
+              <a class="link" href="https://github.com/mroblinb/twojeys-web" target="_blank" rel="noopener">Ver en GitHub →</a>
             </div>
-            <div class="project__info">
-              <p class="card__label">Lenguajes de Marcas</p>
-              <h3>TwoJeys · Web no oficial</h3>
-              <p>Recreación de la tienda online de la marca TwoJeys, hecha a mano con HTML, CSS y JavaScript como trabajo final del módulo: 44 páginas con catálogo, colecciones, fichas de producto y carrito.</p>
-              <ul class="list">
-                <li>Mega menú desplegable hecho solo con CSS</li>
-                <li>Carrito con cantidad y precio dinámicos</li>
-                <li>Formulario de contacto con validación en JavaScript</li>
-                <li>Intro de vídeo, aviso de cookies y zoom de producto</li>
-              </ul>
-              <ul class="tags tags--small">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Diseño web</li>
-                <li>E-commerce</li>
-                <li>GitHub Pages</li>
-              </ul>
-              <div class="project__links">
-                <a class="link" href="https://mroblinb.github.io/twojeys-web/" target="_blank" rel="noopener">Ver web →</a>
-                <a class="link" href="https://github.com/mroblinb/twojeys-web" target="_blank" rel="noopener">Ver en GitHub →</a>
-              </div>
-            </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="project reveal" style="--d:.25s">
-            <div class="project__img project__img--photo">
-              <img src="img/proyecto-hoteles.jpg" alt="Página de inicio del buscador de hoteles HotelBooking" loading="lazy">
-              <span>03</span>
-            </div>
-            <div class="project__info">
-              <p class="card__label">Bases de Datos</p>
-              <h3>HotelBooking</h3>
-              <p>Buscador y sistema de reservas de hoteles: aplicación web para buscar hoteles por ciudad y fechas, consultar su disponibilidad y reservar, conectada a MySQL a través de una API en Flask y desplegada con Docker Compose en 4 contenedores.</p>
-              <ul class="list">
-                <li>Procedimiento almacenado que comprueba la disponibilidad y crea la reserva</li>
-                <li>Trigger que registra cada reserva en una tabla de auditoría</li>
-                <li>API REST con validaciones y protección frente a inyección SQL</li>
-                <li>Nginx como proxy inverso y phpMyAdmin para la base de datos</li>
-                <li>Desarrollado con ayuda de IA (OpenCode)</li>
-              </ul>
-              <ul class="tags tags--small">
-                <li>Docker</li>
-                <li>MySQL</li>
-                <li>Python</li>
-                <li>Flask</li>
-                <li>Nginx</li>
-                <li>SQL</li>
-                <li>JavaScript</li>
-                <li>IA</li>
-              </ul>
+        <article class="project reveal">
+          <div class="project__img">
+            <img src="img/proyecto-hoteles.jpg" alt="Página de inicio del buscador de hoteles HotelBooking" loading="lazy">
+            <span class="project__num">03</span>
+          </div>
+          <div class="project__info">
+            <span class="tag tag--red">Bases de Datos</span>
+            <h3 class="project__title">HotelBooking</h3>
+            <p>Buscador y sistema de reservas de hoteles: aplicación web para buscar hoteles por ciudad y fechas, consultar su disponibilidad y reservar, conectada a MySQL a través de una API en Flask y desplegada con Docker Compose en 4 contenedores.</p>
+            <ul class="list">
+              <li>Procedimiento almacenado que comprueba la disponibilidad y crea la reserva</li>
+              <li>Trigger que registra cada reserva en una tabla de auditoría</li>
+              <li>API REST con validaciones y protección frente a inyección SQL</li>
+              <li>Nginx como proxy inverso y phpMyAdmin para la base de datos</li>
+              <li>Desarrollado con ayuda de IA (OpenCode)</li>
+            </ul>
+            <ul class="chips chips--static chips--small">
+              <li class="chip">Docker</li>
+              <li class="chip">MySQL</li>
+              <li class="chip">Python</li>
+              <li class="chip">Flask</li>
+              <li class="chip">Nginx</li>
+              <li class="chip">SQL</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">IA</li>
+            </ul>
+            <div class="project__links">
               <a class="link" href="https://github.com/mroblinb/buscador-hoteles" target="_blank" rel="noopener">Ver en GitHub →</a>
             </div>
-          </article>
-
-          <article class="project reveal" style="--d:.35s">
-            <div class="project__img project__img--photo">
-              <img src="img/proyecto-infopc.jpg" alt="Panel de Phantom Monitor en modo demo" loading="lazy">
-              <span>04</span>
-            </div>
-            <div class="project__info">
-              <p class="card__label">Monitor del sistema</p>
-              <h3>Phantom Monitor · InfoPC</h3>
-              <p>Monitor de rendimiento del PC en tiempo real con estilo Persona 5: CPU por núcleo, RAM, GPU, red, discos, procesos y batería. La web está publicada en GitHub Pages y lee los datos de un agente en Python que se ejecuta en el propio equipo.</p>
-              <ul class="list">
-                <li>Agente local en Python con psutil que sirve las métricas en JSON</li>
-                <li>Tres modos: agente, navegador (sin instalar nada) y demo</li>
-                <li>Privacidad: solo escucha en 127.0.0.1 y solo responde a la web oficial (CORS)</li>
-                <li>Uso de GPU en Windows con contadores de rendimiento de PowerShell</li>
-                <li>Desarrollado con ayuda de IA (Claude Code)</li>
-              </ul>
-              <ul class="tags tags--small">
-                <li>Python</li>
-                <li>psutil</li>
-                <li>JavaScript</li>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>PowerShell</li>
-                <li>GitHub Pages</li>
-                <li>IA</li>
-              </ul>
-              <div class="project__links">
-                <a class="link" href="https://mroblinb.github.io/InfoPC/" target="_blank" rel="noopener">Ver web →</a>
-                <a class="link" href="https://github.com/mroblinb/InfoPC" target="_blank" rel="noopener">Ver en GitHub →</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ IDIOMAS ============ -->
-    <section class="section" id="idiomas">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">07</span>
-          <h2>Idiomas</h2>
-        </header>
-
-        <div class="languages">
-          <div class="lang reveal" style="--d:.05s">
-            <div class="lang__top"><h3>Catalán</h3><span>C1</span></div>
-            <div class="lang__bar"><i style="--w:85%"></i></div>
           </div>
-          <div class="lang reveal" style="--d:.15s">
-            <div class="lang__top"><h3>Italiano</h3><span>Nativo</span></div>
-            <div class="lang__bar"><i style="--w:100%"></i></div>
-          </div>
-          <div class="lang reveal" style="--d:.15s">
-            <div class="lang__top"><h3>Castellano</h3><span>Nativo</span></div>
-            <div class="lang__bar"><i style="--w:100%"></i></div>
-          </div>
-          <div class="lang reveal" style="--d:.25s">
-            <div class="lang__top"><h3>Inglés</h3><span>B2</span></div>
-            <div class="lang__bar"><i style="--w:65%"></i></div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <!-- ============ CONTACTO ============ -->
-    <section class="section section--contact" id="contacto">
-      <div class="container">
-        <header class="section__head reveal">
-          <span class="section__num">08</span>
-          <h2>Contacto</h2>
-        </header>
-
-        <div class="contact">
-          <div class="contact__data reveal" style="--d:.1s">
-            <a class="contact__mail" href="mailto:marcoroblinbianchi@gmail.com">marcoroblinbianchi@gmail.com</a>
-            <ul class="contact__list">
-              <li><span>Teléfono</span><a href="tel:+34695802295">695 802 295</a></li>
-              <li><span>Correo</span><a href="mailto:marcoroblinbianchi@gmail.com">marcoroblinbianchi@gmail.com</a></li>
-              <li><span>Dirección</span><p>Madrid, 28007</p></li>
+        <article class="project reveal">
+          <div class="project__img">
+            <img src="img/proyecto-infopc.jpg" alt="Panel de Phantom Monitor en modo demo" loading="lazy">
+            <span class="project__num">04</span>
+          </div>
+          <div class="project__info">
+            <span class="tag tag--red">Monitor del sistema</span>
+            <h3 class="project__title">Phantom Monitor · InfoPC</h3>
+            <p>Monitor de rendimiento del PC en tiempo real con estilo Persona 5: CPU por núcleo, RAM, GPU, red, discos, procesos y batería. La web está publicada en GitHub Pages y lee los datos de un agente en Python que se ejecuta en el propio equipo.</p>
+            <ul class="list">
+              <li>Agente local en Python con psutil que sirve las métricas en JSON</li>
+              <li>Tres modos: agente, navegador (sin instalar nada) y demo</li>
+              <li>Privacidad: solo escucha en 127.0.0.1 y solo responde a la web oficial (CORS)</li>
+              <li>Uso de GPU en Windows con contadores de rendimiento de PowerShell</li>
+              <li>Desarrollado con ayuda de IA (Claude Code)</li>
             </ul>
+            <ul class="chips chips--static chips--small">
+              <li class="chip">Python</li>
+              <li class="chip">psutil</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">HTML</li>
+              <li class="chip">CSS</li>
+              <li class="chip">PowerShell</li>
+              <li class="chip">GitHub Pages</li>
+              <li class="chip">IA</li>
+            </ul>
+            <div class="project__links">
+              <a class="link" href="https://mroblinb.github.io/InfoPC/" target="_blank" rel="noopener">Ver web →</a>
+              <a class="link" href="https://github.com/mroblinb/InfoPC" target="_blank" rel="noopener">Ver en GitHub →</a>
+            </div>
           </div>
+        </article>
 
-          <div class="contact__links reveal" style="--d:.25s">
-            <p class="card__label">Enlaces</p>
-            <a class="social" href="https://www.linkedin.com/in/marco-roblin-bianchi/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-            <a class="social" href="https://github.com/mroblinb" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-            <a class="social" href="https://peppered-winter-ddd.notion.site/Marco-Roblin-Bianchi-Portfolio-40098716bb2e8279abde015f22424ef2?pvs=74" target="_blank" rel="noopener">Notion <span>↗</span></a>
-          </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 07 · IDIOMAS                                          -->
+    <!-- ===================================================== -->
+    <section class="section" id="idiomas">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">07</span>
+        <h2 class="section__title">Idiomas</h2>
+        <span class="section__ghost" aria-hidden="true">07</span>
+      </header>
+
+      <div class="languages">
+        <div class="lang reveal" style="--w:100%">
+          <h3 class="lang__name">Castellano</h3>
+          <span class="tag lang__level">Nativo</span>
+          <div class="lang__bar"><i></i></div>
+        </div>
+        <div class="lang reveal" style="--w:100%">
+          <h3 class="lang__name">Italiano</h3>
+          <span class="tag lang__level">Nativo</span>
+          <div class="lang__bar"><i></i></div>
+        </div>
+        <div class="lang reveal" style="--w:85%">
+          <h3 class="lang__name">Catalán</h3>
+          <span class="tag lang__level">C1</span>
+          <div class="lang__bar"><i></i></div>
+        </div>
+        <div class="lang reveal" style="--w:65%">
+          <h3 class="lang__name">Inglés</h3>
+          <span class="tag lang__level">B2</span>
+          <div class="lang__bar"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 08 · CONTACTO (tarjeta de presentación)               -->
+    <!-- ===================================================== -->
+    <section class="section section--contact" id="contacto">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">08</span>
+        <h2 class="section__title">Contacto</h2>
+        <span class="section__ghost" aria-hidden="true">08</span>
+      </header>
+
+      <div class="contact">
+        <div class="card-call reveal">
+          <span class="tag card-call__label">Tarjeta de presentación</span>
+          <p class="card-call__intro">¿Hablamos?</p>
+          <a class="card-call__mail" href="mailto:marcoroblinbianchi@gmail.com">marcoroblinbianchi@gmail.com</a>
+          <ul class="card-call__list">
+            <li><span>Teléfono</span><a href="tel:+34695802295">695 802 295</a></li>
+            <li><span>Dirección</span><p>Madrid, 28007</p></li>
+          </ul>
+          <span class="card-call__sign">— Marco Roblin Bianchi</span>
+        </div>
+
+        <div class="socials reveal">
+          <span class="tag tag--red">Enlaces</span>
+          <a class="social" href="https://www.linkedin.com/in/marco-roblin-bianchi/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+          <a class="social" href="https://github.com/mroblinb" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+          <a class="social" href="https://peppered-winter-ddd.notion.site/Marco-Roblin-Bianchi-Portfolio-40098716bb2e8279abde015f22424ef2?pvs=74" target="_blank" rel="noopener">Notion <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -589,6 +562,19 @@
     <a href="#inicio">Volver arriba ↑</a>
   </footer>
 
-  <script src="js/main.js?v=6"></script>
+  <!-- Menú flotante (aparece al salir de la portada) -->
+  <div class="fnav" id="fnav">
+    <nav class="fnav__menu" id="fnavMenu" aria-label="Ir a una sección"></nav>
+    <button class="fnav__btn" id="fnavBtn" type="button" aria-expanded="false" aria-controls="fnavMenu" aria-label="Abrir menú de secciones">
+      <span class="fnav__num" id="fnavNum">00</span>
+      <span class="fnav__label" id="fnavLabel">Inicio</span>
+      <span class="fnav__icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Cortinilla de transición entre secciones -->
+  <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><div class="wipe__text" id="wipeText"></div></div>
+
+  <script src="js/main.js?v=7"></script>
 </body>
 </html>
