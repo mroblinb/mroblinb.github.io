@@ -11,21 +11,23 @@
 
   /* =========================================================
      SKILLS: áreas del gráfico
-     level = rango del 1 al 5. ⚠ EDITA estos valores con tu nivel real.
+     name  = nombre del área (aparece en la rueda y en la lista).
+     note  = subtítulo en rojo.
      skills = las tecnologías que aparecen al elegir el área.
+     Sin niveles: la rueda solo sirve para elegir el área.
      ========================================================= */
   const AREAS = [
-    { name: 'Redes', level: 4, note: 'Cisco Networking Academy · CCNA',
+    { name: 'Redes', note: 'Cisco Networking Academy · CCNA',
       skills: ['Cisco Packet Tracer', 'Configuración de red', 'DNS', 'TFTP', 'DHCP', 'IPv4 / IPv6', 'Enrutamiento estático', 'RIP', 'EIGRP', 'OSPF', 'SSH', 'ACL'] },
-    { name: 'Sistemas', level: 3, note: 'Windows, Linux y virtualización',
+    { name: 'Sistemas', note: 'Windows, Linux y virtualización',
       skills: ['Microsoft Windows', 'Linux', 'Administración de servidores', 'Instalación de hardware y software', 'Oracle VirtualBox'] },
-    { name: 'Ciberseguridad', level: 2, note: 'Seguridad en red',
+    { name: 'Ciberseguridad', note: 'Seguridad en red',
       skills: ['Firewall', 'Seguridad en red', 'VPN'] },
-    { name: 'Bases de datos', level: 3, note: 'Diseño y gestión',
+    { name: 'Bases de datos', note: 'Diseño y gestión',
       skills: ['MySQL', 'Oracle', 'Diseño entidad-relación'] },
-    { name: 'Desarrollo', level: 3, note: 'Desarrollo web y de software',
+    { name: 'Desarrollo', note: 'Desarrollo web y de software',
       skills: ['HTML', 'CSS', 'JavaScript', 'XML', 'Python', 'Visual Studio Code'] },
-    { name: 'Contenedores', level: 2, note: 'Docker',
+    { name: 'Contenedores', note: 'Docker',
       skills: ['Docker', 'Administración de imágenes'] },
   ];
 
@@ -137,40 +139,50 @@
       return n;
     };
 
-    for (let l = 1; l <= 5; l++) {
-      svg.append(make('polygon', { class: 'radar__grid', points: AREAS.map((_, i) => pt(i, l / 5).join(',')).join(' ') }));
-    }
-    AREAS.forEach((_, i) => {
-      const [x, y] = pt(i, 1);
-      svg.append(make('line', { class: 'radar__axis', x1: C, y1: C, x2: x, y2: y }));
-    });
-    svg.append(make('polygon', { class: 'radar__shape', points: AREAS.map((a, i) => pt(i, a.level / 5).join(',')).join(' ') }));
+    const ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / N;
+    const at = (a, r) => [C + Math.cos(a) * r, C + Math.sin(a) * r];
+    const half = Math.PI / N;
 
-    const dots = [], names = [];
+    // Anillo exterior decorativo
+    svg.append(make('polygon', { class: 'wheel__ring', points: AREAS.map((_, i) => at(ang(i) - half, R + 14).join(',')).join(' ') }));
+
+    // Un sector por área (todos iguales: no indican nivel)
+    const wedges = [], names = [];
     AREAS.forEach((a, i) => {
-      const [x, y] = pt(i, a.level / 5);
-      const dot = make('circle', { class: 'radar__dot', cx: x, cy: y, r: 7 });
-      svg.append(dot); dots.push(dot);
-      const [lx, ly] = pt(i, 1.2);
+      const g = make('g', { class: 'wheel__wedge', 'data-i': i });
+      const p1 = at(ang(i) - half, R), p2 = at(ang(i) + half, R);
+      g.append(make('polygon', { points: `${C},${C} ${p1.join(',')} ${p2.join(',')}` }));
+      const [nx, ny] = at(ang(i), R * .62);
+      const num = make('text', { class: 'wheel__num', x: nx, y: ny + 10, 'text-anchor': 'middle' });
+      num.textContent = String(i + 1).padStart(2, '0');
+      g.append(num);
+      g.addEventListener('click', () => showArea(i));
+      g.addEventListener('mouseenter', () => showArea(i));
+      svg.append(g); wedges.push(g);
+
+      const [lx, ly] = at(ang(i), R * 1.2);
       const anchor = Math.abs(lx - C) < 10 ? 'middle' : lx > C ? 'start' : 'end';
       const label = make('text', { class: 'radar__name', x: lx, y: ly + 6, 'text-anchor': anchor });
       label.textContent = a.name;
       svg.append(label); names.push(label);
     });
 
+    // Estrella central
+    const star = Array.from({ length: 10 }, (_, k) => at(-Math.PI / 2 + (k * Math.PI) / 5, k % 2 ? 17 : 40).join(',')).join(' ');
+    svg.append(make('polygon', { class: 'wheel__star', points: star }));
+
     const list = $('statlist');
-    const pips = (n) => Array.from({ length: 5 }, (_, k) => `<i class="pip${k < n ? ' on' : ''}"></i>`).join('');
     list.innerHTML = AREAS.map((a, i) => `
       <button class="stat" type="button" role="tab" data-i="${i}" aria-selected="false" aria-controls="detail">
-        <span class="stat__name">${esc(a.name)}</span>
-        <span class="stat__rank" aria-label="Rango ${a.level} de 5"><em>Rango ${a.level}</em><span class="pips">${pips(a.level)}</span></span>
+        <span class="stat__name"><small>${String(i + 1).padStart(2, '0')}</small>${esc(a.name)}</span>
+        <span class="stat__arrow" aria-hidden="true">▶</span>
       </button>`).join('');
     const stats = [...list.querySelectorAll('.stat')];
     const tilt = [-1.2, .8, -.4, 1, -.8, .5];
 
     const showArea = (i) => {
       stats.forEach((s, k) => { s.classList.toggle('is-active', k === i); s.setAttribute('aria-selected', String(k === i)); });
-      dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); d.setAttribute('r', k === i ? 10 : 7); });
+      wedges.forEach((w, k) => w.classList.toggle('is-active', k === i));
       names.forEach((n, k) => n.classList.toggle('is-active', k === i));
       const a = AREAS[i];
       $('detailTitle').innerHTML = `${esc(a.name)}<span>${esc(a.note)}</span>`;

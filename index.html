@@ -30,8 +30,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Número de versión (?v=7): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <!-- Número de versión (?v=8): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
+  <link rel="stylesheet" href="css/style.css?v=8">
 
   <!-- Activa las animaciones solo si JavaScript funciona -->
   <script>document.documentElement.classList.add('js');</script>
@@ -161,7 +161,7 @@
 
       <div class="stats reveal" id="stats">
         <span class="tag stats__label">Estadísticas</span>
-        <svg class="radar" id="radar" viewBox="-95 -25 590 450" role="img" aria-label="Gráfico de nivel por área"></svg>
+        <svg class="radar" id="radar" viewBox="-95 -25 590 450" role="img" aria-label="Rueda de áreas de conocimiento"></svg>
         <div class="stats__side">
           <div class="statlist" id="statlist" role="tablist" aria-label="Áreas"></div>
           <div class="detail" id="detail" aria-live="polite">
@@ -344,6 +344,14 @@
           <ul class="list">
             <li>English for IT 1</li>
             <li>English for IT 2</li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag tag--red card__label">AWS Skill Builder</span>
+          <h3 class="card__title">AWS Fundamentals</h3>
+          <ul class="list">
+            <li>Introduction to AWS Identity and Access Management (IAM)</li>
           </ul>
         </article>
       </div>
@@ -575,6 +583,6 @@
   <!-- Cortinilla de transición entre secciones -->
   <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><div class="wipe__text" id="wipeText"></div></div>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>
