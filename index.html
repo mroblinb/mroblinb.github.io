@@ -30,8 +30,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Número de versión (?v=8): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <!-- Número de versión (?v=11): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
+  <link rel="stylesheet" href="css/style.css?v=11">
 
   <!-- Activa las animaciones solo si JavaScript funciona -->
   <script>document.documentElement.classList.add('js');</script>
@@ -84,8 +84,9 @@
       <a class="menu__item" style="--i:3" href="#formacion">Formación <small>04</small></a>
       <a class="menu__item" style="--i:4" href="#cursos">Cursos <small>05</small></a>
       <a class="menu__item" style="--i:5" href="#portfolio">Proyectos <small>06</small></a>
-      <a class="menu__item" style="--i:6" href="#idiomas">Idiomas <small>07</small></a>
-      <a class="menu__item" style="--i:7" href="#contacto">Contacto <small>08</small></a>
+      <a class="menu__item" style="--i:6" href="#laboratorio">Redes <small>07</small></a>
+      <a class="menu__item" style="--i:7" href="#idiomas">Idiomas <small>08</small></a>
+      <a class="menu__item" style="--i:8" href="#contacto">Contacto <small>09</small></a>
     </nav>
 
     <div class="hints" aria-hidden="true">
@@ -135,6 +136,19 @@
             y utilizo este portfolio para mostrar lo que voy aprendiendo y construyendo.
           </p>
 
+          <!-- Datos prácticos: edítalos aquí si cambia algo -->
+          <div class="facts">
+            <span class="tag tag--red facts__label">Datos prácticos</span>
+            <dl>
+              <div><dt>Prácticas</dt><dd>Desde marzo de 2027</dd></div>
+              <div><dt>Disponibilidad</dt><dd>Total desde el inicio de las prácticas</dd></div>
+              <div><dt>Modalidad</dt><dd>Presencial, híbrida o remota</dd></div>
+              <div><dt>Desplazamiento</dt><dd>Transporte público en Madrid</dd></div>
+              <div><dt>Fin de ASIR</dt><dd>2027</dd></div>
+              <div><dt>Carnet de conducir</dt><dd>En curso (verano de 2027)</dd></div>
+            </dl>
+          </div>
+
           <!-- Botón para descargar el CV: el PDF está en cv/CV-Marco-Roblin-Bianchi.pdf -->
           <div class="about__cta">
             <a class="btn btn--white" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">
@@ -149,7 +163,7 @@
 
     <!-- ===================================================== -->
     <!-- 02 · SKILLS (estadísticas)                            -->
-    <!-- Las áreas, sus skills y su rango están en js/main.js  -->
+    <!-- Las áreas y sus skills están en js/main.js (AREAS)     -->
     <!-- (busca "AREAS")                                       -->
     <!-- ===================================================== -->
     <section class="section" id="skills">
@@ -286,73 +300,149 @@
         <span class="section__ghost" aria-hidden="true">05</span>
       </header>
 
+      <p class="courses__hint reveal"><span class="hint--hover">Pasa el ratón por una tarjeta para darle la vuelta</span><span class="hint--touch">Toca una tarjeta para darle la vuelta</span></p>
+
       <div class="courses">
-        <article class="card card--featured reveal">
-          <span class="tag tag--red card__label">ASTI Talent&amp;Tech Foundation</span>
-          <h3 class="card__title">ASTI Robotics Challenge</h3>
-          <ul class="list"><li>Finalista 2026</li></ul>
-          <span class="stamp" aria-hidden="true">Finalista</span>
+        <article class="flip reveal flip--featured" tabindex="0" aria-label="ASTI Robotics Challenge: logro. Pulsa Enter para girar">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">ASTI Talent&amp;Tech Foundation</span>
+              <span class="flip__num" aria-hidden="true">01</span>
+              <h3 class="flip__title">ASTI Robotics Challenge</h3>
+              <p class="flip__count"><b>Finalista</b> en competición de robótica</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            <span class="stamp" aria-hidden="true">Finalista</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">ASTI Robotics Challenge</span>
+              <ul class="list">
+              <li>Finalista 2026</li>
+              <li>10.ª edición</li>
+              <li>Robot con ruedas mecanum, modo automático y control remoto</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card reveal">
-          <span class="tag tag--red card__label">Cisco Networking Academy</span>
-          <h3 class="card__title">Redes (CCNA)</h3>
-          <ul class="list">
-            <li>CCNA: Introducción a las redes</li>
-            <li>CCNA: Fundamentos de conmutación, enrutamiento y redes inalámbricas</li>
-            <li>CCNA: Redes Empresariales, Seguridad y Automatización</li>
-          </ul>
+        <article class="flip reveal" tabindex="0" aria-label="Redes (CCNA): 3 cursos. Pulsa Enter para girar">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">02</span>
+              <h3 class="flip__title">Redes (CCNA)</h3>
+              <p class="flip__count"><b>3</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">Redes (CCNA)</span>
+              <ul class="list">
+              <li>CCNA: Introducción a las redes</li>
+              <li>CCNA: Fundamentos de conmutación, enrutamiento y redes inalámbricas</li>
+              <li>CCNA: Redes Empresariales, Seguridad y Automatización</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card reveal">
-          <span class="tag tag--red card__label">Cisco Networking Academy</span>
-          <h3 class="card__title">Ciberseguridad</h3>
-          <ul class="list">
-            <li>Introducción a Ciberseguridad</li>
-            <li>Fundamentos de Ciberseguridad</li>
-            <li>Hacker ético</li>
-          </ul>
+        <article class="flip reveal" tabindex="0" aria-label="Ciberseguridad: 3 cursos. Pulsa Enter para girar">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">03</span>
+              <h3 class="flip__title">Ciberseguridad</h3>
+              <p class="flip__count"><b>3</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">Ciberseguridad</span>
+              <ul class="list">
+              <li>Introducción a Ciberseguridad</li>
+              <li>Fundamentos de Ciberseguridad</li>
+              <li>Hacker ético</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card reveal">
-          <span class="tag tag--red card__label">Cisco Networking Academy</span>
-          <h3 class="card__title">Programación y desarrollo web</h3>
-          <ul class="list">
-            <li>Fundamentos de Python 1</li>
-            <li>Fundamentos de Python 2</li>
-            <li>JavaScript Essentials 1</li>
-            <li>JavaScript Essentials 2</li>
-            <li>HTML Essentials</li>
-            <li>CSS Essentials</li>
-          </ul>
+        <article class="flip reveal" tabindex="0" aria-label="Programación y desarrollo web: 6 cursos. Pulsa Enter para girar">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">04</span>
+              <h3 class="flip__title">Programación y desarrollo web</h3>
+              <p class="flip__count"><b>6</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">Programación y desarrollo web</span>
+              <ul class="list">
+              <li>Fundamentos de Python 1</li>
+              <li>Fundamentos de Python 2</li>
+              <li>JavaScript Essentials 1</li>
+              <li>JavaScript Essentials 2</li>
+              <li>HTML Essentials</li>
+              <li>CSS Essentials</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card reveal">
-          <span class="tag tag--red card__label">Cisco Networking Academy</span>
-          <h3 class="card__title">Inteligencia artificial y datos</h3>
-          <ul class="list">
-            <li>Introducción a la IA moderna</li>
-            <li>Fundamentos de IA: Bases para comprender la IA</li>
-            <li>Fundamentos de IA: Lenguajes y Visión en la IA</li>
-            <li>Fundamentos de Análisis de Datos</li>
-          </ul>
+        <article class="flip reveal" tabindex="0" aria-label="Inteligencia artificial y datos: 4 cursos. Pulsa Enter para girar">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">05</span>
+              <h3 class="flip__title">Inteligencia artificial y datos</h3>
+              <p class="flip__count"><b>4</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">Inteligencia artificial y datos</span>
+              <ul class="list">
+              <li>Introducción a la IA moderna</li>
+              <li>Fundamentos de IA: Bases para comprender la IA</li>
+              <li>Fundamentos de IA: Lenguajes y Visión en la IA</li>
+              <li>Fundamentos de Análisis de Datos</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card reveal">
-          <span class="tag tag--red card__label">Cisco Networking Academy</span>
-          <h3 class="card__title">Inglés técnico</h3>
-          <ul class="list">
-            <li>English for IT 1</li>
-            <li>English for IT 2</li>
-          </ul>
+        <article class="flip reveal" tabindex="0" aria-label="Inglés técnico: 2 cursos. Pulsa Enter para girar">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">06</span>
+              <h3 class="flip__title">Inglés técnico</h3>
+              <p class="flip__count"><b>2</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">Inglés técnico</span>
+              <ul class="list">
+              <li>English for IT 1</li>
+              <li>English for IT 2</li>
+              </ul>
+            </div>
+          </div>
         </article>
 
-        <article class="card reveal">
-          <span class="tag tag--red card__label">AWS Skill Builder</span>
-          <h3 class="card__title">AWS Fundamentals</h3>
-          <ul class="list">
-            <li>Introduction to AWS Identity and Access Management (IAM)</li>
-          </ul>
+        <article class="flip reveal" tabindex="0" aria-label="AWS Fundamentals: 1 curso. Pulsa Enter para girar">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">AWS Skill Builder</span>
+              <span class="flip__num" aria-hidden="true">07</span>
+              <h3 class="flip__title">AWS Fundamentals</h3>
+              <p class="flip__count"><b>1</b> curso</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">AWS Fundamentals</span>
+              <ul class="list">
+              <li>Introduction to AWS Identity and Access Management (IAM)</li>
+              </ul>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -499,13 +589,58 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- 07 · IDIOMAS                                          -->
+    <!-- 07 · LABORATORIO DE REDES (Cisco Packet Tracer)       -->
+    <!-- ===================================================== -->
+    <section class="section" id="laboratorio">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">07</span>
+        <h2 class="section__title">Laboratorio de redes</h2>
+        <span class="section__ghost" aria-hidden="true">07</span>
+      </header>
+
+      <p class="lab__intro reveal">Redes que he diseñado y configurado en <strong>Cisco Packet Tracer</strong> durante el ciclo: enrutamiento y conmutación (CCNA) y seguridad de red. Los esquemas salen de mis propios archivos: posición de cada equipo, cables y configuración reales.</p>
+
+      <!-- Visor: muestra el laboratorio elegido (se rellena desde js/labs.js) -->
+      <article class="netcase reveal" id="visor" aria-live="polite">
+        <div class="netcase__info">
+          <span class="tag tag--red" id="vTag"></span>
+          <h3 class="netcase__title" id="vTitle"></h3>
+          <p id="vDesc"></p>
+          <ul class="netcase__stats" id="vStats"></ul>
+          <ul class="list" id="vBullets"></ul>
+          <ul class="chips chips--static chips--small" id="vChips"></ul>
+        </div>
+
+        <div class="netcase__map">
+          <span class="tag netcase__maptag">Topología real · pincha un equipo</span>
+          <svg class="netmap" id="netmap" role="img" aria-label="Topología del laboratorio"></svg>
+          <ul class="legend" id="legend" aria-label="Leyenda"></ul>
+          <div class="readout" id="readout"></div>
+        </div>
+        <div class="netcase__wipe" aria-hidden="true"></div>
+      </article>
+
+      <!-- Selector de laboratorios -->
+      <div class="labs__bar reveal">
+        <h3 class="labs__title">Elige un laboratorio</h3>
+        <div class="labs__filter" role="group" aria-label="Filtrar laboratorios">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todos <small id="cAll"></small></button>
+          <button class="filter" type="button" data-filter="ccna" aria-pressed="false">CCNA <small id="cCcna"></small></button>
+          <button class="filter" type="button" data-filter="ciber" aria-pressed="false">Ciberseguridad <small id="cCiber"></small></button>
+        </div>
+      </div>
+
+      <div class="labs" id="labs"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 08 · IDIOMAS                                          -->
     <!-- ===================================================== -->
     <section class="section" id="idiomas">
       <header class="section__head reveal">
-        <span class="tag tag--red section__num">07</span>
+        <span class="tag tag--red section__num">08</span>
         <h2 class="section__title">Idiomas</h2>
-        <span class="section__ghost" aria-hidden="true">07</span>
+        <span class="section__ghost" aria-hidden="true">08</span>
       </header>
 
       <div class="languages">
@@ -533,13 +668,13 @@
     </section>
 
     <!-- ===================================================== -->
-    <!-- 08 · CONTACTO (tarjeta de presentación)               -->
+    <!-- 09 · CONTACTO (tarjeta de presentación)               -->
     <!-- ===================================================== -->
     <section class="section section--contact" id="contacto">
       <header class="section__head reveal">
-        <span class="tag tag--red section__num">08</span>
+        <span class="tag tag--red section__num">09</span>
         <h2 class="section__title">Contacto</h2>
-        <span class="section__ghost" aria-hidden="true">08</span>
+        <span class="section__ghost" aria-hidden="true">09</span>
       </header>
 
       <div class="contact">
@@ -583,6 +718,7 @@
   <!-- Cortinilla de transición entre secciones -->
   <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><div class="wipe__text" id="wipeText"></div></div>
 
-  <script src="js/main.js?v=8"></script>
+  <script src="js/labs.js?v=11"></script>
+  <script src="js/main.js?v=11"></script>
 </body>
 </html>

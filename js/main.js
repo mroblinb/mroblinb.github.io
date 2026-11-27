@@ -59,6 +59,7 @@
   });
   // Nombre corto en el menú flotante
   if (info['cursos']) info['cursos'].label = 'Cursos';
+  if (info['laboratorio']) info['laboratorio'].label = 'Redes';
 
   /* ---------- 4. Cortinilla al cambiar de sección ---------- */
   const wipe = $('wipe');
@@ -202,6 +203,193 @@
       });
     });
     showArea(0);
+  }
+
+  /* ---------- 6b. Cursos: tarjetas que giran (toque y teclado) ---------- */
+  document.querySelectorAll('.flip').forEach((card) => {
+    const toggle = () => card.classList.toggle('is-flipped');
+    card.addEventListener('click', () => { if (!window.matchMedia('(hover: hover)').matches) toggle(); });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+    card.addEventListener('blur', () => card.classList.remove('is-flipped'));
+  });
+
+  /* ---------- 6c. Laboratorio de redes: visor + selector ----------
+     Los datos (textos y topologías) están en js/labs.js */
+  const LABS = window.LABS || [];
+  const visor = $('visor');
+  if (visor && LABS.length) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = $('netmap');
+    const KINDS = {
+      router: 'Router', mls: 'Switch multicapa', switch: 'Switch', asa: 'Firewall ASA', server: 'Servidor',
+      pc: 'PC', laptop: 'Portátil', phone: 'Teléfono IP', ap: 'Punto de acceso WiFi', iot: 'Dispositivo IoT', isp: 'Internet / ISP',
+    };
+    const IOT = {
+      'Door': 'Puerta inteligente', 'Garage Door': 'Puerta de garaje', 'Window': 'Ventana', 'Webcam': 'Webcam',
+      'RFID Reader': 'Lector RFID', 'RFID Card': 'Tarjeta RFID', 'Appliance': 'Cafetera', 'Humidifier': 'Humidificador',
+      'Fan': 'Ventilador', 'Light': 'Luz', 'Air Conditioner': 'Aire acondicionado',
+    };
+    const LABELLED = ['router', 'mls', 'asa', 'isp', 'server', 'ap'];
+
+    // Iconos (símbolos SVG reutilizables)
+    svg.innerHTML = `<defs>
+      <symbol id="i-router" viewBox="-20 -20 40 40"><circle r="17" class="ic-red"/><path d="M-9 0h18M0-9v18M5-4l4 4-4 4M-5-4l-4 4 4 4M-4-5l4-4 4 4M-4 5l4 4 4-4" class="ic-line"/></symbol>
+      <symbol id="i-isp" viewBox="-20 -20 40 40"><path d="M-14 8a8 8 0 0 1 1-15 10 10 0 0 1 19-2 8 8 0 0 1 9 17z" class="ic-white"/></symbol>
+      <symbol id="i-mls" viewBox="-20 -20 40 40"><rect x="-18" y="-12" width="36" height="24" class="ic-white"/><rect x="-18" y="-12" width="7" height="24" class="ic-redfill"/><path d="M-6-4h17M-6 4h17" class="ic-dark"/></symbol>
+      <symbol id="i-switch" viewBox="-20 -20 40 40"><rect x="-18" y="-10" width="36" height="20" class="ic-ink"/><path d="M-11-3v6M-5-3v6M1-3v6M7-3v6M13-3v6" class="ic-line"/></symbol>
+      <symbol id="i-asa" viewBox="-20 -20 40 40"><path d="M0-18 15-12v9c0 11-7 17-15 21-8-4-15-10-15-21v-9z" class="ic-red"/><path d="M-6 0l4 4 8-9" class="ic-line"/></symbol>
+      <symbol id="i-server" viewBox="-20 -20 40 40"><rect x="-10" y="-17" width="20" height="34" class="ic-paper"/><path d="M-6-10h12M-6-4h12M-6 2h12" class="ic-dark"/><circle cx="0" cy="10" r="2" class="ic-redfill"/></symbol>
+      <symbol id="i-pc" viewBox="-20 -20 40 40"><rect x="-13" y="-12" width="26" height="18" class="ic-ink"/><path d="M-6 13h12M0 6v7" class="ic-line"/></symbol>
+      <symbol id="i-laptop" viewBox="-20 -20 40 40"><rect x="-11" y="-11" width="22" height="15" class="ic-ink"/><path d="M-16 8h32" class="ic-line"/></symbol>
+      <symbol id="i-phone" viewBox="-20 -20 40 40"><rect x="-9" y="-13" width="18" height="26" rx="2" class="ic-ink"/><path d="M-4 6h8" class="ic-line"/></symbol>
+      <symbol id="i-ap" viewBox="-20 -20 40 40"><rect x="-13" y="2" width="26" height="10" class="ic-white"/><path d="M-9-6a13 13 0 0 1 18 0M-5-1a7 7 0 0 1 10 0" class="ic-line"/></symbol>
+      <symbol id="i-iot" viewBox="-20 -20 40 40"><path d="M0-11 11 0 0 11-11 0z" class="ic-iot"/></symbol>
+    </defs><g id="nmLinks"></g><g id="nmNodes"></g>`;
+    const gLinks = $('nmLinks'), gNodes = $('nmNodes');
+    const el = (tag, attrs, parent) => {
+      const n = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+      parent.append(n); return n;
+    };
+    const label = (n) => n.h || n.n;
+
+    let cur = null, nodeEls = [], linkEls = [];
+
+    function renderMap(lab) {
+      const { nodes, links } = lab.net;
+      const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      const span = Math.max(maxX - minX, (maxY - minY) * 1.4, 500);
+      const u = span / 620;                // unidad: escala iconos y textos al tamaño del dibujo
+      const pad = 46 * u;
+      svg.setAttribute('viewBox', `${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2.3}`);
+      svg.style.setProperty('--u', u);
+      gLinks.innerHTML = ''; gNodes.innerHTML = '';
+      linkEls = links.map(([a, b, t]) => el('line', {
+        class: `nm-link nm-link--${t}`, x1: nodes[a].x, y1: nodes[a].y, x2: nodes[b].x, y2: nodes[b].y,
+        'stroke-width': (t === 'serial' ? 2.6 : 1.8) * u, 'stroke-dasharray': t === 'wifi' ? `${3 * u} ${5 * u}` : t === 'serial' ? `${10 * u} ${4 * u}` : 'none',
+      }, gLinks));
+      nodeEls = nodes.map((n, i) => {
+        const big = ['router', 'mls', 'asa', 'isp'].includes(n.k);
+        const size = (big ? 34 : n.k === 'switch' || n.k === 'server' || n.k === 'ap' ? 28 : 20) * u;
+        const g = el('g', { class: `nm-node nm-node--${n.k}`, tabindex: 0, role: 'button', 'aria-label': `${label(n)}, ${KINDS[n.k]}` }, gNodes);
+        el('circle', { class: 'nm-halo', cx: n.x, cy: n.y, r: size * 0.75 }, g);
+        el('use', { href: `#i-${n.k}`, x: n.x - size / 2, y: n.y - size / 2, width: size, height: size }, g);
+        if (LABELLED.includes(n.k) || (n.k === 'switch' && n.h)) {
+          const t = el('text', { class: 'nm-label', x: n.x, y: n.y + size / 2 + 13 * u, 'font-size': 12.5 * u }, g);
+          t.textContent = label(n).replace(/^SSID:\s*/i, 'SSID ').slice(0, 22);
+        }
+        const pick = () => selectNode(i);
+        g.addEventListener('click', pick);
+        g.addEventListener('focus', pick);
+        g.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) pick(); });
+        return g;
+      });
+      // Leyenda con los tipos de equipo presentes
+      const kinds = [...new Set(nodes.map((n) => n.k))];
+      $('legend').innerHTML = kinds.map((k) => `<li><svg viewBox="-20 -20 40 40" aria-hidden="true">${svg.querySelector('#i-' + k).innerHTML}</svg>${esc(KINDS[k])}</li>`).join('')
+        + (links.some((l) => l[2] === 'serial') ? '<li><i class="lg-line lg-serial"></i>Enlace serie</li>' : '')
+        + (links.some((l) => l[2] === 'wifi') ? '<li><i class="lg-line lg-wifi"></i>WiFi</li>' : '');
+    }
+
+    function selectNode(i) {
+      const { nodes, links } = cur.net;
+      const n = nodes[i];
+      const near = new Set();
+      links.forEach(([a, b], k) => {
+        const on = a === i || b === i;
+        linkEls[k].classList.toggle('is-on', on);
+        if (on) near.add(a === i ? b : a);
+      });
+      nodeEls.forEach((g, k) => { g.classList.toggle('is-on', k === i); g.classList.toggle('is-near', near.has(k)); });
+      const kind = n.k === 'iot' ? (IOT[n.m] || KINDS.iot) : KINDS[n.k];
+      const ifs = n.i.map(([p, ip]) => `<dt>${esc(p)}</dt><dd>${esc(ip)}</dd>`).join('');
+      const roles = n.r.map((r) => `<li>${esc(r)}</li>`).join('');
+      $('readout').innerHTML = `<h4>${esc(label(n))}<small>${esc(kind)}${n.k !== 'iot' ? ' · ' + esc(n.m) : ''}</small></h4>
+        ${ifs ? `<dl>${ifs}</dl>` : ''}
+        ${roles ? `<ul>${roles}</ul>` : ''}
+        ${!ifs && !roles ? '<p>Sin configuración IP propia.</p>' : ''}`;
+      popReadout();
+    }
+    function popReadout() {
+      const r = $('readout');
+      if (!reduced) { r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); }
+    }
+
+    function stats(nodes) {
+      const c = (...k) => nodes.filter((n) => k.includes(n.k)).length;
+      const list = [
+        [nodes.length, 'equipos'], [c('router'), 'routers', 'router'], [c('mls', 'switch'), 'switches', 'switch'], [c('asa'), 'firewalls', 'firewall'],
+        [c('server'), 'servidores', 'servidor'], [c('ap'), 'puntos WiFi', 'punto WiFi'], [c('iot'), 'IoT', 'IoT'], [c('pc', 'laptop', 'phone'), 'equipos finales', 'equipo final'],
+      ].filter(([v]) => v > 0);
+      return list.slice(0, 4).map(([v, t, one]) => `<li><b>${v}</b><span>${v === 1 && one ? one : t}</span></li>`).join('');
+    }
+
+    function fill(lab) {
+      cur = lab;
+      $('vTag').textContent = lab.tag;
+      $('vTitle').textContent = lab.title;
+      $('vDesc').textContent = lab.desc;
+      $('vStats').innerHTML = stats(lab.net.nodes);
+      $('vBullets').innerHTML = lab.bullets.map((b) => `<li>${esc(b)}</li>`).join('');
+      $('vChips').innerHTML = lab.chips.map((c) => `<li class="chip">${esc(c)}</li>`).join('');
+      renderMap(lab);
+      $('readout').innerHTML = `<h4>Pincha un equipo<small>o pasa el ratón por encima</small></h4>
+        <p>Verás sus interfaces, direcciones IP y lo que tiene configurado, sacado del archivo de Packet Tracer.</p>`;
+      cards.forEach((c) => {
+        const on = c.dataset.id === lab.id;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+    }
+
+    function show(id, scroll) {
+      const lab = LABS.find((l) => l.id === id);
+      if (!lab || lab === cur) { if (scroll) visor.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); return; }
+      if (scroll) visor.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      if (reduced || !cur) { fill(lab); return; }
+      visor.classList.remove('is-switching'); void visor.offsetWidth;
+      visor.classList.add('is-switching');
+      setTimeout(() => fill(lab), 320);
+      setTimeout(() => visor.classList.remove('is-switching'), 800);
+    }
+
+    // Tarjetas del selector
+    const nameOf = { ccna: 'CCNA', ciber: 'Ciberseguridad' };
+    $('labs').innerHTML = LABS.map((l, i) => {
+      const n = l.net.nodes;
+      const c = (...k) => n.filter((x) => k.includes(x.k)).length;
+      const meta = [[c('router'), 'router', 'routers'], [c('asa'), 'ASA', 'ASA'], [c('mls', 'switch'), 'switch', 'switches'], [c('server'), 'servidor', 'servidores'], [c('pc', 'laptop', 'phone'), 'equipo', 'equipos']]
+        .filter(([v]) => v).map(([v, one, many]) => `${v} ${v === 1 ? one : many}`).join(' · ');
+      return `<article class="lab${l.cat === 'ciber' ? ' lab--ciber' : ''}" data-id="${esc(l.id)}" data-cat="${esc(l.cat)}" tabindex="0" role="button" aria-pressed="false">
+        <span class="lab__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+        <span class="lab__cat">${esc(l.tag.split(' · ').slice(0, 2).join(' · '))}</span>
+        <h4 class="lab__title">${esc(l.title)}</h4>
+        <ul class="chips chips--static chips--small">${l.chips.slice(0, 4).map((x) => `<li class="chip">${esc(x)}</li>`).join('')}</ul>
+        <span class="lab__meta">${esc(meta)}</span>
+        <span class="lab__go">Ver esquema <b aria-hidden="true">→</b><em>En pantalla</em></span>
+      </article>`;
+    }).join('');
+    const cards = [...$('labs').querySelectorAll('.lab')];
+    cards.forEach((c) => {
+      c.addEventListener('click', () => show(c.dataset.id, true));
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c.dataset.id, true); } });
+    });
+
+    // Filtro CCNA / Ciberseguridad
+    $('cAll').textContent = LABS.length;
+    $('cCcna').textContent = LABS.filter((l) => l.cat === 'ccna').length;
+    $('cCiber').textContent = LABS.filter((l) => l.cat === 'ciber').length;
+    const filters = [...document.querySelectorAll('.filter')];
+    filters.forEach((f) => f.addEventListener('click', () => {
+      const cat = f.dataset.filter;
+      filters.forEach((b) => { b.classList.toggle('is-active', b === f); b.setAttribute('aria-pressed', String(b === f)); });
+      cards.forEach((c) => { c.hidden = cat !== 'all' && c.dataset.cat !== cat; });
+    }));
+
+    fill(LABS[0]);
   }
 
   /* ---------- 7. Menú flotante (abajo a la derecha) ---------- */
