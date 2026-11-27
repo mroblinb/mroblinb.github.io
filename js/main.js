@@ -18,7 +18,7 @@
      ========================================================= */
   const AREAS = [
     { name: 'Redes', note: 'Cisco Networking Academy · CCNA',
-      skills: ['Cisco Packet Tracer', 'Configuración de red', 'DNS', 'TFTP', 'DHCP', 'IPv4 / IPv6', 'Enrutamiento estático', 'RIP', 'EIGRP', 'OSPF', 'SSH', 'ACL'] },
+      skills: ['Cisco Packet Tracer', 'Configuración de red', 'DNS', 'TFTP', 'DHCP', 'IPv4 / IPv6', 'Enrutamiento estático', 'RIP', 'EIGRP', 'OSPF', 'SSH', 'ACL', 'NAT', 'PAT'] },
     { name: 'Sistemas', note: 'Windows, Linux y virtualización',
       skills: ['Microsoft Windows', 'Linux', 'Administración de servidores', 'Instalación de hardware y software', 'Oracle VirtualBox'] },
     { name: 'Ciberseguridad', note: 'Seguridad en red',
