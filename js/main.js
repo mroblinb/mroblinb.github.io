@@ -115,7 +115,7 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setFnav(false);
-    if (document.documentElement.classList.contains('is-paused')) return;
+    if (document.documentElement.classList.contains('is-paused') || document.documentElement.classList.contains('is-gaming')) return;
     const inHero = window.scrollY < window.innerHeight * 0.5;
     if (!inHero || e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -608,6 +608,7 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    if (document.documentElement.classList.contains('is-gaming')) return;   // el buscaminas usa sus propias teclas
     const open = !pause.hidden;
     if (e.key === 'Escape') {
       if (!open && fnav.classList.contains('is-open')) return;   // primero se cierra el menú flotante
