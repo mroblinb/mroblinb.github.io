@@ -30,8 +30,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Número de versión (?v=11): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <!-- Número de versión (?v=14): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
+  <link rel="stylesheet" href="css/style.css?v=14">
 
   <!-- Activa las animaciones solo si JavaScript funciona -->
   <script>document.documentElement.classList.add('js');</script>
@@ -53,6 +53,7 @@
 
     <div class="hero__top">
       <a class="logo" href="#inicio" aria-label="Inicio">M<b>R</b>B</a>
+      <button class="pausebtn" id="pauseBtn" type="button" aria-haspopup="dialog" aria-controls="pause"><kbd>Esc</kbd><span>Pausa</span></button>
       <div class="clock" aria-hidden="true">
         <div class="clock__time" id="clockTime">00:00</div>
         <div class="clock__date"><span class="tag" id="clockDate">--/-- ---</span></div>
@@ -614,6 +615,17 @@
         <div class="netcase__map">
           <span class="tag netcase__maptag">Topología real · pincha un equipo</span>
           <svg class="netmap" id="netmap" role="img" aria-label="Topología del laboratorio"></svg>
+          <div class="ping" id="ping">
+            <button class="ping__toggle" id="pingToggle" type="button" aria-pressed="false" aria-controls="pingCtrl">
+              <span class="ping__icon" aria-hidden="true">✉</span><span id="pingToggleText">Simular un ping</span>
+            </button>
+            <div class="ping__ctrl" id="pingCtrl" hidden>
+              <label><span>Origen</span><select id="pingFrom"></select></label>
+              <span class="ping__arrow" aria-hidden="true">→</span>
+              <label><span>Destino</span><select id="pingTo"></select></label>
+              <button class="ping__go" id="pingGo" type="button">Enviar</button>
+            </div>
+          </div>
           <ul class="legend" id="legend" aria-label="Leyenda"></ul>
           <div class="readout" id="readout"></div>
         </div>
@@ -715,10 +727,49 @@
     </button>
   </div>
 
+  <!-- Botón de pausa flotante (visible al bajar de la portada) -->
+  <button class="pausefab" id="pauseFab" type="button" aria-haspopup="dialog" aria-controls="pause" aria-label="Abrir menú de pausa">
+    <span class="pausefab__bars" aria-hidden="true"><i></i><i></i></span><span class="pausefab__txt">Pausa</span>
+  </button>
+
+  <!-- Menú de pausa estilo Persona 5 (se abre con Esc) -->
+  <div class="pause" id="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+    <div class="pause__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="pause__inner">
+      <header class="pause__head">
+        <h2 class="pause__title" id="pauseTitle">Pausa</h2>
+        <p class="pause__where">Estás en <b id="pauseWhere">Inicio</b></p>
+      </header>
+
+      <nav class="pause__menu" id="pauseMenu" aria-label="Secciones"></nav>
+
+      <aside class="pause__side">
+        <div class="pause__card">
+          <span class="tag tag--red">Ficha</span>
+          <strong>Marco Roblin Bianchi</strong>
+          <span>Estudiante de ASIR · Madrid</span>
+          <span>Prácticas desde marzo de 2027</span>
+        </div>
+        <div class="pause__actions">
+          <a class="pact" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">Descargar CV</a>
+          <button class="pact" id="pauseCopy" type="button" data-mail="marcoroblinbianchi@gmail.com">Copiar correo</button>
+          <a class="pact" href="https://www.linkedin.com/in/marco-roblin-bianchi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="pact" href="https://github.com/mroblinb" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </aside>
+
+      <footer class="pause__keys">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Elegir</span>
+        <span><kbd>Enter</kbd> Ir</span>
+        <button class="pause__close" id="pauseClose" type="button"><kbd>Esc</kbd> Volver</button>
+      </footer>
+    </div>
+  </div>
+
   <!-- Cortinilla de transición entre secciones -->
   <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><div class="wipe__text" id="wipeText"></div></div>
 
-  <script src="js/labs.js?v=11"></script>
-  <script src="js/main.js?v=11"></script>
+  <script src="js/labs.js?v=14"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>

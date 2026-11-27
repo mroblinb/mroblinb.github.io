@@ -115,6 +115,7 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setFnav(false);
+    if (document.documentElement.classList.contains('is-paused')) return;
     const inHero = window.scrollY < window.innerHeight * 0.5;
     if (!inHero || e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -284,7 +285,7 @@
         const pick = () => selectNode(i);
         g.addEventListener('click', pick);
         g.addEventListener('focus', pick);
-        g.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) pick(); });
+        g.addEventListener('mouseenter', () => { if (!pingMode && window.matchMedia('(hover: hover)').matches) pick(); });
         return g;
       });
       // Leyenda con los tipos de equipo presentes
@@ -295,6 +296,7 @@
     }
 
     function selectNode(i) {
+      if (pingMode) { pickPing(i); return; }
       const { nodes, links } = cur.net;
       const n = nodes[i];
       const near = new Set();
@@ -318,6 +320,149 @@
       if (!reduced) { r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop'); }
     }
 
+    /* ----- Simulación de ping: un paquete recorre los cables de origen a destino ----- */
+    const pingToggle = $('pingToggle'), pingCtrl = $('pingCtrl');
+    const pingFrom = $('pingFrom'), pingTo = $('pingTo');
+    let pingMode = false, pickStep = 0, pingRun = 0, hosts = [];
+    const L3 = ['router', 'mls', 'asa', 'isp'];
+    const ipv4 = (n) => { const f = n.i.find(([, ip]) => /^\d+\.\d+\.\d+\.\d+\//.test(ip)); return f ? f[1].split('/')[0] : null; };
+
+    function bfs(nodes, links, a, b) {
+      const adj = nodes.map(() => []);
+      links.forEach(([x, y], k) => { adj[x].push([y, k]); adj[y].push([x, k]); });
+      const prev = new Map([[a, null]]); const q = [a];
+      while (q.length) {
+        const v = q.shift();
+        if (v === b) break;
+        adj[v].forEach(([w, k]) => { if (!prev.has(w)) { prev.set(w, [v, k]); q.push(w); } });
+      }
+      if (!prev.has(b)) return null;
+      const path = [b], via = [];
+      for (let v = b; prev.get(v); v = prev.get(v)[0]) { via.unshift(prev.get(v)[1]); path.unshift(prev.get(v)[0]); }
+      return { path, via };
+    }
+
+    function setupPing(lab) {
+      pingRun++;
+      const { nodes, links } = lab.net;
+      const order = { pc: 0, laptop: 0, server: 1, phone: 2, router: 3, mls: 3, asa: 3, isp: 4 };
+      hosts = nodes.map((n, i) => ({ n, i, ip: ipv4(n) })).filter((h) => h.ip && h.n.k in order)
+        .sort((a, b) => order[a.n.k] - order[b.n.k] || label(a.n).localeCompare(label(b.n), 'es', { numeric: true }));
+      const opts = hosts.map((h) => `<option value="${h.i}">${esc(label(h.n))} · ${esc(h.ip)}</option>`).join('');
+      pingFrom.innerHTML = opts; pingTo.innerHTML = opts;
+      // Por defecto: dos equipos finales lo más alejados posible
+      const ends = hosts.filter((h) => ['pc', 'laptop'].includes(h.n.k));
+      if (ends.length > 1) {
+        let best = [ends[0].i, ends[1].i], len = -1;
+        ends.slice(0, 12).forEach((a) => ends.forEach((b) => {
+          const r = a !== b && bfs(nodes, links, a.i, b.i);
+          if (r && r.path.length > len) { len = r.path.length; best = [a.i, b.i]; }
+        }));
+        pingFrom.value = best[0]; pingTo.value = best[1];
+      } else if (hosts.length > 1) { pingFrom.value = hosts[0].i; pingTo.value = hosts[1].i; }
+      $('ping').hidden = hosts.length < 2;
+      if (pingMode) markEnds();
+    }
+
+    function setPingMode(on) {
+      pingMode = on; pickStep = 0; pingRun++;
+      pingToggle.setAttribute('aria-pressed', String(on));
+      $('pingToggleText').textContent = on ? 'Salir del modo ping' : 'Simular un ping';
+      pingCtrl.hidden = !on;
+      visor.classList.toggle('is-ping', on);
+      clearPath();
+      if (on) {
+        markEnds();
+        $('readout').innerHTML = `<h4>Modo ping<small>como la simulación de Packet Tracer</small></h4>
+          <p>Elige origen y destino en las listas, o pincha dos equipos del esquema, y pulsa <b>Enviar</b>.</p>`;
+      } else {
+        $('readout').innerHTML = `<h4>Pincha un equipo<small>o pasa el ratón por encima</small></h4>
+          <p>Verás sus interfaces, direcciones IP y lo que tiene configurado, sacado del archivo de Packet Tracer.</p>`;
+      }
+    }
+    pingToggle.addEventListener('click', () => setPingMode(!pingMode));
+    [pingFrom, pingTo].forEach((sel) => sel.addEventListener('change', () => { clearPath(); markEnds(); }));
+    $('pingGo').addEventListener('click', () => sendPing());
+
+    function pickPing(i) {
+      if (!hosts.some((h) => h.i === i)) return;      // switches sin IP no hacen ping
+      (pickStep === 0 ? pingFrom : pingTo).value = i;
+      pickStep = 1 - pickStep;
+      clearPath(); markEnds();
+      if (pickStep === 0) sendPing();
+    }
+
+    function clearPath() {
+      gNodes.querySelectorAll('.nm-packet').forEach((p) => p.remove());
+      nodeEls.forEach((g) => g.classList.remove('is-on', 'is-near', 'is-hop', 'is-src', 'is-dst'));
+      linkEls.forEach((l) => l.classList.remove('is-on', 'is-path'));
+    }
+    function markEnds() {
+      nodeEls.forEach((g, k) => {
+        g.classList.toggle('is-src', k === +pingFrom.value);
+        g.classList.toggle('is-dst', k === +pingTo.value);
+      });
+    }
+
+    function sendPing() {
+      const run = ++pingRun;
+      clearPath(); markEnds();
+      const { nodes, links } = cur.net;
+      const a = +pingFrom.value, b = +pingTo.value;
+      const src = nodes[a], dst = nodes[b], dip = ipv4(dst);
+      const head = `<h4>ping ${esc(dip)}<small>${esc(label(src))} → ${esc(label(dst))}</small></h4>`;
+      if (a === b) { $('readout').innerHTML = head + '<p>Elige un destino distinto del origen.</p>'; return; }
+      const r = bfs(nodes, links, a, b);
+      if (!r) {
+        $('readout').innerHTML = head + `<pre class="term">Haciendo ping a ${esc(dip)} con 32 bytes de datos:\nTiempo de espera agotado para esta solicitud.</pre>
+          <p>No hay ningún cable que una los dos equipos: están en escenarios separados.</p>`;
+        popReadout(); return;
+      }
+      const routers = r.path.slice(1, -1).filter((k) => L3.includes(nodes[k].k)).length;
+      const ttl = (['router', 'mls', 'asa', 'isp'].includes(dst.k) ? 255 : 128) - routers;
+      const hopsTxt = r.path.map((k) => esc(label(nodes[k]))).join(' → ');
+      const done = () => {
+        if (run !== pingRun) return;
+        $('readout').innerHTML = head + `<pre class="term">Haciendo ping a ${esc(dip)} con 32 bytes de datos:\nRespuesta desde ${esc(dip)}: bytes=32 tiempo&lt;1ms TTL=${ttl}</pre>
+          <p class="term__path"><b>Recorrido:</b> ${hopsTxt}</p>
+          <p class="term__note">${r.path.length - 1} saltos · ${routers} ${routers === 1 ? 'equipo de capa 3' : 'equipos de capa 3'} en el camino. Simulación visual del recorrido por los cables: no tiene en cuenta ACL, NAT ni VPN.</p>`;
+        popReadout();
+      };
+      $('readout').innerHTML = head + `<pre class="term">Haciendo ping a ${esc(dip)} con 32 bytes de datos:\n<span class="term__cursor">enviando…</span></pre>`;
+      r.via.forEach((k) => linkEls[k].classList.add('is-path'));
+      if (reduced) { r.path.forEach((k) => nodeEls[k].classList.add('is-hop')); done(); return; }
+      const u = parseFloat(svg.style.getPropertyValue('--u')) || 1;
+      const pkt = el('g', { class: 'nm-packet' }, gNodes);
+      el('rect', { x: -9 * u, y: -6.5 * u, width: 18 * u, height: 13 * u, rx: 1.5 * u, 'stroke-width': 1.6 * u }, pkt);
+      el('path', { d: `M${-9 * u} ${-6.5 * u} L0 ${1 * u} L${9 * u} ${-6.5 * u}`, 'stroke-width': 1.6 * u, fill: 'none' }, pkt);
+      const travel = (seq, cls, next) => {
+        pkt.setAttribute('class', 'nm-packet ' + cls);
+        let seg = 0, t0 = null;
+        const step = (ts) => {
+          if (run !== pingRun) { pkt.remove(); return; }
+          const A = nodes[seq[seg]], B = nodes[seq[seg + 1]];
+          const dist = Math.hypot(B.x - A.x, B.y - A.y);
+          const dur = Math.max(160, (dist / u) * 2.2);
+          if (t0 === null) t0 = ts;
+          const p = Math.min(1, (ts - t0) / dur);
+          const e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+          pkt.setAttribute('transform', `translate(${A.x + (B.x - A.x) * e} ${A.y + (B.y - A.y) * e})`);
+          if (p >= 1) {
+            nodeEls[seq[seg + 1]].classList.add('is-hop');
+            seg++; t0 = null;
+            if (seg >= seq.length - 1) { next(); return; }
+          }
+          requestAnimationFrame(step);
+        };
+        nodeEls[seq[0]].classList.add('is-hop');
+        requestAnimationFrame(step);
+      };
+      travel(r.path, 'is-req', () => setTimeout(() => {
+        if (run !== pingRun) { pkt.remove(); return; }
+        travel([...r.path].reverse(), 'is-rep', () => { pkt.remove(); done(); });
+      }, 180));
+    }
+
     function stats(nodes) {
       const c = (...k) => nodes.filter((n) => k.includes(n.k)).length;
       const list = [
@@ -336,6 +481,7 @@
       $('vBullets').innerHTML = lab.bullets.map((b) => `<li>${esc(b)}</li>`).join('');
       $('vChips').innerHTML = lab.chips.map((c) => `<li class="chip">${esc(c)}</li>`).join('');
       renderMap(lab);
+      setupPing(lab);
       $('readout').innerHTML = `<h4>Pincha un equipo<small>o pasa el ratón por encima</small></h4>
         <p>Verás sus interfaces, direcciones IP y lo que tiene configurado, sacado del archivo de Packet Tracer.</p>`;
       cards.forEach((c) => {
@@ -413,7 +559,74 @@
     if (fnav.classList.contains('is-open') && !fnav.contains(e.target)) setFnav(false);
   });
 
+  /* ---------- 7b. Menú de pausa (Esc) ---------- */
+  const pause = $('pause');
+  const pauseMenu = $('pauseMenu');
+  const pauseIds = Object.keys(info);
+  pauseMenu.innerHTML = pauseIds.map((id, i) =>
+    `<a class="pitem" href="#${id}" style="--i:${i}"><small>${esc(info[id].num)}</small><span>${esc(info[id].label)}</span></a>`).join('');
+  const pitems = [...pauseMenu.querySelectorAll('.pitem')];
+  let pcur = 0, lastFocus = null, currentId = 'inicio';
+  const pselect = (i, focus = true) => {
+    pcur = (i + pitems.length) % pitems.length;
+    pitems.forEach((a, k) => a.classList.toggle('is-active', k === pcur));
+    if (focus) pitems[pcur].focus({ preventScroll: true });
+  };
+  pitems.forEach((a, i) => {
+    a.addEventListener('mouseenter', () => pselect(i, false));
+    a.addEventListener('focus', () => pselect(i, false));
+    a.addEventListener('click', () => setPause(false, true));
+  });
+
+  function setPause(open, viaLink) {
+    if (open === !pause.hidden) return;
+    if (open) {
+      setFnav(false);
+      lastFocus = document.activeElement;
+      $('pauseWhere').textContent = (info[currentId] && info[currentId].label) || 'Inicio';
+      pause.hidden = false;
+      document.documentElement.classList.add('is-paused');
+      requestAnimationFrame(() => pause.classList.add('is-open'));
+      pselect(Math.max(0, pauseIds.indexOf(currentId)));
+    } else {
+      pause.classList.remove('is-open');
+      document.documentElement.classList.remove('is-paused');
+      setTimeout(() => { if (!pause.classList.contains('is-open')) pause.hidden = true; }, reduced ? 0 : 350);
+      if (!viaLink && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+  }
+  $('pauseBtn').addEventListener('click', () => setPause(true));
+  $('pauseFab').addEventListener('click', () => setPause(true));
+  $('pauseClose').addEventListener('click', () => setPause(false));
+  pause.addEventListener('click', (e) => { if (e.target.closest('.pause__bg')) setPause(false); });
+
+  $('pauseCopy').addEventListener('click', (e) => {
+    const b = e.currentTarget, mail = b.dataset.mail;
+    const ok = () => { b.textContent = '¡Copiado!'; setTimeout(() => { b.textContent = 'Copiar correo'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(mail).then(ok, () => { b.textContent = mail; });
+    else b.textContent = mail;
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const open = !pause.hidden;
+    if (e.key === 'Escape') {
+      if (!open && fnav.classList.contains('is-open')) return;   // primero se cierra el menú flotante
+      e.preventDefault(); e.stopImmediatePropagation(); setPause(!open); return;
+    }
+    if (!open) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); e.stopImmediatePropagation(); pselect(pcur + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); e.stopImmediatePropagation(); pselect(pcur - 1); }
+    else if (e.key === 'Tab') {
+      // El foco no sale del menú mientras está abierto
+      const f = [...pause.querySelectorAll('a, button')];
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  }, true);
+
   const setCurrent = (id) => {
+    currentId = id;
     fnavLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
     if (info[id]) { $('fnavNum').textContent = info[id].num; $('fnavLabel').textContent = info[id].label; }
   };
@@ -422,6 +635,7 @@
   const onScroll = () => {
     const away = window.scrollY > hero.offsetHeight * 0.65;
     fnav.classList.toggle('is-on', away);
+    $('pauseFab').classList.toggle('is-on', away);
     if (!away) { setFnav(false); setCurrent('inicio'); }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
