@@ -13,7 +13,7 @@
 
   const LINES = {
     mayor: ['¡Hola! Soy la hermana mayor', '¿Ves la estrella grande? Es nuestra madre', 'Me gusta mirarte', '¡Ay, cosquillas!'],
-    mediana: ['¡Aquí sigo!', 'Pulsa Esc para el menú de pausa', 'No me pierdas de vista', '¡Hop!'],
+    mediana: ['¡Hola! Soy la hermana mediana', '¡Aquí sigo!', 'Pulsa Esc para el menú de pausa', 'No me pierdas de vista', '¡Hop!'],
     pequena: ['¡Hola! Soy la pequeña', 'Marco contesta rápido', '¡Escríbele!', 'Me encanta esta tarjeta'],
   };
   const SECTION_LINES = {
