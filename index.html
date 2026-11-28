@@ -30,8 +30,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Número de versión (?v=15): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <!-- Número de versión (?v=16): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
+  <link rel="stylesheet" href="css/style.css?v=16">
 
   <!-- Activa las animaciones solo si JavaScript funciona -->
   <script>document.documentElement.classList.add('js');</script>
@@ -68,6 +68,8 @@
         <span class="name__word name__word--1">Marco</span>
         <span class="name__word name__word--2">Roblin</span>
         <span class="name__word name__word--3">Bianchi</span>
+        <!-- Estrella hermana mayor (js/estrellas.js) -->
+        <span class="buddy buddy--mayor" data-buddy="mayor" title="La hermana mayor"></span>
       </h1>
       <p class="tagline">
         <strong>Estudiante de ASIR</strong>
@@ -692,7 +694,10 @@
       </header>
 
       <div class="contact">
-        <div class="card-call reveal">
+        <div class="card-call-wrap reveal">
+        <!-- Estrella hermana pequeña (js/estrellas.js) -->
+        <span class="buddy buddy--pequena" data-buddy="pequena" title="La hermana pequeña"></span>
+        <div class="card-call">
           <span class="tag card-call__label">Tarjeta de presentación</span>
           <p class="card-call__intro">¿Hablamos?</p>
           <a class="card-call__mail" href="mailto:marcoroblinbianchi@gmail.com">marcoroblinbianchi@gmail.com</a>
@@ -701,6 +706,7 @@
             <li><span>Dirección</span><p>Madrid, 28007</p></li>
           </ul>
           <span class="card-call__sign">— Marco Roblin Bianchi</span>
+        </div>
         </div>
 
         <div class="socials reveal">
@@ -728,6 +734,9 @@
       <span class="fnav__icon" aria-hidden="true"></span>
     </button>
   </div>
+
+  <!-- Estrella hermana mediana: te acompaña por toda la web (js/estrellas.js) -->
+  <span class="buddy buddy--mediana" data-buddy="mediana" title="La hermana mediana"></span>
 
   <!-- Botón de pausa flotante (visible al bajar de la portada) -->
   <button class="pausefab" id="pauseFab" type="button" aria-haspopup="dialog" aria-controls="pause" aria-label="Abrir menú de pausa">
@@ -851,8 +860,9 @@
   <!-- Cortinilla de transición entre secciones -->
   <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><div class="wipe__text" id="wipeText"></div></div>
 
-  <script src="js/labs.js?v=15"></script>
-  <script src="js/main.js?v=15"></script>
-  <script src="js/buscaminas.js?v=15"></script>
+  <script src="js/labs.js?v=16"></script>
+  <script src="js/main.js?v=16"></script>
+  <script src="js/buscaminas.js?v=16"></script>
+  <script src="js/estrellas.js?v=16"></script>
 </body>
 </html>

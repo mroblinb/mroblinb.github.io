@@ -52,6 +52,7 @@
     bump();
     const n = filled();
     star.setAttribute('aria-label', `Estrella: ${n} de 10`);
+    document.dispatchEvent(new CustomEvent('star:fill', { detail: { filled: n, total: pieces.length } }));
     if (n === pieces.length) { star.classList.add('is-full'); showPrompt(true); }
   }
   function resetStar() {
