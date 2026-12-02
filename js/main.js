@@ -225,14 +225,14 @@
     const svg = $('netmap');
     const KINDS = {
       router: 'Router', mls: 'Switch multicapa', switch: 'Switch', asa: 'Firewall ASA', server: 'Servidor',
-      pc: 'PC', laptop: 'Portátil', phone: 'Teléfono IP', ap: 'Punto de acceso WiFi', iot: 'Dispositivo IoT', isp: 'Internet / ISP',
+      pc: 'PC', laptop: 'Portátil', phone: 'Teléfono IP', ap: 'Punto de acceso WiFi', iot: 'Dispositivo IoT', isp: 'Internet / ISP', sniffer: 'Sniffer',
     };
     const IOT = {
       'Door': 'Puerta inteligente', 'Garage Door': 'Puerta de garaje', 'Window': 'Ventana', 'Webcam': 'Webcam',
       'RFID Reader': 'Lector RFID', 'RFID Card': 'Tarjeta RFID', 'Appliance': 'Cafetera', 'Humidifier': 'Humidificador',
       'Fan': 'Ventilador', 'Light': 'Luz', 'Air Conditioner': 'Aire acondicionado',
     };
-    const LABELLED = ['router', 'mls', 'asa', 'isp', 'server', 'ap'];
+    const LABELLED = ['router', 'mls', 'asa', 'isp', 'server', 'ap', 'sniffer'];
 
     // Iconos (símbolos SVG reutilizables)
     svg.innerHTML = `<defs>
@@ -246,6 +246,7 @@
       <symbol id="i-laptop" viewBox="-20 -20 40 40"><rect x="-11" y="-11" width="22" height="15" class="ic-ink"/><path d="M-16 8h32" class="ic-line"/></symbol>
       <symbol id="i-phone" viewBox="-20 -20 40 40"><rect x="-9" y="-13" width="18" height="26" rx="2" class="ic-ink"/><path d="M-4 6h8" class="ic-line"/></symbol>
       <symbol id="i-ap" viewBox="-20 -20 40 40"><rect x="-13" y="2" width="26" height="10" class="ic-white"/><path d="M-9-6a13 13 0 0 1 18 0M-5-1a7 7 0 0 1 10 0" class="ic-line"/></symbol>
+      <symbol id="i-sniffer" viewBox="-20 -20 40 40"><circle cx="-3" cy="-3" r="10" class="ic-ink"/><path d="M4 4l10 10" class="ic-line"/><path d="M-9-3h3l2-4 3 8 2-4h3" class="ic-line"/></symbol>
       <symbol id="i-iot" viewBox="-20 -20 40 40"><path d="M0-11 11 0 0 11-11 0z" class="ic-iot"/></symbol>
     </defs><g id="nmLinks"></g><g id="nmNodes"></g>`;
     const gLinks = $('nmLinks'), gNodes = $('nmNodes');
@@ -274,7 +275,7 @@
       }, gLinks));
       nodeEls = nodes.map((n, i) => {
         const big = ['router', 'mls', 'asa', 'isp'].includes(n.k);
-        const size = (big ? 34 : n.k === 'switch' || n.k === 'server' || n.k === 'ap' ? 28 : 20) * u;
+        const size = (big ? 34 : n.k === 'switch' || n.k === 'server' || n.k === 'ap' || n.k === 'sniffer' ? 28 : 20) * u;
         const g = el('g', { class: `nm-node nm-node--${n.k}`, tabindex: 0, role: 'button', 'aria-label': `${label(n)}, ${KINDS[n.k]}` }, gNodes);
         el('circle', { class: 'nm-halo', cx: n.x, cy: n.y, r: size * 0.75 }, g);
         el('use', { href: `#i-${n.k}`, x: n.x - size / 2, y: n.y - size / 2, width: size, height: size }, g);
@@ -535,7 +536,7 @@
       cards.forEach((c) => { c.hidden = cat !== 'all' && c.dataset.cat !== cat; });
     }));
 
-    fill(LABS[0]);
+    fill(LABS.find((l) => l.default) || LABS[0]);
   }
 
   /* ---------- 7. Menú flotante (abajo a la derecha) ---------- */
