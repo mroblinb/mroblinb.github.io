@@ -9,6 +9,8 @@
   const $ = (id) => document.getElementById(id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
+  const I18N = window.I18N || { lang: 'es', t: (es) => es, onChange() {} };
+  const T = (es, en) => I18N.t(es, en);
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } },
@@ -39,7 +41,8 @@
   star.append(body);
   star.setAttribute('tabindex', '0');
   star.setAttribute('role', 'button');
-  star.setAttribute('aria-label', 'Estrella: 0 de 10');
+  const starLabel = (n) => T(`Estrella: ${n} de 10`, `Star: ${n} of 10`);
+  star.setAttribute('aria-label', starLabel(0));
 
   const filled = () => pieces.filter((p) => p.classList.contains('is-filled')).length;
   function bump() {
@@ -51,14 +54,14 @@
     piece.classList.add('is-filled');
     bump();
     const n = filled();
-    star.setAttribute('aria-label', `Estrella: ${n} de 10`);
+    star.setAttribute('aria-label', starLabel(n));
     document.dispatchEvent(new CustomEvent('star:fill', { detail: { filled: n, total: pieces.length } }));
     if (n === pieces.length) { star.classList.add('is-full'); showPrompt(true); }
   }
   function resetStar() {
     pieces.forEach((p) => p.classList.remove('is-filled'));
     star.classList.remove('is-full');
-    star.setAttribute('aria-label', 'Estrella: 0 de 10');
+    star.setAttribute('aria-label', starLabel(0));
   }
   pieces.forEach((p) => p.addEventListener('click', (e) => { e.stopPropagation(); fill(p); }));
   star.addEventListener('click', () => { if (filled() === pieces.length) showPrompt(true); });
@@ -88,10 +91,10 @@
   const game = $('mines');
   const grid = $('mGrid');
   const LEVELS = {
-    beginner: { name: 'Principiante', rows: 8, cols: 8, mines: 10 },
-    intermediate: { name: 'Intermedio', rows: 16, cols: 16, mines: 40 },
-    expert: { name: 'Experto', rows: 16, cols: 30, mines: 99 },
-    custom: { name: 'Personalizado', rows: 12, cols: 20, mines: 40 },
+    beginner: { name: 'Principiante', name_en: 'Beginner', rows: 8, cols: 8, mines: 10 },
+    intermediate: { name: 'Intermedio', name_en: 'Intermediate', rows: 16, cols: 16, mines: 40 },
+    expert: { name: 'Experto', name_en: 'Expert', rows: 16, cols: 30, mines: 99 },
+    custom: { name: 'Personalizado', name_en: 'Custom', rows: 12, cols: 20, mines: 40 },
   };
   const saved = store.get('mines.custom');
   if (saved) Object.assign(LEVELS.custom, saved);
@@ -103,6 +106,8 @@
   let R, Cc, M, cells, state, opened, flags, timer, seconds, paused, focusIdx;
   // state: 'ready' | 'play' | 'won' | 'lost'
 
+  const lvName = (k) => T(LEVELS[k].name, LEVELS[k].name_en);
+  const cellLabel = (i) => T(`Casilla ${Math.floor(i / Cc) + 1}, ${(i % Cc) + 1}`, `Square ${Math.floor(i / Cc) + 1}, ${(i % Cc) + 1}`);
   const narrow = () => window.matchMedia('(max-width: 700px)').matches;
   function dims() {
     const L = LEVELS[level];
@@ -130,6 +135,7 @@
     M = Math.min(M, R * Cc - 1);
     cells = Array.from({ length: R * Cc }, () => ({ mine: false, n: 0, open: false, mark: 0 })); // mark: 0 nada, 1 bandera, 2 ?
     state = 'ready'; opened = 0; flags = 0; seconds = 0; paused = false; focusIdx = 0;
+    lastResult = null;
     clearInterval(timer); timer = null;
     setFace('smile'); updCounter(); updTimer();
     $('mResult').hidden = true;
@@ -139,7 +145,7 @@
     grid.style.setProperty('--rows', R);
     grid.setAttribute('aria-rowcount', R); grid.setAttribute('aria-colcount', Cc);
     let html = '';
-    for (let i = 0; i < R * Cc; i++) html += `<button class="mc" type="button" data-i="${i}" tabindex="${i === 0 ? 0 : -1}" aria-label="Casilla ${Math.floor(i / Cc) + 1}, ${(i % Cc) + 1}"></button>`;
+    for (let i = 0; i < R * Cc; i++) html += `<button class="mc" type="button" data-i="${i}" tabindex="${i === 0 ? 0 : -1}" aria-label="${cellLabel(i)}"></button>`;
     grid.innerHTML = html;
     sizeCells();
     renderLevelUI();
@@ -181,10 +187,10 @@
       b.classList.add('is-open');
       if (c.mine) b.classList.add('is-mine');
       else if (c.n) { b.classList.add('n' + c.n); b.textContent = c.n; }
-      b.setAttribute('aria-label', c.mine ? 'Mina' : c.n ? `${c.n} minas alrededor` : 'Vacía');
-    } else if (c.mark === 1) { b.classList.add('is-flag'); b.setAttribute('aria-label', 'Bandera'); }
-    else if (c.mark === 2) { b.classList.add('is-q'); b.textContent = '?'; b.setAttribute('aria-label', 'Interrogación'); }
-    else b.setAttribute('aria-label', `Casilla ${Math.floor(i / Cc) + 1}, ${(i % Cc) + 1}`);
+      b.setAttribute('aria-label', c.mine ? T('Mina', 'Mine') : c.n ? T(`${c.n} minas alrededor`, `${c.n} mines around`) : T('Vacía', 'Empty'));
+    } else if (c.mark === 1) { b.classList.add('is-flag'); b.setAttribute('aria-label', T('Bandera', 'Flag')); }
+    else if (c.mark === 2) { b.classList.add('is-q'); b.textContent = '?'; b.setAttribute('aria-label', T('Interrogación', 'Question mark')); }
+    else b.setAttribute('aria-label', cellLabel(i));
   }
 
   function open(i) {
@@ -230,7 +236,7 @@
     state = 'lost'; clearInterval(timer); setFace('dead');
     cells.forEach((c, k) => {
       if (c.mine && c.mark !== 1) { c.open = true; paint(k); }
-      else if (!c.mine && c.mark === 1) { btn(k).className = 'mc is-open is-wrong'; btn(k).setAttribute('aria-label', 'Bandera incorrecta'); }
+      else if (!c.mine && c.mark === 1) { btn(k).className = 'mc is-open is-wrong'; btn(k).setAttribute('aria-label', T('Bandera incorrecta', 'Wrong flag')); }
     });
     btn(i).classList.add('is-boom');
     result(false);
@@ -249,13 +255,12 @@
     showRecord();
   }
 
+  let lastResult = null;
   function result(won, rec) {
+    lastResult = { won, rec };
     const box = $('mResult');
     box.dataset.kind = won ? 'win' : 'lose';
-    $('mResultTitle').textContent = won ? '¡Despejado!' : '¡Boom!';
-    $('mResultText').textContent = won
-      ? `${LEVELS[level].name} en ${seconds} s${rec ? ' · ¡nuevo récord!' : ''}`
-      : 'Has pisado una mina. ¿Lo intentas otra vez?';
+    resultText();
     box.hidden = false;
     setTimeout(() => {
       $('mRetry').focus({ preventScroll: true });
@@ -263,10 +268,20 @@
     }, reduced ? 0 : 450);
   }
 
+  function resultText() {
+    if (!lastResult) return;
+    const { won, rec } = lastResult;
+    $('mResultTitle').textContent = won ? T('¡Despejado!', 'Cleared!') : T('¡Boom!', 'Boom!');
+    $('mResultText').textContent = won
+      ? T(`${lvName(level)} en ${seconds} s${rec ? ' · ¡nuevo récord!' : ''}`, `${lvName(level)} in ${seconds} s${rec ? ' · new record!' : ''}`)
+      : T('Has pisado una mina. ¿Lo intentas otra vez?', 'You stepped on a mine. Try again?');
+  }
+
   function showRecord() {
     const best = store.get('mines.best') || {};
-    $('mBest').textContent = level === 'custom' ? 'Sin récord en personalizado'
-      : best[level] ? `Récord en ${LEVELS[level].name.toLowerCase()}: ${best[level]} s` : `Aún sin récord en ${LEVELS[level].name.toLowerCase()}`;
+    $('mBest').textContent = level === 'custom' ? T('Sin récord en personalizado', 'No records in custom mode')
+      : best[level] ? T(`Récord en ${lvName(level).toLowerCase()}: ${best[level]} s`, `${lvName(level)} record: ${best[level]} s`)
+        : T(`Aún sin récord en ${lvName(level).toLowerCase()}`, `No ${lvName(level).toLowerCase()} record yet`);
   }
 
   function renderLevelUI() {
@@ -377,6 +392,14 @@
       else if (!e.shiftKey && k === f.length - 1) { e.preventDefault(); f[0].focus(); }
     }
   }, true);
+
+  // Cambio de idioma con el juego abierto
+  I18N.onChange(() => {
+    star.setAttribute('aria-label', starLabel(filled()));
+    if (game.hidden) return;
+    showRecord(); resultText();
+    if (cells && (state === 'ready' || state === 'play')) cells.forEach((_, i) => paint(i));
+  });
 
   let lastFocus = null;
   function openGame() {

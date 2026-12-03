@@ -4,17 +4,35 @@
    - Mayor (blanca): en la portada, junto a tu nombre.
    - Mediana (roja): te acompaña por toda la web, abajo a la izquierda.
    - Pequeña (negra): asomada a la tarjeta de contacto.
-   Los textos de cada una se editan en LINES.
+   Los textos de cada una se editan en LINES (español) y LINES_EN (inglés).
    ========================================================= */
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
+  const I18N = window.I18N || { lang: 'es', t: (es) => es, onChange() {} };
+  const T = (es, en) => I18N.t(es, en);
 
   const LINES = {
     mayor: ['¡Hola! Soy la hermana mayor', '¿Ves la estrella grande? Es nuestra madre', 'Me gusta mirarte', '¡Ay, cosquillas!'],
     mediana: ['¡Hola! Soy la hermana mediana', '¡Aquí sigo!', 'Pulsa Esc para el menú de pausa', 'No me pierdas de vista', '¡Hop!'],
     pequena: ['¡Hola! Soy la pequeña', 'Marco contesta rápido', '¡Escríbele!', 'Me encanta esta tarjeta'],
+  };
+  const LINES_EN = {
+    mayor: ["Hi! I'm the big sister", 'See the big star? That is our mum', 'I like watching you', 'Hey, that tickles!'],
+    mediana: ["Hi! I'm the middle sister", 'Still here!', 'Press Esc for the pause menu', "Don't lose sight of me", 'Hop!'],
+    pequena: ["Hi! I'm the little one", 'Marco replies fast', 'Write to him!', 'I love this card'],
+  };
+  const SECTION_LINES_EN = {
+    'sobre-mi': 'This is Marco',
+    skills: 'Click an area of the wheel',
+    experiencia: 'His path, step by step',
+    formacion: 'This is where he studies ASIR',
+    cursos: 'Flip the cards!',
+    portfolio: 'Projects with their code',
+    laboratorio: 'Try sending a ping!',
+    idiomas: 'He speaks four languages',
+    contacto: 'My little sister is waiting there',
   };
   const SECTION_LINES = {
     'sobre-mi': 'Este es Marco',
@@ -70,7 +88,8 @@
     };
     el.addEventListener('click', () => {
       hop(b); mood(b, 'surprised', 700);
-      say(b, LINES[name][b.line++ % LINES[name].length]);
+      const lines = I18N.lang === 'en' ? LINES_EN[name] : LINES[name];
+      say(b, lines[b.line++ % lines.length]);
     });
     return b;
   }
@@ -154,12 +173,12 @@
   /* ----- Reacciones de cada hermana ----- */
   // Mayor: saluda una vez y anima con la estrella grande de la portada
   if (by.mayor) {
-    setTimeout(() => { if (window.scrollY < innerHeight * .5) { say(by.mayor, window.matchMedia('(hover: hover)').matches ? '¡Hola! Mueve el ratón' : '¡Hola! Toca la pantalla'); mood(by.mayor, 'happy', 1600); } }, 2200);
+    setTimeout(() => { if (window.scrollY < innerHeight * .5) { say(by.mayor, window.matchMedia('(hover: hover)').matches ? T('¡Hola! Mueve el ratón', 'Hi! Move your mouse') : T('¡Hola! Toca la pantalla', 'Hi! Tap the screen')); mood(by.mayor, 'happy', 1600); } }, 2200);
     document.addEventListener('star:fill', (e) => {
       const n = e.detail.filled, total = e.detail.total;
-      if (n === 1) say(by.mayor, '¡Eso es! Sigue…');
-      else if (n === Math.ceil(total / 2)) say(by.mayor, '¡Ya vas por la mitad!');
-      else if (n === total) { say(by.mayor, '¡Lo conseguiste!', 3200); mood(by.mayor, 'happy', 2500); hop(by.mayor); }
+      if (n === 1) say(by.mayor, T('¡Eso es! Sigue…', "That's it! Keep going…"));
+      else if (n === Math.ceil(total / 2)) say(by.mayor, T('¡Ya vas por la mitad!', 'Halfway there!'));
+      else if (n === total) { say(by.mayor, T('¡Lo conseguiste!', 'You did it!'), 3200); mood(by.mayor, 'happy', 2500); hop(by.mayor); }
     });
   }
 
@@ -171,7 +190,7 @@
       if (!e.isIntersecting || seen.has(id) || !SECTION_LINES[id]) return;
       if (!by.mediana.el.classList.contains('is-on')) return;
       seen.add(id);
-      say(by.mediana, SECTION_LINES[id]); hop(by.mediana);
+      say(by.mediana, T(SECTION_LINES[id], SECTION_LINES_EN[id])); hop(by.mediana);
     }), { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('section[id]').forEach((s) => so.observe(s));
     // Aparece al bajar de la portada, igual que el botón de pausa
@@ -183,7 +202,7 @@
   // Pequeña: se alegra cuando pasas por el correo o el teléfono
   if (by.pequena) {
     document.querySelectorAll('.card-call a').forEach((a) => {
-      a.addEventListener('mouseenter', () => { mood(by.pequena, 'happy'); say(by.pequena, '¡Escríbele!'); });
+      a.addEventListener('mouseenter', () => { mood(by.pequena, 'happy'); say(by.pequena, T('¡Escríbele!', 'Write to him!')); });
       a.addEventListener('mouseleave', () => mood(by.pequena, ''));
       a.addEventListener('focus', () => mood(by.pequena, 'happy'));
       a.addEventListener('blur', () => mood(by.pequena, ''));

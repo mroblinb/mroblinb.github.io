@@ -1441,3 +1441,25 @@ html.is-paused .buddy--mediana, html.is-gaming .buddy--mediana { visibility: hid
 @media (prefers-reduced-motion: reduce) {
   .buddy__svg, .buddy.is-hop .buddy__svg { animation: none; }
 }
+
+/* =========================================================
+   SELECTOR DE IDIOMA (ES | EN)
+   ========================================================= */
+html.i18n-wait body { visibility: hidden; }
+.langsw { display: inline-flex; transform: skewX(-10deg); border: 2px solid var(--white); box-shadow: 4px 4px 0 var(--red); }
+.langsw button {
+  min-width: 2.6rem; min-height: 2.1rem; padding: .2rem .55rem;
+  font-family: var(--sub); font-size: 1.05rem; letter-spacing: .12em;
+  color: var(--white); background: var(--bg);
+  transition: background .2s, color .2s;
+}
+.langsw button + button { border-left: 2px solid var(--white); }
+.langsw button[aria-pressed="true"] { background: var(--white); color: var(--bg); }
+.langsw button:hover:not([aria-pressed="true"]) { background: var(--red); }
+.langsw button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; position: relative; z-index: 1; }
+.hero__top .langsw { margin-right: 1.4rem; }
+.langsw--pause { align-self: flex-start; }
+.langsw--pause button { min-width: 6rem; font-size: 1.1rem; }
+@media (max-width: 960px) {
+  .hero__top .langsw { margin-left: auto; margin-right: 1rem; }
+}

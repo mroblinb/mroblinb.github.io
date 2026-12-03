@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Marco Roblin Bianchi | Portfolio</title>
-  <meta name="description" content="Portfolio de Marco Roblin Bianchi, estudiante de Administración de Sistemas Informáticos en Red (ASIR).">
+  <title data-en="Marco Roblin Bianchi | Portfolio">Marco Roblin Bianchi | Portfolio</title>
+  <meta name="description" content="Portfolio de Marco Roblin Bianchi, estudiante de Administración de Sistemas Informáticos en Red (ASIR)." data-en-content="Portfolio of Marco Roblin Bianchi, Network Computer Systems Administration (ASIR) student.">
   <meta name="theme-color" content="#0d0d0d">
 
   <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, X, Discord...) -->
@@ -30,15 +30,27 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <!-- Número de versión (?v=18): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <!-- Número de versión (?v=19): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
+  <link rel="stylesheet" href="css/style.css?v=19">
 
   <!-- Activa las animaciones solo si JavaScript funciona -->
   <script>document.documentElement.classList.add('js');</script>
+  <!-- Idioma: si la web se va a mostrar en inglés, se oculta un instante para que no se vea el español antes (js/i18n.js) -->
+  <script>
+    (function () {
+      var l = null; try { l = localStorage.getItem('lang'); } catch (e) {}
+      var b = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').toLowerCase();
+      if ((l || (b.indexOf('es') === 0 ? 'es' : 'en')) === 'en') {
+        document.documentElement.lang = 'en';
+        document.documentElement.classList.add('i18n-wait');
+        setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 2500);
+      }
+    })();
+  </script>
 </head>
 <body>
 
-  <a class="skip" href="#sobre-mi">Saltar al contenido</a>
+  <a class="skip" href="#sobre-mi" data-en="Skip to content">Saltar al contenido</a>
 
   <!-- ===================================================== -->
   <!-- PORTADA                                               -->
@@ -54,8 +66,13 @@
     <svg class="hero__star" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg>
 
     <div class="hero__top">
-      <a class="logo" href="#inicio" aria-label="Inicio">M<b>R</b>B</a>
-      <button class="pausebtn" id="pauseBtn" type="button" aria-haspopup="dialog" aria-controls="pause"><kbd>Esc</kbd><span>Pausa</span></button>
+      <a class="logo" href="#inicio" aria-label="Inicio" data-en-aria-label="Home">M<b>R</b>B</a>
+      <button class="pausebtn" id="pauseBtn" type="button" aria-haspopup="dialog" aria-controls="pause"><kbd>Esc</kbd><span data-en="Pause">Pausa</span></button>
+      <!-- Selector de idioma -->
+      <div class="langsw" role="group" aria-label="Idioma · Language">
+        <button type="button" data-set-lang="es" aria-pressed="true" lang="es" title="Español">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
       <div class="clock" aria-hidden="true">
         <div class="clock__time" id="clockTime">00:00</div>
         <div class="clock__date"><span class="tag" id="clockDate">--/-- ---</span></div>
@@ -69,34 +86,34 @@
         <span class="name__word name__word--2">Roblin</span>
         <span class="name__word name__word--3">Bianchi</span>
         <!-- Estrella hermana mayor (js/estrellas.js) -->
-        <span class="buddy buddy--mayor" data-buddy="mayor" title="La hermana mayor"></span>
+        <span class="buddy buddy--mayor" data-buddy="mayor" title="La hermana mayor" data-en-title="The big sister"></span>
       </h1>
       <p class="tagline">
-        <strong>Estudiante de ASIR</strong>
-        <span>Administración de Sistemas Informáticos en Red · Redes, sistemas, bases de datos y desarrollo web</span>
+        <strong data-en="ASIR student">Estudiante de ASIR</strong>
+        <span data-en="Network Computer Systems Administration · Networks, systems, databases and web development">Administración de Sistemas Informáticos en Red · Redes, sistemas, bases de datos y desarrollo web</span>
       </p>
       <div class="hero__actions">
-        <a class="btn btn--white" href="#portfolio">Ver proyectos</a>
-        <a class="btn btn--dark" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">Descargar CV</a>
+        <a class="btn btn--white" href="#portfolio" data-en="View projects">Ver proyectos</a>
+        <a class="btn btn--dark" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf" data-en="Download CV (ES)">Descargar CV</a>
       </div>
     </div>
 
     <!-- Menú principal estilo Persona 5 (ratón o flechas ↑ ↓ y Enter) -->
-    <nav class="menu" id="menu" aria-label="Secciones">
-      <a class="menu__item" style="--i:0" href="#sobre-mi">Sobre mí <small>01</small></a>
-      <a class="menu__item" style="--i:1" href="#skills">Skills <small>02</small></a>
-      <a class="menu__item" style="--i:2" href="#experiencia">Experiencia <small>03</small></a>
-      <a class="menu__item" style="--i:3" href="#formacion">Formación <small>04</small></a>
-      <a class="menu__item" style="--i:4" href="#cursos">Cursos <small>05</small></a>
-      <a class="menu__item" style="--i:5" href="#portfolio">Proyectos <small>06</small></a>
-      <a class="menu__item" style="--i:6" href="#laboratorio">Redes <small>07</small></a>
-      <a class="menu__item" style="--i:7" href="#idiomas">Idiomas <small>08</small></a>
-      <a class="menu__item" style="--i:8" href="#contacto">Contacto <small>09</small></a>
+    <nav class="menu" id="menu" aria-label="Secciones" data-en-aria-label="Sections">
+      <a class="menu__item" style="--i:0" href="#sobre-mi" data-en="About me &lt;small&gt;01&lt;/small&gt;">Sobre mí <small>01</small></a>
+      <a class="menu__item" style="--i:1" href="#skills" data-en="Skills &lt;small&gt;02&lt;/small&gt;">Skills <small>02</small></a>
+      <a class="menu__item" style="--i:2" href="#experiencia" data-en="Experience &lt;small&gt;03&lt;/small&gt;">Experiencia <small>03</small></a>
+      <a class="menu__item" style="--i:3" href="#formacion" data-en="Education &lt;small&gt;04&lt;/small&gt;">Formación <small>04</small></a>
+      <a class="menu__item" style="--i:4" href="#cursos" data-en="Courses &lt;small&gt;05&lt;/small&gt;">Cursos <small>05</small></a>
+      <a class="menu__item" style="--i:5" href="#portfolio" data-en="Projects &lt;small&gt;06&lt;/small&gt;">Proyectos <small>06</small></a>
+      <a class="menu__item" style="--i:6" href="#laboratorio" data-en="Labs &lt;small&gt;07&lt;/small&gt;">Redes <small>07</small></a>
+      <a class="menu__item" style="--i:7" href="#idiomas" data-en="Languages &lt;small&gt;08&lt;/small&gt;">Idiomas <small>08</small></a>
+      <a class="menu__item" style="--i:8" href="#contacto" data-en="Contact &lt;small&gt;09&lt;/small&gt;">Contacto <small>09</small></a>
     </nav>
 
     <div class="hints" aria-hidden="true">
-      <span class="hint"><span class="key">↑</span><span class="key">↓</span> Elegir</span>
-      <span class="hint"><span class="key">Enter</span> Confirmar</span>
+      <span class="hint"><span class="key">↑</span><span class="key">↓</span> <span data-en="Choose">Elegir</span></span>
+      <span class="hint"><span class="key">Enter</span> <span data-en="Confirm">Confirmar</span></span>
     </div>
   </header>
 
@@ -113,15 +130,15 @@
     <section class="section" id="sobre-mi">
       <header class="section__head reveal">
         <span class="tag tag--red section__num">01</span>
-        <h2 class="section__title">Sobre mí</h2>
+        <h2 class="section__title" data-en="About me">Sobre mí</h2>
         <span class="section__ghost" aria-hidden="true">01</span>
       </header>
 
       <div class="about">
         <figure class="dossier reveal">
-          <span class="tag dossier__label">Expediente</span>
+          <span class="tag dossier__label" data-en="Case file">Expediente</span>
           <div class="dossier__photo">
-            <img src="img/foto.jpg" alt="Foto de Marco Roblin Bianchi" onerror="this.remove()">
+            <img src="img/foto.jpg" alt="Foto de Marco Roblin Bianchi" data-en-alt="Photo of Marco Roblin Bianchi" onerror="this.remove()">
           </div>
           <figcaption class="dossier__caption">
             <strong>Marco Roblin Bianchi</strong>
@@ -130,27 +147,27 @@
         </figure>
 
         <div class="panel about__text reveal">
-          <p class="lead">Estudiante de Administración de Sistemas Informáticos en Red (ASIR).</p>
-          <p>
+          <p class="lead" data-en="Network Computer Systems Administration (ASIR) student.">Estudiante de Administración de Sistemas Informáticos en Red (ASIR).</p>
+          <p data-en="Hard-working and responsible, eager to learn and improve. I adapt well to new work environments and work well in a team thanks to my hands-on experience.">
             Persona aplicada y responsable, con ganas de aprender y mejorar.
             Me adapto bien a entornos de trabajo nuevos y tengo un buen desempeño en equipo
             gracias a mis experiencias prácticas.
           </p>
-          <p>
+          <p data-en="I am interested in networks and their administration, databases and web development, and I use this portfolio to show what I am learning and building.">
             Me interesan las redes y su administración, las bases de datos y el desarrollo web,
             y utilizo este portfolio para mostrar lo que voy aprendiendo y construyendo.
           </p>
 
           <!-- Datos prácticos: edítalos aquí si cambia algo -->
           <div class="facts">
-            <span class="tag tag--red facts__label">Datos prácticos</span>
+            <span class="tag tag--red facts__label" data-en="Key facts">Datos prácticos</span>
             <dl>
-              <div><dt>Prácticas</dt><dd>Desde marzo de 2027</dd></div>
-              <div><dt>Disponibilidad</dt><dd>Total desde el inicio de las prácticas</dd></div>
-              <div><dt>Modalidad</dt><dd>Presencial, híbrida o remota</dd></div>
-              <div><dt>Desplazamiento</dt><dd>Transporte público en Madrid</dd></div>
-              <div><dt>Fin de ASIR</dt><dd>2027</dd></div>
-              <div><dt>Carnet de conducir</dt><dd>En curso (verano de 2027)</dd></div>
+              <div><dt data-en="Internship">Prácticas</dt><dd data-en="From March 2027">Desde marzo de 2027</dd></div>
+              <div><dt data-en="Availability">Disponibilidad</dt><dd data-en="Full-time from the start of the internship">Total desde el inicio de las prácticas</dd></div>
+              <div><dt data-en="Work mode">Modalidad</dt><dd data-en="On-site, hybrid or remote">Presencial, híbrida o remota</dd></div>
+              <div><dt data-en="Commuting">Desplazamiento</dt><dd data-en="Public transport in Madrid">Transporte público en Madrid</dd></div>
+              <div><dt data-en="ASIR completion">Fin de ASIR</dt><dd data-en="2027">2027</dd></div>
+              <div><dt data-en="Driving licence">Carnet de conducir</dt><dd data-en="In progress (summer 2027)">En curso (verano de 2027)</dd></div>
             </dl>
           </div>
 
@@ -158,9 +175,9 @@
           <div class="about__cta">
             <a class="btn btn--white" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">
               <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v10M3.5 7 8 11.5 12.5 7M2 15h12"/></svg>
-              Descargar CV
+              <span data-en="Download CV">Descargar CV</span>
             </a>
-            <span class="about__note">PDF · Actualizado 2026</span>
+            <span class="about__note" data-en="PDF in Spanish · Updated 2026">PDF · Actualizado 2026</span>
           </div>
         </div>
       </div>
@@ -179,10 +196,10 @@
       </header>
 
       <div class="stats reveal" id="stats">
-        <span class="tag stats__label">Estadísticas</span>
-        <svg class="radar" id="radar" viewBox="-95 -25 590 450" role="img" aria-label="Rueda de áreas de conocimiento"></svg>
+        <span class="tag stats__label" data-en="Stats">Estadísticas</span>
+        <svg class="radar" id="radar" viewBox="-95 -25 590 450" role="img" aria-label="Rueda de áreas de conocimiento" data-en-aria-label="Wheel of skill areas"></svg>
         <div class="stats__side">
-          <div class="statlist" id="statlist" role="tablist" aria-label="Áreas"></div>
+          <div class="statlist" id="statlist" role="tablist" aria-label="Áreas" data-en-aria-label="Areas"></div>
           <div class="detail" id="detail" aria-live="polite">
             <h3 class="detail__title" id="detailTitle"></h3>
             <ul class="chips" id="detailChips"></ul>
@@ -193,20 +210,20 @@
       <!-- Otras skills (fuera del gráfico) -->
       <div class="extras">
         <article class="mini reveal">
-          <h3 class="mini__title">Sostenibilidad aplicada al sistema productivo</h3>
+          <h3 class="mini__title" data-en="Sustainability applied to the production system">Sostenibilidad aplicada al sistema productivo</h3>
           <ul class="chips chips--static">
-            <li class="chip">ODS</li>
+            <li class="chip" data-en="SDGs">ODS</li>
             <li class="chip">Agenda 2030</li>
-            <li class="chip">ASG</li>
+            <li class="chip" data-en="ESG">ASG</li>
           </ul>
         </article>
         <article class="mini reveal">
-          <h3 class="mini__title">Otras skills</h3>
+          <h3 class="mini__title" data-en="Other skills">Otras skills</h3>
           <ul class="chips chips--static">
             <li class="chip">Canva</li>
             <li class="chip">Notion</li>
             <li class="chip">GitHub</li>
-            <li class="chip">IA</li>
+            <li class="chip" data-en="AI">IA</li>
           </ul>
         </article>
       </div>
@@ -218,48 +235,48 @@
     <section class="section" id="experiencia">
       <header class="section__head reveal">
         <span class="tag tag--red section__num">03</span>
-        <h2 class="section__title">Experiencia</h2>
+        <h2 class="section__title" data-en="Experience">Experiencia</h2>
         <span class="section__ghost" aria-hidden="true">03</span>
       </header>
 
       <div class="timeline">
         <article class="entry reveal">
-          <span class="tag entry__date">Junio 2026 – Agosto 2026</span>
+          <span class="tag entry__date" data-en="June 2026 – August 2026">Junio 2026 – Agosto 2026</span>
           <div class="entry__body">
-            <h3 class="entry__title">Recepcionista de hotel</h3>
+            <h3 class="entry__title" data-en="Hotel receptionist">Recepcionista de hotel</h3>
             <p class="entry__org">Jamax Ibiza SL</p>
             <ul class="list">
-              <li>Atención a las necesidades del cliente</li>
-              <li>Atención al cliente</li>
-              <li>Reserva de servicios</li>
-              <li>Administración de alojamiento</li>
+              <li data-en="Meeting customer needs">Atención a las necesidades del cliente</li>
+              <li data-en="Customer service">Atención al cliente</li>
+              <li data-en="Booking services">Reserva de servicios</li>
+              <li data-en="Accommodation management">Administración de alojamiento</li>
             </ul>
           </div>
         </article>
 
         <article class="entry reveal">
-          <span class="tag entry__date">Junio 2023 – Septiembre 2023</span>
+          <span class="tag entry__date" data-en="June 2023 – September 2023">Junio 2023 – Septiembre 2023</span>
           <div class="entry__body">
-            <h3 class="entry__title">Asistente personal</h3>
+            <h3 class="entry__title" data-en="Personal assistant">Asistente personal</h3>
             <p class="entry__org">Ibiza Exclu SL</p>
             <ul class="list">
-              <li>Atención a las necesidades del cliente</li>
-              <li>Atención al cliente</li>
-              <li>Reserva de servicios</li>
+              <li data-en="Meeting customer needs">Atención a las necesidades del cliente</li>
+              <li data-en="Customer service">Atención al cliente</li>
+              <li data-en="Booking services">Reserva de servicios</li>
             </ul>
           </div>
         </article>
 
         <article class="entry reveal">
-          <span class="tag entry__date">Junio 2022 – Septiembre 2022</span>
+          <span class="tag entry__date" data-en="June 2022 – September 2022">Junio 2022 – Septiembre 2022</span>
           <div class="entry__body">
             <h3 class="entry__title">Bartender</h3>
             <p class="entry__org">CBbC Group</p>
             <ul class="list">
-              <li>Preparación del servicio</li>
-              <li>Atención a clientes</li>
-              <li>Elaboración de productos</li>
-              <li>Gestión de productos en almacén</li>
+              <li data-en="Service preparation">Preparación del servicio</li>
+              <li data-en="Serving customers">Atención a clientes</li>
+              <li data-en="Preparing drinks and products">Elaboración de productos</li>
+              <li data-en="Stock management">Gestión de productos en almacén</li>
             </ul>
           </div>
         </article>
@@ -272,23 +289,23 @@
     <section class="section" id="formacion">
       <header class="section__head reveal">
         <span class="tag tag--red section__num">04</span>
-        <h2 class="section__title">Formación</h2>
+        <h2 class="section__title" data-en="Education">Formación</h2>
         <span class="section__ghost" aria-hidden="true">04</span>
       </header>
 
       <div class="timeline">
         <article class="entry reveal">
-          <span class="tag entry__date">Septiembre 2025 – Actualidad</span>
+          <span class="tag entry__date" data-en="September 2025 – Present">Septiembre 2025 – Actualidad</span>
           <div class="entry__body">
-            <h3 class="entry__title">Grado Superior en Administración de Sistemas Informáticos en Red</h3>
+            <h3 class="entry__title" data-en="Higher Vocational Diploma in Network Computer Systems Administration (ASIR)">Grado Superior en Administración de Sistemas Informáticos en Red</h3>
             <p class="entry__org">Digitech</p>
           </div>
         </article>
 
         <article class="entry reveal">
-          <span class="tag entry__date">Septiembre 2020 – Junio 2022</span>
+          <span class="tag entry__date" data-en="September 2020 – June 2022">Septiembre 2020 – Junio 2022</span>
           <div class="entry__body">
-            <h3 class="entry__title">Bachillerato Científico</h3>
+            <h3 class="entry__title" data-en="Spanish Baccalaureate · Science track">Bachillerato Científico</h3>
             <p class="entry__org">IES SaSerra</p>
           </div>
         </article>
@@ -301,88 +318,88 @@
     <section class="section" id="cursos">
       <header class="section__head reveal">
         <span class="tag tag--red section__num">05</span>
-        <h2 class="section__title">Cursos y acreditaciones</h2>
+        <h2 class="section__title" data-en="Courses &amp; certifications">Cursos y acreditaciones</h2>
         <span class="section__ghost" aria-hidden="true">05</span>
       </header>
 
-      <p class="courses__hint reveal"><span class="hint--hover">Pasa el ratón por una tarjeta para darle la vuelta</span><span class="hint--touch">Toca una tarjeta para darle la vuelta</span></p>
+      <p class="courses__hint reveal"><span class="hint--hover" data-en="Hover over a card to flip it">Pasa el ratón por una tarjeta para darle la vuelta</span><span class="hint--touch" data-en="Tap a card to flip it">Toca una tarjeta para darle la vuelta</span></p>
 
       <div class="courses">
-        <article class="flip reveal flip--featured" tabindex="0" aria-label="ASTI Robotics Challenge: logro. Pulsa Enter para girar">
+        <article class="flip reveal flip--featured" tabindex="0" aria-label="ASTI Robotics Challenge: logro. Pulsa Enter para girar" data-en-aria-label="ASTI Robotics Challenge: achievement. Press Enter to flip">
           <div class="flip__inner">
             <div class="flip__face flip__front">
               <span class="tag tag--red card__label">ASTI Talent&amp;Tech Foundation</span>
               <span class="flip__num" aria-hidden="true">01</span>
               <h3 class="flip__title">ASTI Robotics Challenge</h3>
-              <p class="flip__count"><b>Finalista</b> en competición de robótica</p>
+              <p class="flip__count" data-en="&lt;b&gt;Finalist&lt;/b&gt; in a robotics competition"><b>Finalista</b> en competición de robótica</p>
               <span class="flip__turn" aria-hidden="true">↻</span>
-            <span class="stamp" aria-hidden="true">Finalista</span>
+            <span class="stamp" aria-hidden="true" data-en="Finalist">Finalista</span>
             </div>
             <div class="flip__face flip__back">
               <span class="flip__backlabel">ASTI Robotics Challenge</span>
               <ul class="list">
-              <li>Finalista 2026</li>
-              <li>10.ª edición</li>
-              <li>Robot con ruedas mecanum, modo automático y control remoto</li>
+              <li data-en="Finalist 2026">Finalista 2026</li>
+              <li data-en="10th edition">10.ª edición</li>
+              <li data-en="Robot with mecanum wheels, automatic mode and remote control">Robot con ruedas mecanum, modo automático y control remoto</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <article class="flip reveal" tabindex="0" aria-label="Redes (CCNA): 3 cursos. Pulsa Enter para girar">
+        <article class="flip reveal" tabindex="0" aria-label="Redes (CCNA): 3 cursos. Pulsa Enter para girar" data-en-aria-label="Networking (CCNA): 3 courses. Press Enter to flip">
           <div class="flip__inner">
             <div class="flip__face flip__front">
               <span class="tag tag--red card__label">Cisco Networking Academy</span>
               <span class="flip__num" aria-hidden="true">02</span>
-              <h3 class="flip__title">Redes (CCNA)</h3>
-              <p class="flip__count"><b>3</b> cursos</p>
+              <h3 class="flip__title" data-en="Networking (CCNA)">Redes (CCNA)</h3>
+              <p class="flip__count" data-en="&lt;b&gt;3&lt;/b&gt; courses"><b>3</b> cursos</p>
               <span class="flip__turn" aria-hidden="true">↻</span>
             </div>
             <div class="flip__face flip__back">
-              <span class="flip__backlabel">Redes (CCNA)</span>
+              <span class="flip__backlabel" data-en="Networking (CCNA)">Redes (CCNA)</span>
               <ul class="list">
-              <li>CCNA: Introducción a las redes</li>
-              <li>CCNA: Fundamentos de conmutación, enrutamiento y redes inalámbricas</li>
-              <li>CCNA: Redes Empresariales, Seguridad y Automatización</li>
+              <li data-en="CCNA: Introduction to Networks">CCNA: Introducción a las redes</li>
+              <li data-en="CCNA: Switching, Routing and Wireless Essentials">CCNA: Fundamentos de conmutación, enrutamiento y redes inalámbricas</li>
+              <li data-en="CCNA: Enterprise Networking, Security and Automation">CCNA: Redes Empresariales, Seguridad y Automatización</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <article class="flip reveal" tabindex="0" aria-label="Ciberseguridad: 3 cursos. Pulsa Enter para girar">
+        <article class="flip reveal" tabindex="0" aria-label="Ciberseguridad: 3 cursos. Pulsa Enter para girar" data-en-aria-label="Cybersecurity: 3 courses. Press Enter to flip">
           <div class="flip__inner">
             <div class="flip__face flip__front">
               <span class="tag tag--red card__label">Cisco Networking Academy</span>
               <span class="flip__num" aria-hidden="true">03</span>
-              <h3 class="flip__title">Ciberseguridad</h3>
-              <p class="flip__count"><b>3</b> cursos</p>
+              <h3 class="flip__title" data-en="Cybersecurity">Ciberseguridad</h3>
+              <p class="flip__count" data-en="&lt;b&gt;3&lt;/b&gt; courses"><b>3</b> cursos</p>
               <span class="flip__turn" aria-hidden="true">↻</span>
             </div>
             <div class="flip__face flip__back">
-              <span class="flip__backlabel">Ciberseguridad</span>
+              <span class="flip__backlabel" data-en="Cybersecurity">Ciberseguridad</span>
               <ul class="list">
-              <li>Introducción a Ciberseguridad</li>
-              <li>Fundamentos de Ciberseguridad</li>
-              <li>Hacker ético</li>
+              <li data-en="Introduction to Cybersecurity">Introducción a Ciberseguridad</li>
+              <li data-en="Cybersecurity Essentials">Fundamentos de Ciberseguridad</li>
+              <li data-en="Ethical Hacker">Hacker ético</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <article class="flip reveal" tabindex="0" aria-label="Programación y desarrollo web: 6 cursos. Pulsa Enter para girar">
+        <article class="flip reveal" tabindex="0" aria-label="Programación y desarrollo web: 6 cursos. Pulsa Enter para girar" data-en-aria-label="Programming and web development: 6 courses. Press Enter to flip">
           <div class="flip__inner">
             <div class="flip__face flip__front">
               <span class="tag tag--red card__label">Cisco Networking Academy</span>
               <span class="flip__num" aria-hidden="true">04</span>
-              <h3 class="flip__title">Programación y desarrollo web</h3>
-              <p class="flip__count"><b>6</b> cursos</p>
+              <h3 class="flip__title" data-en="Programming &amp; web development">Programación y desarrollo web</h3>
+              <p class="flip__count" data-en="&lt;b&gt;6&lt;/b&gt; courses"><b>6</b> cursos</p>
               <span class="flip__turn" aria-hidden="true">↻</span>
             </div>
             <div class="flip__face flip__back">
-              <span class="flip__backlabel">Programación y desarrollo web</span>
+              <span class="flip__backlabel" data-en="Programming &amp; web development">Programación y desarrollo web</span>
               <ul class="list">
-              <li>Fundamentos de Python 1</li>
-              <li>Fundamentos de Python 2</li>
+              <li data-en="Python Essentials 1">Fundamentos de Python 1</li>
+              <li data-en="Python Essentials 2">Fundamentos de Python 2</li>
               <li>JavaScript Essentials 1</li>
               <li>JavaScript Essentials 2</li>
               <li>HTML Essentials</li>
@@ -392,38 +409,38 @@
           </div>
         </article>
 
-        <article class="flip reveal" tabindex="0" aria-label="Inteligencia artificial y datos: 4 cursos. Pulsa Enter para girar">
+        <article class="flip reveal" tabindex="0" aria-label="Inteligencia artificial y datos: 4 cursos. Pulsa Enter para girar" data-en-aria-label="Artificial intelligence and data: 4 courses. Press Enter to flip">
           <div class="flip__inner">
             <div class="flip__face flip__front">
               <span class="tag tag--red card__label">Cisco Networking Academy</span>
               <span class="flip__num" aria-hidden="true">05</span>
-              <h3 class="flip__title">Inteligencia artificial y datos</h3>
-              <p class="flip__count"><b>4</b> cursos</p>
+              <h3 class="flip__title" data-en="AI &amp; data">Inteligencia artificial y datos</h3>
+              <p class="flip__count" data-en="&lt;b&gt;4&lt;/b&gt; courses"><b>4</b> cursos</p>
               <span class="flip__turn" aria-hidden="true">↻</span>
             </div>
             <div class="flip__face flip__back">
-              <span class="flip__backlabel">Inteligencia artificial y datos</span>
+              <span class="flip__backlabel" data-en="AI &amp; data">Inteligencia artificial y datos</span>
               <ul class="list">
-              <li>Introducción a la IA moderna</li>
-              <li>Fundamentos de IA: Bases para comprender la IA</li>
-              <li>Fundamentos de IA: Lenguajes y Visión en la IA</li>
-              <li>Fundamentos de Análisis de Datos</li>
+              <li data-en="Introduction to Modern AI">Introducción a la IA moderna</li>
+              <li data-en="AI Fundamentals: Foundations for understanding AI">Fundamentos de IA: Bases para comprender la IA</li>
+              <li data-en="AI Fundamentals: Language and Vision in AI">Fundamentos de IA: Lenguajes y Visión en la IA</li>
+              <li data-en="Data Analytics Essentials">Fundamentos de Análisis de Datos</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <article class="flip reveal" tabindex="0" aria-label="Inglés técnico: 2 cursos. Pulsa Enter para girar">
+        <article class="flip reveal" tabindex="0" aria-label="Inglés técnico: 2 cursos. Pulsa Enter para girar" data-en-aria-label="Technical English: 2 courses. Press Enter to flip">
           <div class="flip__inner">
             <div class="flip__face flip__front">
               <span class="tag tag--red card__label">Cisco Networking Academy</span>
               <span class="flip__num" aria-hidden="true">06</span>
-              <h3 class="flip__title">Inglés técnico</h3>
-              <p class="flip__count"><b>2</b> cursos</p>
+              <h3 class="flip__title" data-en="Technical English">Inglés técnico</h3>
+              <p class="flip__count" data-en="&lt;b&gt;2&lt;/b&gt; courses"><b>2</b> cursos</p>
               <span class="flip__turn" aria-hidden="true">↻</span>
             </div>
             <div class="flip__face flip__back">
-              <span class="flip__backlabel">Inglés técnico</span>
+              <span class="flip__backlabel" data-en="Technical English">Inglés técnico</span>
               <ul class="list">
               <li>English for IT 1</li>
               <li>English for IT 2</li>
@@ -432,20 +449,20 @@
           </div>
         </article>
 
-        <article class="flip reveal" tabindex="0" aria-label="AWS Fundamentals: 2 cursos. Pulsa Enter para girar">
+        <article class="flip reveal" tabindex="0" aria-label="AWS Fundamentals: 2 cursos. Pulsa Enter para girar" data-en-aria-label="AWS Fundamentals: 2 courses. Press Enter to flip">
           <div class="flip__inner">
             <div class="flip__face flip__front">
               <span class="tag tag--red card__label">AWS Skill Builder</span>
               <span class="flip__num" aria-hidden="true">07</span>
               <h3 class="flip__title">AWS Fundamentals</h3>
-              <p class="flip__count"><b>2</b> cursos</p>
+              <p class="flip__count" data-en="&lt;b&gt;2&lt;/b&gt; courses"><b>2</b> cursos</p>
               <span class="flip__turn" aria-hidden="true">↻</span>
             </div>
             <div class="flip__face flip__back">
               <span class="flip__backlabel">AWS Fundamentals</span>
               <ul class="list">
               <li>Introduction to AWS Identity and Access Management (IAM)</li>
-              <li>Introduction to Amazon Simple Storage Service (S3) (Español de España)</li>
+              <li data-en="Introduction to Amazon Simple Storage Service (S3) (Spanish)">Introduction to Amazon Simple Storage Service (S3) (Español de España)</li>
               </ul>
             </div>
           </div>
@@ -459,7 +476,7 @@
     <section class="section" id="portfolio">
       <header class="section__head reveal">
         <span class="tag tag--red section__num">06</span>
-        <h2 class="section__title">Proyectos</h2>
+        <h2 class="section__title" data-en="Projects">Proyectos</h2>
         <span class="section__ghost" aria-hidden="true">06</span>
       </header>
 
@@ -467,80 +484,80 @@
 
         <article class="project reveal">
           <div class="project__img">
-            <img src="img/proyecto-asti.jpg" alt="Robot del equipo en el ASTI Robotics Challenge 2026" loading="lazy">
+            <img src="img/proyecto-asti.jpg" alt="Robot del equipo en el ASTI Robotics Challenge 2026" data-en-alt="Our team's robot at the ASTI Robotics Challenge 2026" loading="lazy">
             <span class="project__num">01</span>
           </div>
           <div class="project__info">
-            <span class="tag tag--red">Finalista 2026</span>
+            <span class="tag tag--red" data-en="Finalist 2026">Finalista 2026</span>
             <h3 class="project__title">ASTI Robotics Challenge 2026</h3>
-            <p>Finalistas de la 10.ª edición del ASTI Robotics Challenge con un robot de ruedas mecanum diseñado, programado y probado por nuestro equipo: modo automático para 8 pruebas (siguelíneas, sumo, tirabolos...) y control remoto con mando de Xbox por WiFi.</p>
+            <p data-en="Finalists in the 10th ASTI Robotics Challenge with a mecanum-wheel robot designed, programmed and tested by our team: automatic mode for 8 challenges (line follower, sumo, skittles...) and remote control with an Xbox controller over WiFi.">Finalistas de la 10.ª edición del ASTI Robotics Challenge con un robot de ruedas mecanum diseñado, programado y probado por nuestro equipo: modo automático para 8 pruebas (siguelíneas, sumo, tirabolos...) y control remoto con mando de Xbox por WiFi.</p>
             <ul class="list">
-              <li>Diseño y organización del trabajo del equipo</li>
-              <li>Presentación del proyecto y pseudocódigo de la programación</li>
-              <li>Investigación de materiales y elaboración del presupuesto</li>
-              <li>Modelo de financiación del proyecto</li>
+              <li data-en="Team work design and organisation">Diseño y organización del trabajo del equipo</li>
+              <li data-en="Project presentation and pseudocode of the program">Presentación del proyecto y pseudocódigo de la programación</li>
+              <li data-en="Research of materials and budgeting">Investigación de materiales y elaboración del presupuesto</li>
+              <li data-en="Project funding model">Modelo de financiación del proyecto</li>
             </ul>
             <ul class="chips chips--static chips--small">
               <li class="chip">Arduino</li>
               <li class="chip">Python</li>
               <li class="chip">WiFi</li>
               <li class="chip">UDP</li>
-              <li class="chip">Electrónica</li>
-              <li class="chip">Robótica</li>
-              <li class="chip">Competición</li>
-              <li class="chip">Finalista</li>
+              <li class="chip" data-en="Electronics">Electrónica</li>
+              <li class="chip" data-en="Robotics">Robótica</li>
+              <li class="chip" data-en="Competition">Competición</li>
+              <li class="chip" data-en="Finalist">Finalista</li>
             </ul>
             <div class="project__links">
-              <a class="link" href="https://github.com/mroblinb/ASTI-Robotic-Challenge-2026" target="_blank" rel="noopener">Ver en GitHub →</a>
+              <a class="link" href="https://github.com/mroblinb/ASTI-Robotic-Challenge-2026" target="_blank" rel="noopener" data-en="View on GitHub →">Ver en GitHub →</a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
           <div class="project__img">
-            <img src="img/proyecto-twojeys.jpg" alt="Página de inicio de la web no oficial de TwoJeys" loading="lazy">
+            <img src="img/proyecto-twojeys.jpg" alt="Página de inicio de la web no oficial de TwoJeys" data-en-alt="Home page of the unofficial TwoJeys website" loading="lazy">
             <span class="project__num">02</span>
           </div>
           <div class="project__info">
-            <span class="tag tag--red">Lenguajes de Marcas</span>
-            <h3 class="project__title">TwoJeys · Web no oficial</h3>
-            <p>Recreación de la tienda online de la marca TwoJeys, hecha a mano con HTML, CSS y JavaScript como trabajo final del módulo: 44 páginas con catálogo, colecciones, fichas de producto y carrito.</p>
+            <span class="tag tag--red" data-en="Markup Languages">Lenguajes de Marcas</span>
+            <h3 class="project__title" data-en="TwoJeys · Unofficial website">TwoJeys · Web no oficial</h3>
+            <p data-en="Recreation of the TwoJeys brand online shop, hand-built with HTML, CSS and JavaScript as the final project of the module: 44 pages with catalogue, collections, product pages and cart.">Recreación de la tienda online de la marca TwoJeys, hecha a mano con HTML, CSS y JavaScript como trabajo final del módulo: 44 páginas con catálogo, colecciones, fichas de producto y carrito.</p>
             <ul class="list">
-              <li>Mega menú desplegable hecho solo con CSS</li>
-              <li>Carrito con cantidad y precio dinámicos</li>
-              <li>Formulario de contacto con validación en JavaScript</li>
-              <li>Intro de vídeo, aviso de cookies y zoom de producto</li>
+              <li data-en="CSS-only drop-down mega menu">Mega menú desplegable hecho solo con CSS</li>
+              <li data-en="Cart with dynamic quantity and price">Carrito con cantidad y precio dinámicos</li>
+              <li data-en="Contact form with JavaScript validation">Formulario de contacto con validación en JavaScript</li>
+              <li data-en="Video intro, cookie notice and product zoom">Intro de vídeo, aviso de cookies y zoom de producto</li>
             </ul>
             <ul class="chips chips--static chips--small">
               <li class="chip">HTML</li>
               <li class="chip">CSS</li>
               <li class="chip">JavaScript</li>
-              <li class="chip">Diseño web</li>
+              <li class="chip" data-en="Web design">Diseño web</li>
               <li class="chip">E-commerce</li>
               <li class="chip">GitHub Pages</li>
             </ul>
             <div class="project__links">
-              <a class="link" href="https://mroblinb.github.io/twojeys-web/" target="_blank" rel="noopener">Ver web →</a>
-              <a class="link" href="https://github.com/mroblinb/twojeys-web" target="_blank" rel="noopener">Ver en GitHub →</a>
+              <a class="link" href="https://mroblinb.github.io/twojeys-web/" target="_blank" rel="noopener" data-en="View site →">Ver web →</a>
+              <a class="link" href="https://github.com/mroblinb/twojeys-web" target="_blank" rel="noopener" data-en="View on GitHub →">Ver en GitHub →</a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
           <div class="project__img">
-            <img src="img/proyecto-hoteles.jpg" alt="Página de inicio del buscador de hoteles HotelBooking" loading="lazy">
+            <img src="img/proyecto-hoteles.jpg" alt="Página de inicio del buscador de hoteles HotelBooking" data-en-alt="Home page of the HotelBooking hotel search engine" loading="lazy">
             <span class="project__num">03</span>
           </div>
           <div class="project__info">
-            <span class="tag tag--red">Bases de Datos</span>
+            <span class="tag tag--red" data-en="Databases">Bases de Datos</span>
             <h3 class="project__title">HotelBooking</h3>
-            <p>Buscador y sistema de reservas de hoteles: aplicación web para buscar hoteles por ciudad y fechas, consultar su disponibilidad y reservar, conectada a MySQL a través de una API en Flask y desplegada con Docker Compose en 4 contenedores.</p>
+            <p data-en="Hotel search and booking system: a web app to search hotels by city and dates, check availability and book, connected to MySQL through a Flask API and deployed with Docker Compose in 4 containers.">Buscador y sistema de reservas de hoteles: aplicación web para buscar hoteles por ciudad y fechas, consultar su disponibilidad y reservar, conectada a MySQL a través de una API en Flask y desplegada con Docker Compose en 4 contenedores.</p>
             <ul class="list">
-              <li>Procedimiento almacenado que comprueba la disponibilidad y crea la reserva</li>
-              <li>Trigger que registra cada reserva en una tabla de auditoría</li>
-              <li>API REST con validaciones y protección frente a inyección SQL</li>
-              <li>Nginx como proxy inverso y phpMyAdmin para la base de datos</li>
-              <li>Desarrollado con ayuda de IA (OpenCode)</li>
+              <li data-en="Stored procedure that checks availability and creates the booking">Procedimiento almacenado que comprueba la disponibilidad y crea la reserva</li>
+              <li data-en="Trigger that logs every booking in an audit table">Trigger que registra cada reserva en una tabla de auditoría</li>
+              <li data-en="REST API with validation and SQL injection protection">API REST con validaciones y protección frente a inyección SQL</li>
+              <li data-en="Nginx as reverse proxy and phpMyAdmin for the database">Nginx como proxy inverso y phpMyAdmin para la base de datos</li>
+              <li data-en="Built with AI assistance (OpenCode)">Desarrollado con ayuda de IA (OpenCode)</li>
             </ul>
             <ul class="chips chips--static chips--small">
               <li class="chip">Docker</li>
@@ -550,29 +567,29 @@
               <li class="chip">Nginx</li>
               <li class="chip">SQL</li>
               <li class="chip">JavaScript</li>
-              <li class="chip">IA</li>
+              <li class="chip" data-en="AI">IA</li>
             </ul>
             <div class="project__links">
-              <a class="link" href="https://github.com/mroblinb/buscador-hoteles" target="_blank" rel="noopener">Ver en GitHub →</a>
+              <a class="link" href="https://github.com/mroblinb/buscador-hoteles" target="_blank" rel="noopener" data-en="View on GitHub →">Ver en GitHub →</a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
           <div class="project__img">
-            <img src="img/proyecto-infopc.jpg" alt="Panel de Phantom Monitor en modo demo" loading="lazy">
+            <img src="img/proyecto-infopc.jpg" alt="Panel de Phantom Monitor en modo demo" data-en-alt="Phantom Monitor dashboard in demo mode" loading="lazy">
             <span class="project__num">04</span>
           </div>
           <div class="project__info">
-            <span class="tag tag--red">Monitor del sistema</span>
+            <span class="tag tag--red" data-en="System monitor">Monitor del sistema</span>
             <h3 class="project__title">Phantom Monitor · InfoPC</h3>
-            <p>Monitor de rendimiento del PC en tiempo real con estilo Persona 5: CPU por núcleo, RAM, GPU, red, discos, procesos y batería. La web está publicada en GitHub Pages y lee los datos de un agente en Python que se ejecuta en el propio equipo.</p>
+            <p data-en="Real-time PC performance monitor in Persona 5 style: CPU per core, RAM, GPU, network, disks, processes and battery. The site is published on GitHub Pages and reads the data from a Python agent running on the computer itself.">Monitor de rendimiento del PC en tiempo real con estilo Persona 5: CPU por núcleo, RAM, GPU, red, discos, procesos y batería. La web está publicada en GitHub Pages y lee los datos de un agente en Python que se ejecuta en el propio equipo.</p>
             <ul class="list">
-              <li>Agente local en Python con psutil que sirve las métricas en JSON</li>
-              <li>Tres modos: agente, navegador (sin instalar nada) y demo</li>
-              <li>Privacidad: solo escucha en 127.0.0.1 y solo responde a la web oficial (CORS)</li>
-              <li>Uso de GPU en Windows con contadores de rendimiento de PowerShell</li>
-              <li>Desarrollado con ayuda de IA (Claude Code)</li>
+              <li data-en="Local Python agent with psutil that serves the metrics as JSON">Agente local en Python con psutil que sirve las métricas en JSON</li>
+              <li data-en="Three modes: agent, browser (nothing to install) and demo">Tres modos: agente, navegador (sin instalar nada) y demo</li>
+              <li data-en="Privacy: listens only on 127.0.0.1 and only answers the official site (CORS)">Privacidad: solo escucha en 127.0.0.1 y solo responde a la web oficial (CORS)</li>
+              <li data-en="GPU usage on Windows through PowerShell performance counters">Uso de GPU en Windows con contadores de rendimiento de PowerShell</li>
+              <li data-en="Built with AI assistance (Claude Code)">Desarrollado con ayuda de IA (Claude Code)</li>
             </ul>
             <ul class="chips chips--static chips--small">
               <li class="chip">Python</li>
@@ -582,11 +599,11 @@
               <li class="chip">CSS</li>
               <li class="chip">PowerShell</li>
               <li class="chip">GitHub Pages</li>
-              <li class="chip">IA</li>
+              <li class="chip" data-en="AI">IA</li>
             </ul>
             <div class="project__links">
-              <a class="link" href="https://mroblinb.github.io/InfoPC/" target="_blank" rel="noopener">Ver web →</a>
-              <a class="link" href="https://github.com/mroblinb/InfoPC" target="_blank" rel="noopener">Ver en GitHub →</a>
+              <a class="link" href="https://mroblinb.github.io/InfoPC/" target="_blank" rel="noopener" data-en="View site →">Ver web →</a>
+              <a class="link" href="https://github.com/mroblinb/InfoPC" target="_blank" rel="noopener" data-en="View on GitHub →">Ver en GitHub →</a>
             </div>
           </div>
         </article>
@@ -600,11 +617,11 @@
     <section class="section" id="laboratorio">
       <header class="section__head reveal">
         <span class="tag tag--red section__num">07</span>
-        <h2 class="section__title">Laboratorio de redes</h2>
+        <h2 class="section__title" data-en="Network lab">Laboratorio de redes</h2>
         <span class="section__ghost" aria-hidden="true">07</span>
       </header>
 
-      <p class="lab__intro reveal">Redes que he diseñado y configurado en <strong>Cisco Packet Tracer</strong> durante el ciclo: enrutamiento y conmutación (CCNA) y seguridad de red. Los esquemas salen de mis propios archivos: posición de cada equipo, cables y configuración reales.</p>
+      <p class="lab__intro reveal" data-en="Networks I have designed and configured in &lt;strong&gt;Cisco Packet Tracer&lt;/strong&gt; during the course: routing and switching (CCNA) and network security. The diagrams come from my own files: real device positions, cables and configuration.">Redes que he diseñado y configurado en <strong>Cisco Packet Tracer</strong> durante el ciclo: enrutamiento y conmutación (CCNA) y seguridad de red. Los esquemas salen de mis propios archivos: posición de cada equipo, cables y configuración reales.</p>
 
       <!-- Visor: muestra el laboratorio elegido (se rellena desde js/labs.js) -->
       <article class="netcase reveal" id="visor" aria-live="polite">
@@ -618,20 +635,20 @@
         </div>
 
         <div class="netcase__map">
-          <span class="tag netcase__maptag">Topología real · pincha un equipo</span>
-          <svg class="netmap" id="netmap" role="img" aria-label="Topología del laboratorio"></svg>
+          <span class="tag netcase__maptag" data-en="Real topology · click a device">Topología real · pincha un equipo</span>
+          <svg class="netmap" id="netmap" role="img" aria-label="Topología del laboratorio" data-en-aria-label="Lab topology"></svg>
           <div class="ping" id="ping">
             <button class="ping__toggle" id="pingToggle" type="button" aria-pressed="false" aria-controls="pingCtrl">
               <span class="ping__icon" aria-hidden="true">✉</span><span id="pingToggleText">Simular un ping</span>
             </button>
             <div class="ping__ctrl" id="pingCtrl" hidden>
-              <label><span>Origen</span><select id="pingFrom"></select></label>
+              <label><span data-en="Source">Origen</span><select id="pingFrom"></select></label>
               <span class="ping__arrow" aria-hidden="true">→</span>
-              <label><span>Destino</span><select id="pingTo"></select></label>
-              <button class="ping__go" id="pingGo" type="button">Enviar</button>
+              <label><span data-en="Destination">Destino</span><select id="pingTo"></select></label>
+              <button class="ping__go" id="pingGo" type="button" data-en="Send">Enviar</button>
             </div>
           </div>
-          <ul class="legend" id="legend" aria-label="Leyenda"></ul>
+          <ul class="legend" id="legend" aria-label="Leyenda" data-en-aria-label="Legend"></ul>
           <div class="readout" id="readout"></div>
         </div>
         <div class="netcase__wipe" aria-hidden="true"></div>
@@ -639,11 +656,11 @@
 
       <!-- Selector de laboratorios -->
       <div class="labs__bar reveal">
-        <h3 class="labs__title">Elige un laboratorio</h3>
-        <div class="labs__filter" role="group" aria-label="Filtrar laboratorios">
-          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todos <small id="cAll"></small></button>
+        <h3 class="labs__title" data-en="Choose a lab">Elige un laboratorio</h3>
+        <div class="labs__filter" role="group" aria-label="Filtrar laboratorios" data-en-aria-label="Filter labs">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true"><span data-en="All">Todos</span> <small id="cAll"></small></button>
           <button class="filter" type="button" data-filter="ccna" aria-pressed="false">CCNA <small id="cCcna"></small></button>
-          <button class="filter" type="button" data-filter="ciber" aria-pressed="false">Ciberseguridad <small id="cCiber"></small></button>
+          <button class="filter" type="button" data-filter="ciber" aria-pressed="false"><span data-en="Cybersecurity">Ciberseguridad</span> <small id="cCiber"></small></button>
         </div>
       </div>
 
@@ -656,28 +673,28 @@
     <section class="section" id="idiomas">
       <header class="section__head reveal">
         <span class="tag tag--red section__num">08</span>
-        <h2 class="section__title">Idiomas</h2>
+        <h2 class="section__title" data-en="Languages">Idiomas</h2>
         <span class="section__ghost" aria-hidden="true">08</span>
       </header>
 
       <div class="languages">
         <div class="lang reveal" style="--w:100%">
-          <h3 class="lang__name">Castellano</h3>
-          <span class="tag lang__level">Nativo</span>
+          <h3 class="lang__name" data-en="Spanish">Castellano</h3>
+          <span class="tag lang__level" data-en="Native">Nativo</span>
           <div class="lang__bar"><i></i></div>
         </div>
         <div class="lang reveal" style="--w:100%">
-          <h3 class="lang__name">Italiano</h3>
-          <span class="tag lang__level">Nativo</span>
+          <h3 class="lang__name" data-en="Italian">Italiano</h3>
+          <span class="tag lang__level" data-en="Native">Nativo</span>
           <div class="lang__bar"><i></i></div>
         </div>
         <div class="lang reveal" style="--w:85%">
-          <h3 class="lang__name">Catalán</h3>
+          <h3 class="lang__name" data-en="Catalan">Catalán</h3>
           <span class="tag lang__level">C1</span>
           <div class="lang__bar"><i></i></div>
         </div>
         <div class="lang reveal" style="--w:65%">
-          <h3 class="lang__name">Inglés</h3>
+          <h3 class="lang__name" data-en="English">Inglés</h3>
           <span class="tag lang__level">B2</span>
           <div class="lang__bar"><i></i></div>
         </div>
@@ -690,28 +707,28 @@
     <section class="section section--contact" id="contacto">
       <header class="section__head reveal">
         <span class="tag tag--red section__num">09</span>
-        <h2 class="section__title">Contacto</h2>
+        <h2 class="section__title" data-en="Contact">Contacto</h2>
         <span class="section__ghost" aria-hidden="true">09</span>
       </header>
 
       <div class="contact">
         <div class="card-call-wrap reveal">
         <!-- Estrella hermana pequeña (js/estrellas.js) -->
-        <span class="buddy buddy--pequena" data-buddy="pequena" title="La hermana pequeña"></span>
+        <span class="buddy buddy--pequena" data-buddy="pequena" title="La hermana pequeña" data-en-title="The little sister"></span>
         <div class="card-call">
-          <span class="tag card-call__label">Tarjeta de presentación</span>
-          <p class="card-call__intro">¿Hablamos?</p>
+          <span class="tag card-call__label" data-en="Business card">Tarjeta de presentación</span>
+          <p class="card-call__intro" data-en="Let's talk">¿Hablamos?</p>
           <a class="card-call__mail" href="mailto:marcoroblinbianchi@gmail.com">marcoroblinbianchi@gmail.com</a>
           <ul class="card-call__list">
-            <li><span>Teléfono</span><a href="tel:+34695802295">695 802 295</a></li>
-            <li><span>Dirección</span><p>Madrid, 28007</p></li>
+            <li><span data-en="Phone">Teléfono</span><a href="tel:+34695802295">695 802 295</a></li>
+            <li><span data-en="Address">Dirección</span><p>Madrid, 28007</p></li>
           </ul>
           <span class="card-call__sign">— Marco Roblin Bianchi</span>
         </div>
         </div>
 
         <div class="socials reveal">
-          <span class="tag tag--red">Enlaces</span>
+          <span class="tag tag--red" data-en="Links">Enlaces</span>
           <a class="social" href="https://www.linkedin.com/in/marco-roblin-bianchi/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
           <a class="social" href="https://github.com/mroblinb" target="_blank" rel="noopener">GitHub <span>↗</span></a>
           <a class="social" href="https://peppered-winter-ddd.notion.site/Marco-Roblin-Bianchi-Portfolio-40098716bb2e8279abde015f22424ef2?pvs=74" target="_blank" rel="noopener">Notion <span>↗</span></a>
@@ -723,12 +740,12 @@
 
   <footer class="footer">
     <p>© <span id="year">2026</span> Marco Roblin Bianchi</p>
-    <a href="#inicio">Volver arriba ↑</a>
+    <a href="#inicio" data-en="Back to top ↑">Volver arriba ↑</a>
   </footer>
 
   <!-- Menú flotante (aparece al salir de la portada) -->
   <div class="fnav" id="fnav">
-    <nav class="fnav__menu" id="fnavMenu" aria-label="Ir a una sección"></nav>
+    <nav class="fnav__menu" id="fnavMenu" aria-label="Ir a una sección" data-en-aria-label="Go to a section"></nav>
     <button class="fnav__btn" id="fnavBtn" type="button" aria-expanded="false" aria-controls="fnavMenu" aria-label="Abrir menú de secciones">
       <span class="fnav__num" id="fnavNum">00</span>
       <span class="fnav__label" id="fnavLabel">Inicio</span>
@@ -737,11 +754,11 @@
   </div>
 
   <!-- Estrella hermana mediana: te acompaña por toda la web (js/estrellas.js) -->
-  <span class="buddy buddy--mediana" data-buddy="mediana" title="La hermana mediana"></span>
+  <span class="buddy buddy--mediana" data-buddy="mediana" title="La hermana mediana" data-en-title="The middle sister"></span>
 
   <!-- Botón de pausa flotante (visible al bajar de la portada) -->
-  <button class="pausefab" id="pauseFab" type="button" aria-haspopup="dialog" aria-controls="pause" aria-label="Abrir menú de pausa">
-    <span class="pausefab__bars" aria-hidden="true"><i></i><i></i></span><span class="pausefab__txt">Pausa</span>
+  <button class="pausefab" id="pauseFab" type="button" aria-haspopup="dialog" aria-controls="pause" aria-label="Abrir menú de pausa" data-en-aria-label="Open pause menu">
+    <span class="pausefab__bars" aria-hidden="true"><i></i><i></i></span><span class="pausefab__txt" data-en="Pause">Pausa</span>
   </button>
 
   <!-- Menú de pausa estilo Persona 5 (se abre con Esc) -->
@@ -749,21 +766,25 @@
     <div class="pause__bg" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="pause__inner">
       <header class="pause__head">
-        <h2 class="pause__title" id="pauseTitle">Pausa</h2>
-        <p class="pause__where">Estás en <b id="pauseWhere">Inicio</b></p>
+        <h2 class="pause__title" id="pauseTitle" data-en="Pause">Pausa</h2>
+        <p class="pause__where"><span data-en="You are in">Estás en</span> <b id="pauseWhere">Inicio</b></p>
       </header>
 
-      <nav class="pause__menu" id="pauseMenu" aria-label="Secciones"></nav>
+      <nav class="pause__menu" id="pauseMenu" aria-label="Secciones" data-en-aria-label="Sections"></nav>
 
       <aside class="pause__side">
         <div class="pause__card">
-          <span class="tag tag--red">Ficha</span>
+          <span class="tag tag--red" data-en="Profile">Ficha</span>
           <strong>Marco Roblin Bianchi</strong>
-          <span>Estudiante de ASIR · Madrid</span>
-          <span>Prácticas desde marzo de 2027</span>
+          <span data-en="ASIR student · Madrid">Estudiante de ASIR · Madrid</span>
+          <span data-en="Internship from March 2027">Prácticas desde marzo de 2027</span>
+        </div>
+        <div class="langsw langsw--pause" role="group" aria-label="Idioma · Language">
+          <button type="button" data-set-lang="es" aria-pressed="true" lang="es">Español</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">English</button>
         </div>
         <div class="pause__actions">
-          <a class="pact" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">Descargar CV</a>
+          <a class="pact" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf" data-en="Download CV (ES)">Descargar CV</a>
           <button class="pact" id="pauseCopy" type="button" data-mail="marcoroblinbianchi@gmail.com">Copiar correo</button>
           <a class="pact" href="https://www.linkedin.com/in/marco-roblin-bianchi/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="pact" href="https://github.com/mroblinb" target="_blank" rel="noopener">GitHub ↗</a>
@@ -771,9 +792,9 @@
       </aside>
 
       <footer class="pause__keys">
-        <span><kbd>↑</kbd><kbd>↓</kbd> Elegir</span>
-        <span><kbd>Enter</kbd> Ir</span>
-        <button class="pause__close" id="pauseClose" type="button"><kbd>Esc</kbd> Volver</button>
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-en="Choose">Elegir</span></span>
+        <span><kbd>Enter</kbd> <span data-en="Go">Ir</span></span>
+        <button class="pause__close" id="pauseClose" type="button"><kbd>Esc</kbd> <span data-en="Back">Volver</span></button>
       </footer>
     </div>
   </div>
@@ -782,12 +803,12 @@
   <!-- EASTER EGG: tarjeta de la estrella + BUSCAMINAS       -->
   <!-- ===================================================== -->
   <div class="egg" id="eggPrompt" role="dialog" aria-labelledby="eggTitle" hidden>
-    <span class="tag tag--red egg__tag">Secreto encontrado</span>
-    <p class="egg__title" id="eggTitle">¿Aceptas el reto?</p>
-    <p class="egg__text">Has llenado la estrella. Te espera un buscaminas.</p>
+    <span class="tag tag--red egg__tag" data-en="Secret found">Secreto encontrado</span>
+    <p class="egg__title" id="eggTitle" data-en="Up for a challenge?">¿Aceptas el reto?</p>
+    <p class="egg__text" data-en="You filled the star. A game of Minesweeper awaits.">Has llenado la estrella. Te espera un buscaminas.</p>
     <div class="egg__btns">
-      <button class="egg__play" id="eggPlay" type="button">Jugar</button>
-      <button class="egg__later" id="eggLater" type="button">Ahora no</button>
+      <button class="egg__play" id="eggPlay" type="button" data-en="Play">Jugar</button>
+      <button class="egg__later" id="eggLater" type="button" data-en="Not now">Ahora no</button>
     </div>
   </div>
 
@@ -795,36 +816,36 @@
     <div class="mines__bg" aria-hidden="true"><i></i><i></i></div>
     <div class="mines__inner">
       <header class="mines__head">
-        <h2 class="mines__title" id="mTitle">Buscaminas</h2>
-        <button class="mines__back" id="mBack" type="button">← Volver al portfolio</button>
+        <h2 class="mines__title" id="mTitle" data-en="Minesweeper">Buscaminas</h2>
+        <button class="mines__back" id="mBack" type="button" data-en="← Back to the portfolio">← Volver al portfolio</button>
       </header>
 
       <div class="mines__bar">
-        <div class="mlevels" role="group" aria-label="Nivel">
-          <button class="mlevel" type="button" data-level="beginner">Principiante <small>8×8 · 10</small></button>
-          <button class="mlevel" type="button" data-level="intermediate">Intermedio <small>16×16 · 40</small></button>
-          <button class="mlevel" type="button" data-level="expert">Experto <small>16×30 · 99</small></button>
-          <button class="mlevel" type="button" data-level="custom">Personalizado</button>
+        <div class="mlevels" role="group" aria-label="Nivel" data-en-aria-label="Level">
+          <button class="mlevel" type="button" data-level="beginner"><span data-en="Beginner">Principiante</span> <small>8×8 · 10</small></button>
+          <button class="mlevel" type="button" data-level="intermediate"><span data-en="Intermediate">Intermedio</span> <small>16×16 · 40</small></button>
+          <button class="mlevel" type="button" data-level="expert"><span data-en="Expert">Experto</span> <small>16×30 · 99</small></button>
+          <button class="mlevel" type="button" data-level="custom"><span data-en="Custom">Personalizado</span></button>
         </div>
         <div class="mopts">
-          <button class="mopt" id="mFlagMode" type="button" aria-pressed="false" title="Al activarlo, tocar una casilla pone bandera">🚩 Modo bandera</button>
-          <button class="mopt" id="mQ" type="button" aria-pressed="true" title="Segundo clic derecho pone una interrogación">? Marcas</button>
-          <button class="mopt" id="mPauseBtn" type="button" aria-pressed="false">II Pausa</button>
+          <button class="mopt" id="mFlagMode" type="button" aria-pressed="false" title="Al activarlo, tocar una casilla pone bandera" data-en-title="When on, tapping a square places a flag" data-en="🚩 Flag mode">🚩 Modo bandera</button>
+          <button class="mopt" id="mQ" type="button" aria-pressed="true" title="Segundo clic derecho pone una interrogación" data-en-title="A second right click places a question mark" data-en="? Marks">? Marcas</button>
+          <button class="mopt" id="mPauseBtn" type="button" aria-pressed="false" data-en="II Pause">II Pausa</button>
         </div>
       </div>
 
       <form class="mcustom" id="mCustom" hidden>
-        <label>Filas <input id="mRows" type="number" min="5" max="24" inputmode="numeric"></label>
-        <label>Columnas <input id="mCols" type="number" min="5" max="30" inputmode="numeric"></label>
-        <label>Minas <input id="mMines" type="number" min="1" max="711" inputmode="numeric"></label>
-        <button class="mopt" type="submit">Aplicar</button>
+        <label><span data-en="Rows">Filas</span> <input id="mRows" type="number" min="5" max="24" inputmode="numeric"></label>
+        <label><span data-en="Columns">Columnas</span> <input id="mCols" type="number" min="5" max="30" inputmode="numeric"></label>
+        <label><span data-en="Mines">Minas</span> <input id="mMines" type="number" min="1" max="711" inputmode="numeric"></label>
+        <button class="mopt" type="submit" data-en="Apply">Aplicar</button>
       </form>
 
       <div class="mscroll" id="mScroll">
         <div class="mboard" id="mBoard">
           <div class="mboard__top">
-            <output class="led" id="mCount" aria-label="Minas restantes">010</output>
-            <button class="mface" id="mFace" type="button" data-face="smile" aria-label="Nueva partida">
+            <output class="led" id="mCount" aria-label="Minas restantes" data-en-aria-label="Mines left">010</output>
+            <button class="mface" id="mFace" type="button" data-face="smile" aria-label="Nueva partida" data-en-aria-label="New game">
               <svg viewBox="0 0 40 40" aria-hidden="true">
                 <circle cx="20" cy="20" r="15" class="f-skin"/>
                 <g class="f-eyes"><circle cx="15" cy="16" r="2"/><circle cx="25" cy="16" r="2"/></g>
@@ -835,10 +856,10 @@
                 <path class="f-sad" d="M13 28q7-6 14 0"/>
               </svg>
             </button>
-            <output class="led" id="mTime" aria-label="Segundos">000</output>
+            <output class="led" id="mTime" aria-label="Segundos" data-en-aria-label="Seconds">000</output>
           </div>
-          <div class="mgrid" id="mGrid" role="grid" aria-label="Tablero"></div>
-          <div class="mboard__pause" aria-hidden="true">Pausa</div>
+          <div class="mgrid" id="mGrid" role="grid" aria-label="Tablero" data-en-aria-label="Board"></div>
+          <div class="mboard__pause" aria-hidden="true" data-en="Paused">Pausa</div>
         </div>
       </div>
 
@@ -846,13 +867,13 @@
         <p class="mresult__title" id="mResultTitle"></p>
         <p class="mresult__text" id="mResultText"></p>
         <div class="mresult__btns">
-          <button class="egg__play" id="mRetry" type="button">Reintentar</button>
-          <button class="egg__later" id="mResultBack" type="button">Volver al portfolio</button>
+          <button class="egg__play" id="mRetry" type="button" data-en="Try again">Reintentar</button>
+          <button class="egg__later" id="mResultBack" type="button" data-en="Back to the portfolio">Volver al portfolio</button>
         </div>
       </div>
 
       <footer class="mines__help">
-        <p><b>Clic</b> descubre · <b>Clic derecho</b> o <b>mantener pulsado</b> pone bandera · <b>Clic en un número</b> con todas sus banderas abre las de alrededor · <b>F2</b> nueva partida · <b>P</b> pausa · La carita reinicia</p>
+        <p data-en="&lt;b&gt;Click&lt;/b&gt; reveals · &lt;b&gt;Right click&lt;/b&gt; or &lt;b&gt;long press&lt;/b&gt; places a flag · &lt;b&gt;Click a number&lt;/b&gt; with all its flags to open the squares around it · &lt;b&gt;F2&lt;/b&gt; new game · &lt;b&gt;P&lt;/b&gt; pause · The face restarts"><b>Clic</b> descubre · <b>Clic derecho</b> o <b>mantener pulsado</b> pone bandera · <b>Clic en un número</b> con todas sus banderas abre las de alrededor · <b>F2</b> nueva partida · <b>P</b> pausa · La carita reinicia</p>
         <p class="mines__best" id="mBest"></p>
       </footer>
     </div>
@@ -861,9 +882,10 @@
   <!-- Cortinilla de transición entre secciones -->
   <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><div class="wipe__text" id="wipeText"></div></div>
 
-  <script src="js/labs.js?v=18"></script>
-  <script src="js/main.js?v=18"></script>
-  <script src="js/buscaminas.js?v=18"></script>
-  <script src="js/estrellas.js?v=18"></script>
+  <script src="js/i18n.js?v=19"></script>
+  <script src="js/labs.js?v=19"></script>
+  <script src="js/main.js?v=19"></script>
+  <script src="js/buscaminas.js?v=19"></script>
+  <script src="js/estrellas.js?v=19"></script>
 </body>
 </html>
