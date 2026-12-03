@@ -4,14 +4,14 @@
    - Mayor (blanca): en la portada, junto a tu nombre.
    - Mediana (roja): te acompaña por toda la web, abajo a la izquierda.
    - Pequeña (negra): asomada a la tarjeta de contacto.
-   Los textos de cada una se editan en LINES (español) y LINES_EN (inglés).
+   Los textos de cada una se editan en LINES (español), LINES_EN (inglés) y LINES_IT (italiano).
    ========================================================= */
 (() => {
   'use strict';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const I18N = window.I18N || { lang: 'es', t: (es) => es, onChange() {} };
-  const T = (es, en) => I18N.t(es, en);
+  const T = (es, en, it) => I18N.t(es, en, it);
 
   const LINES = {
     mayor: ['¡Hola! Soy la hermana mayor', '¿Ves la estrella grande? Es nuestra madre', 'Me gusta mirarte', '¡Ay, cosquillas!'],
@@ -22,6 +22,22 @@
     mayor: ["Hi! I'm the big sister", 'See the big star? That is our mum', 'I like watching you', 'Hey, that tickles!'],
     mediana: ["Hi! I'm the middle sister", 'Still here!', 'Press Esc for the pause menu', "Don't lose sight of me", 'Hop!'],
     pequena: ["Hi! I'm the little one", 'Marco replies fast', 'Write to him!', 'I love this card'],
+  };
+  const LINES_IT = {
+    mayor: ['Ciao! Sono la sorella maggiore', 'Vedi la stella grande? È nostra madre', 'Mi piace guardarti', 'Ehi, mi fai il solletico!'],
+    mediana: ['Ciao! Sono la sorella di mezzo', 'Sono ancora qui!', 'Premi Esc per il menu di pausa', 'Non perdermi di vista', 'Hop!'],
+    pequena: ['Ciao! Sono la più piccola', 'Marco risponde in fretta', 'Scrivigli!', 'Adoro questo biglietto'],
+  };
+  const SECTION_LINES_IT = {
+    'sobre-mi': 'Questo è Marco',
+    skills: "Clicca un'area della ruota",
+    experiencia: 'Il suo percorso, passo dopo passo',
+    formacion: 'Qui studia ASIR',
+    cursos: 'Gira le carte!',
+    portfolio: 'Progetti con il loro codice',
+    laboratorio: 'Prova a fare un ping!',
+    idiomas: 'Parla quattro lingue',
+    contacto: 'La mia sorellina ti aspetta lì',
   };
   const SECTION_LINES_EN = {
     'sobre-mi': 'This is Marco',
@@ -88,7 +104,7 @@
     };
     el.addEventListener('click', () => {
       hop(b); mood(b, 'surprised', 700);
-      const lines = I18N.lang === 'en' ? LINES_EN[name] : LINES[name];
+      const lines = I18N.lang === 'it' ? LINES_IT[name] : I18N.lang === 'en' ? LINES_EN[name] : LINES[name];
       say(b, lines[b.line++ % lines.length]);
     });
     return b;
@@ -173,12 +189,12 @@
   /* ----- Reacciones de cada hermana ----- */
   // Mayor: saluda una vez y anima con la estrella grande de la portada
   if (by.mayor) {
-    setTimeout(() => { if (window.scrollY < innerHeight * .5) { say(by.mayor, window.matchMedia('(hover: hover)').matches ? T('¡Hola! Mueve el ratón', 'Hi! Move your mouse') : T('¡Hola! Toca la pantalla', 'Hi! Tap the screen')); mood(by.mayor, 'happy', 1600); } }, 2200);
+    setTimeout(() => { if (window.scrollY < innerHeight * .5) { say(by.mayor, window.matchMedia('(hover: hover)').matches ? T('¡Hola! Mueve el ratón', 'Hi! Move your mouse', 'Ciao! Muovi il mouse') : T('¡Hola! Toca la pantalla', 'Hi! Tap the screen', 'Ciao! Tocca lo schermo')); mood(by.mayor, 'happy', 1600); } }, 2200);
     document.addEventListener('star:fill', (e) => {
       const n = e.detail.filled, total = e.detail.total;
-      if (n === 1) say(by.mayor, T('¡Eso es! Sigue…', "That's it! Keep going…"));
-      else if (n === Math.ceil(total / 2)) say(by.mayor, T('¡Ya vas por la mitad!', 'Halfway there!'));
-      else if (n === total) { say(by.mayor, T('¡Lo conseguiste!', 'You did it!'), 3200); mood(by.mayor, 'happy', 2500); hop(by.mayor); }
+      if (n === 1) say(by.mayor, T('¡Eso es! Sigue…', "That's it! Keep going…", 'Così! Continua…'));
+      else if (n === Math.ceil(total / 2)) say(by.mayor, T('¡Ya vas por la mitad!', 'Halfway there!', 'Sei a metà!'));
+      else if (n === total) { say(by.mayor, T('¡Lo conseguiste!', 'You did it!', 'Ce l\'hai fatta!'), 3200); mood(by.mayor, 'happy', 2500); hop(by.mayor); }
     });
   }
 
@@ -190,7 +206,7 @@
       if (!e.isIntersecting || seen.has(id) || !SECTION_LINES[id]) return;
       if (!by.mediana.el.classList.contains('is-on')) return;
       seen.add(id);
-      say(by.mediana, T(SECTION_LINES[id], SECTION_LINES_EN[id])); hop(by.mediana);
+      say(by.mediana, T(SECTION_LINES[id], SECTION_LINES_EN[id], SECTION_LINES_IT[id])); hop(by.mediana);
     }), { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('section[id]').forEach((s) => so.observe(s));
     // Aparece al bajar de la portada, igual que el botón de pausa
@@ -202,7 +218,7 @@
   // Pequeña: se alegra cuando pasas por el correo o el teléfono
   if (by.pequena) {
     document.querySelectorAll('.card-call a').forEach((a) => {
-      a.addEventListener('mouseenter', () => { mood(by.pequena, 'happy'); say(by.pequena, T('¡Escríbele!', 'Write to him!')); });
+      a.addEventListener('mouseenter', () => { mood(by.pequena, 'happy'); say(by.pequena, T('¡Escríbele!', 'Write to him!', 'Scrivigli!')); });
       a.addEventListener('mouseleave', () => mood(by.pequena, ''));
       a.addEventListener('focus', () => mood(by.pequena, 'happy'));
       a.addEventListener('blur', () => mood(by.pequena, ''));

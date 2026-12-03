@@ -8,32 +8,33 @@
   const $ = (id) => document.getElementById(id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // Idioma (js/i18n.js): T('texto en español', 'English text')
+  // Idioma (js/i18n.js): T('texto en español', 'English text', 'testo italiano')
   const I18N = window.I18N || { lang: 'es', t: (es) => es, onChange() {} };
-  const T = (es, en) => I18N.t(es, en);
+  const T = (es, en, it) => I18N.t(es, en, it);
   const EN = () => I18N.lang === 'en';
+  const IT = () => I18N.lang === 'it';
 
   /* =========================================================
      SKILLS: áreas del gráfico
      name  = nombre del área (aparece en la rueda y en la lista).
      note  = subtítulo en rojo.
      skills = las tecnologías que aparecen al elegir el área.
-     name_en / note_en = versión en inglés.
-     Si una skill necesita traducción, añádela a SKILLS_EN.
+     name_en / note_en = versión en inglés; name_it / note_it = en italiano.
+     Si una skill necesita traducción, añádela a SKILLS_EN y SKILLS_IT.
      Sin niveles: la rueda solo sirve para elegir el área.
      ========================================================= */
   const AREAS = [
-    { name: 'Redes', name_en: 'Networking', note: 'Cisco Networking Academy · CCNA', note_en: 'Cisco Networking Academy · CCNA',
+    { name: 'Redes', name_en: 'Networking', name_it: 'Reti', note: 'Cisco Networking Academy · CCNA', note_en: 'Cisco Networking Academy · CCNA', note_it: 'Cisco Networking Academy · CCNA',
       skills: ['Cisco Packet Tracer', 'Configuración de red', 'DNS', 'TFTP', 'DHCP', 'IPv4 / IPv6', 'Enrutamiento estático', 'RIP', 'EIGRP', 'OSPF', 'SSH', 'ACL', 'NAT', 'PAT'] },
-    { name: 'Sistemas', name_en: 'Systems', note: 'Windows, Linux y virtualización', note_en: 'Windows, Linux and virtualisation',
+    { name: 'Sistemas', name_en: 'Systems', name_it: 'Sistemi', note: 'Windows, Linux y virtualización', note_en: 'Windows, Linux and virtualisation', note_it: 'Windows, Linux e virtualizzazione',
       skills: ['Microsoft Windows', 'Linux', 'Administración de servidores', 'Instalación de hardware y software', 'Oracle VirtualBox'] },
-    { name: 'Ciberseguridad', name_en: 'Cybersecurity', note: 'Seguridad en red', note_en: 'Network security',
+    { name: 'Ciberseguridad', name_en: 'Cybersecurity', name_it: 'Cybersicurezza', note: 'Seguridad en red', note_en: 'Network security', note_it: 'Sicurezza di rete',
       skills: ['Firewall', 'Seguridad en red', 'VPN'] },
-    { name: 'Bases de datos', name_en: 'Databases', note: 'Diseño y gestión', note_en: 'Design and management',
+    { name: 'Bases de datos', name_en: 'Databases', name_it: 'Database', note: 'Diseño y gestión', note_en: 'Design and management', note_it: 'Progettazione e gestione',
       skills: ['MySQL', 'Oracle', 'Diseño entidad-relación'] },
-    { name: 'Desarrollo', name_en: 'Development', note: 'Desarrollo web y de software', note_en: 'Web and software development',
+    { name: 'Desarrollo', name_en: 'Development', name_it: 'Sviluppo', note: 'Desarrollo web y de software', note_en: 'Web and software development', note_it: 'Sviluppo web e software',
       skills: ['HTML', 'CSS', 'JavaScript', 'XML', 'Python', 'Visual Studio Code'] },
-    { name: 'Contenedores', name_en: 'Containers', note: 'Docker', note_en: 'Docker',
+    { name: 'Contenedores', name_en: 'Containers', name_it: 'Container', note: 'Docker', note_en: 'Docker', note_it: 'Docker',
       skills: ['Docker', 'Administración de imágenes'] },
   ];
   const SKILLS_EN = {
@@ -41,20 +42,26 @@
     'Administración de servidores': 'Server administration', 'Instalación de hardware y software': 'Hardware and software installation',
     'Seguridad en red': 'Network security', 'Diseño entidad-relación': 'Entity-relationship design', 'Administración de imágenes': 'Image management',
   };
-  const skillName = (s) => T(s, SKILLS_EN[s] || s);
-  const areaName = (a) => T(a.name, a.name_en);
-  const areaNote = (a) => T(a.note, a.note_en);
+  const SKILLS_IT = {
+    'Configuración de red': 'Configurazione di rete', 'Enrutamiento estático': 'Routing statico',
+    'Administración de servidores': 'Amministrazione di server', 'Instalación de hardware y software': 'Installazione di hardware e software',
+    'Seguridad en red': 'Sicurezza di rete', 'Diseño entidad-relación': 'Progettazione entità-relazione', 'Administración de imágenes': 'Gestione delle immagini',
+  };
+  const skillName = (s) => T(s, SKILLS_EN[s] || s, SKILLS_IT[s] || s);
+  const areaName = (a) => T(a.name, a.name_en, a.name_it);
+  const areaNote = (a) => T(a.note, a.note_en, a.note_it);
 
   /* ---------- 1. Reloj y fecha de la portada ---------- */
   const DAYS = ['DOM', 'LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB'];
   const DAYS_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const DAYS_IT = ['DOM', 'LUN', 'MAR', 'MER', 'GIO', 'VEN', 'SAB'];
   const pad = (n) => String(n).padStart(2, '0');
   const tick = () => {
     const d = new Date();
     $('clockTime').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
     $('clockDate').textContent = EN()
       ? `${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${DAYS_EN[d.getDay()]}`
-      : `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${DAYS[d.getDay()]}`;
+      : `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${(IT() ? DAYS_IT : DAYS)[d.getDay()]}`;
   };
   tick();
   setInterval(tick, 15000);
@@ -73,15 +80,15 @@
   const sections = [...document.querySelectorAll('main section[id]')];
   const info = {};
   const buildInfo = () => {
-    info.inicio = { num: '00', label: T('Inicio', 'Home') };
+    info.inicio = { num: '00', label: T('Inicio', 'Home', 'Inizio') };
     sections.forEach((s) => {
       const num = s.querySelector('.section__num');
       const title = s.querySelector('.section__title');
       info[s.id] = { num: num ? num.textContent.trim() : '', label: title ? title.textContent.trim() : s.id };
     });
     // Nombre corto en los menús
-    if (info['cursos']) info['cursos'].label = T('Cursos', 'Courses');
-    if (info['laboratorio']) info['laboratorio'].label = T('Redes', 'Labs');
+    if (info['cursos']) info['cursos'].label = T('Cursos', 'Courses', 'Corsi');
+    if (info['laboratorio']) info['laboratorio'].label = T('Redes', 'Labs', 'Reti');
   };
   buildInfo();
 
@@ -264,20 +271,34 @@
       router: 'Router', mls: 'Multilayer switch', switch: 'Switch', asa: 'ASA firewall', server: 'Server',
       pc: 'PC', laptop: 'Laptop', phone: 'IP phone', ap: 'WiFi access point', iot: 'IoT device', isp: 'Internet / ISP', sniffer: 'Sniffer',
     };
-    const KINDS = new Proxy({}, { get: (_, k) => (EN() ? KINDS_EN : KINDS_ES)[k] });
+    const KINDS_IT = {
+      router: 'Router', mls: 'Switch multilayer', switch: 'Switch', asa: 'Firewall ASA', server: 'Server',
+      pc: 'PC', laptop: 'Portatile', phone: 'Telefono IP', ap: 'Access point WiFi', iot: 'Dispositivo IoT', isp: 'Internet / ISP', sniffer: 'Sniffer',
+    };
+    const KINDS = new Proxy({}, { get: (_, k) => (IT() ? KINDS_IT : EN() ? KINDS_EN : KINDS_ES)[k] });
     const IOT_ES = {
       'Door': 'Puerta inteligente', 'Garage Door': 'Puerta de garaje', 'Window': 'Ventana', 'Webcam': 'Webcam',
       'RFID Reader': 'Lector RFID', 'RFID Card': 'Tarjeta RFID', 'Appliance': 'Cafetera', 'Humidifier': 'Humidificador',
       'Fan': 'Ventilador', 'Light': 'Luz', 'Air Conditioner': 'Aire acondicionado',
     };
-    const IOT = new Proxy({}, { get: (_, k) => (EN() ? ({ 'Door': 'Smart door', 'Garage Door': 'Garage door', 'Appliance': 'Coffee maker', 'Air Conditioner': 'Air conditioner' })[k] || k : IOT_ES[k]) });
+    const IOT_IT = {
+      'Door': 'Porta smart', 'Garage Door': 'Porta del garage', 'Window': 'Finestra', 'Webcam': 'Webcam',
+      'RFID Reader': 'Lettore RFID', 'RFID Card': 'Tessera RFID', 'Appliance': 'Macchina del caffè', 'Humidifier': 'Umidificatore',
+      'Fan': 'Ventilatore', 'Light': 'Luce', 'Air Conditioner': 'Condizionatore',
+    };
+    const IOT = new Proxy({}, { get: (_, k) => (IT() ? IOT_IT[k] : EN() ? ({ 'Door': 'Smart door', 'Garage Door': 'Garage door', 'Appliance': 'Coffee maker', 'Air Conditioner': 'Air conditioner' })[k] || k : IOT_ES[k]) });
     // Textos de cada laboratorio en el idioma actual (js/labs.js)
-    const L = (lab, f) => (EN() && lab.en && lab.en[f] !== undefined ? lab.en[f] : lab[f]);
-    const rolesOf = (n) => (EN() && n.re ? n.re : n.r);
+    const L = (lab, f) => {
+      const tr = IT() ? lab.it : EN() ? lab.en : null;
+      return tr && tr[f] !== undefined ? tr[f] : lab[f];
+    };
+    const rolesOf = (n) => (IT() && n.ri ? n.ri : EN() && n.re ? n.re : n.r);
     const HINT = () => T(`<h4>Pincha un equipo<small>o pasa el ratón por encima</small></h4>
         <p>Verás sus interfaces, direcciones IP y lo que tiene configurado, sacado del archivo de Packet Tracer.</p>`,
       `<h4>Click a device<small>or hover over it</small></h4>
-        <p>You will see its interfaces, IP addresses and configuration, taken from the Packet Tracer file.</p>`);
+        <p>You will see its interfaces, IP addresses and configuration, taken from the Packet Tracer file.</p>`,
+      `<h4>Clicca un dispositivo<small>o passaci sopra con il mouse</small></h4>
+        <p>Vedrai le sue interfacce, gli indirizzi IP e la configurazione, presi dal file di Packet Tracer.</p>`);
     const LABELLED = ['router', 'mls', 'asa', 'isp', 'server', 'ap', 'sniffer'];
 
     // Iconos (símbolos SVG reutilizables)
@@ -338,7 +359,7 @@
       // Leyenda con los tipos de equipo presentes
       const kinds = [...new Set(nodes.map((n) => n.k))];
       $('legend').innerHTML = kinds.map((k) => `<li><svg viewBox="-20 -20 40 40" aria-hidden="true">${svg.querySelector('#i-' + k).innerHTML}</svg>${esc(KINDS[k])}</li>`).join('')
-        + (links.some((l) => l[2] === 'serial') ? `<li><i class="lg-line lg-serial"></i>${T('Enlace serie', 'Serial link')}</li>` : '')
+        + (links.some((l) => l[2] === 'serial') ? `<li><i class="lg-line lg-serial"></i>${T('Enlace serie', 'Serial link', 'Collegamento seriale')}</li>` : '')
         + (links.some((l) => l[2] === 'wifi') ? '<li><i class="lg-line lg-wifi"></i>WiFi</li>' : '');
     }
 
@@ -359,7 +380,7 @@
       $('readout').innerHTML = `<h4>${esc(label(n))}<small>${esc(kind)}${n.k !== 'iot' ? ' · ' + esc(n.m) : ''}</small></h4>
         ${ifs ? `<dl>${ifs}</dl>` : ''}
         ${roles ? `<ul>${roles}</ul>` : ''}
-        ${!ifs && !roles ? `<p>${T('Sin configuración IP propia.', 'No IP configuration of its own.')}</p>` : ''}`;
+        ${!ifs && !roles ? `<p>${T('Sin configuración IP propia.', 'No IP configuration of its own.', 'Nessuna configurazione IP propria.')}</p>` : ''}`;
       popReadout();
     }
     function popReadout() {
@@ -414,7 +435,7 @@
     function setPingMode(on) {
       pingMode = on; pickStep = 0; pingRun++;
       pingToggle.setAttribute('aria-pressed', String(on));
-      $('pingToggleText').textContent = on ? T('Salir del modo ping', 'Exit ping mode') : T('Simular un ping', 'Simulate a ping');
+      $('pingToggleText').textContent = on ? T('Salir del modo ping', 'Exit ping mode', 'Esci dalla modalità ping') : T('Simular un ping', 'Simulate a ping', 'Simula un ping');
       pingCtrl.hidden = !on;
       visor.classList.toggle('is-ping', on);
       clearPath();
@@ -423,7 +444,9 @@
         $('readout').innerHTML = T(`<h4>Modo ping<small>como la simulación de Packet Tracer</small></h4>
           <p>Elige origen y destino en las listas, o pincha dos equipos del esquema, y pulsa <b>Enviar</b>.</p>`,
           `<h4>Ping mode<small>like Packet Tracer's simulation</small></h4>
-          <p>Choose source and destination in the lists, or click two devices in the diagram, and press <b>Send</b>.</p>`);
+          <p>Choose source and destination in the lists, or click two devices in the diagram, and press <b>Send</b>.</p>`,
+          `<h4>Modalità ping<small>come la simulazione di Packet Tracer</small></h4>
+          <p>Scegli origine e destinazione negli elenchi, oppure clicca due dispositivi dello schema, e premi <b>Invia</b>.</p>`);
       } else {
         $('readout').innerHTML = HINT();
       }
@@ -459,12 +482,12 @@
       const a = +pingFrom.value, b = +pingTo.value;
       const src = nodes[a], dst = nodes[b], dip = ipv4(dst);
       const head = `<h4>ping ${esc(dip)}<small>${esc(label(src))} → ${esc(label(dst))}</small></h4>`;
-      if (a === b) { $('readout').innerHTML = head + `<p>${T('Elige un destino distinto del origen.', 'Choose a destination different from the source.')}</p>`; return; }
-      const pingLine = T(`Haciendo ping a ${esc(dip)} con 32 bytes de datos:`, `Pinging ${esc(dip)} with 32 bytes of data:`);
+      if (a === b) { $('readout').innerHTML = head + `<p>${T('Elige un destino distinto del origen.', 'Choose a destination different from the source.', 'Scegli una destinazione diversa dall\'origine.')}</p>`; return; }
+      const pingLine = T(`Haciendo ping a ${esc(dip)} con 32 bytes de datos:`, `Pinging ${esc(dip)} with 32 bytes of data:`, `Esecuzione di ping ${esc(dip)} con 32 byte di dati:`);
       const r = bfs(nodes, links, a, b);
       if (!r) {
-        $('readout').innerHTML = head + `<pre class="term">${pingLine}\n${T('Tiempo de espera agotado para esta solicitud.', 'Request timed out.')}</pre>
-          <p>${T('No hay ningún cable que una los dos equipos: están en escenarios separados.', 'No cable connects the two devices: they are in separate scenarios.')}</p>`;
+        $('readout').innerHTML = head + `<pre class="term">${pingLine}\n${T('Tiempo de espera agotado para esta solicitud.', 'Request timed out.', 'Richiesta scaduta.')}</pre>
+          <p>${T('No hay ningún cable que una los dos equipos: están en escenarios separados.', 'No cable connects the two devices: they are in separate scenarios.', 'Nessun cavo collega i due dispositivi: sono in scenari separati.')}</p>`;
         popReadout(); return;
       }
       const routers = r.path.slice(1, -1).filter((k) => L3.includes(nodes[k].k)).length;
@@ -472,13 +495,14 @@
       const hopsTxt = r.path.map((k) => esc(label(nodes[k]))).join(' → ');
       const done = () => {
         if (run !== pingRun) return;
-        $('readout').innerHTML = head + `<pre class="term">${pingLine}\n${T(`Respuesta desde ${esc(dip)}: bytes=32 tiempo&lt;1ms TTL=${ttl}`, `Reply from ${esc(dip)}: bytes=32 time&lt;1ms TTL=${ttl}`)}</pre>
-          <p class="term__path"><b>${T('Recorrido:', 'Path:')}</b> ${hopsTxt}</p>
+        $('readout').innerHTML = head + `<pre class="term">${pingLine}\n${T(`Respuesta desde ${esc(dip)}: bytes=32 tiempo&lt;1ms TTL=${ttl}`, `Reply from ${esc(dip)}: bytes=32 time&lt;1ms TTL=${ttl}`, `Risposta da ${esc(dip)}: byte=32 durata&lt;1ms TTL=${ttl}`)}</pre>
+          <p class="term__path"><b>${T('Recorrido:', 'Path:', 'Percorso:')}</b> ${hopsTxt}</p>
           <p class="term__note">${T(`${r.path.length - 1} saltos · ${routers} ${routers === 1 ? 'equipo de capa 3' : 'equipos de capa 3'} en el camino. Simulación visual del recorrido por los cables: no tiene en cuenta ACL, NAT ni VPN.`,
-            `${r.path.length - 1} hops · ${routers} layer 3 ${routers === 1 ? 'device' : 'devices'} on the way. Visual simulation of the path along the cables: it does not take ACLs, NAT or VPNs into account.`)}</p>`;
+            `${r.path.length - 1} hops · ${routers} layer 3 ${routers === 1 ? 'device' : 'devices'} on the way. Visual simulation of the path along the cables: it does not take ACLs, NAT or VPNs into account.`,
+            `${r.path.length - 1} salti · ${routers} ${routers === 1 ? 'dispositivo di livello 3' : 'dispositivi di livello 3'} lungo il percorso. Simulazione visiva del percorso lungo i cavi: non tiene conto di ACL, NAT né VPN.`)}</p>`;
         popReadout();
       };
-      $('readout').innerHTML = head + `<pre class="term">${pingLine}\n<span class="term__cursor">${T('enviando…', 'sending…')}</span></pre>`;
+      $('readout').innerHTML = head + `<pre class="term">${pingLine}\n<span class="term__cursor">${T('enviando…', 'sending…', 'invio in corso…')}</span></pre>`;
       r.via.forEach((k) => linkEls[k].classList.add('is-path'));
       if (reduced) { r.path.forEach((k) => nodeEls[k].classList.add('is-hop')); done(); return; }
       const u = parseFloat(svg.style.getPropertyValue('--u')) || 1;
@@ -516,9 +540,9 @@
     function stats(nodes) {
       const c = (...k) => nodes.filter((n) => k.includes(n.k)).length;
       const list = [
-        [nodes.length, T('equipos', 'devices')], [c('router'), 'routers', 'router'], [c('mls', 'switch'), 'switches', 'switch'], [c('asa'), 'firewalls', 'firewall'],
-        [c('server'), T('servidores', 'servers'), T('servidor', 'server')], [c('ap'), T('puntos WiFi', 'WiFi APs'), T('punto WiFi', 'WiFi AP')], [c('iot'), 'IoT', 'IoT'],
-        [c('pc', 'laptop', 'phone'), T('equipos finales', 'end devices'), T('equipo final', 'end device')],
+        [nodes.length, T('equipos', 'devices', 'dispositivi')], [c('router'), T('routers', 'routers', 'router'), 'router'], [c('mls', 'switch'), T('switches', 'switches', 'switch'), 'switch'], [c('asa'), T('firewalls', 'firewalls', 'firewall'), 'firewall'],
+        [c('server'), T('servidores', 'servers', 'server'), T('servidor', 'server', 'server')], [c('ap'), T('puntos WiFi', 'WiFi APs', 'punti WiFi'), T('punto WiFi', 'WiFi AP', 'punto WiFi')], [c('iot'), 'IoT', 'IoT'],
+        [c('pc', 'laptop', 'phone'), T('equipos finales', 'end devices', 'dispositivi finali'), T('equipo final', 'end device', 'dispositivo finale')],
       ].filter(([v]) => v > 0);
       return list.slice(0, 4).map(([v, t, one]) => `<li><b>${v}</b><span>${v === 1 && one ? one : t}</span></li>`).join('');
     }
@@ -556,15 +580,15 @@
     const cardInner = (l, i) => {
       const n = l.net.nodes;
       const c = (...k) => n.filter((x) => k.includes(x.k)).length;
-      const meta = [[c('router'), 'router', 'routers'], [c('asa'), 'ASA', 'ASA'], [c('mls', 'switch'), 'switch', 'switches'],
-        [c('server'), T('servidor', 'server'), T('servidores', 'servers')], [c('pc', 'laptop', 'phone'), T('equipo', 'device'), T('equipos', 'devices')]]
+      const meta = [[c('router'), 'router', T('routers', 'routers', 'router')], [c('asa'), 'ASA', 'ASA'], [c('mls', 'switch'), 'switch', T('switches', 'switches', 'switch')],
+        [c('server'), T('servidor', 'server', 'server'), T('servidores', 'servers', 'server')], [c('pc', 'laptop', 'phone'), T('equipo', 'device', 'dispositivo'), T('equipos', 'devices', 'dispositivi')]]
         .filter(([v]) => v).map(([v, one, many]) => `${v} ${v === 1 ? one : many}`).join(' · ');
       return `<span class="lab__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
         <span class="lab__cat">${esc(L(l, 'tag').split(' · ').slice(0, 2).join(' · '))}</span>
         <h4 class="lab__title">${esc(L(l, 'title'))}</h4>
         <ul class="chips chips--static chips--small">${L(l, 'chips').slice(0, 4).map((x) => `<li class="chip">${esc(x)}</li>`).join('')}</ul>
         <span class="lab__meta">${esc(meta)}</span>
-        <span class="lab__go">${T('Ver esquema', 'View diagram')} <b aria-hidden="true">→</b><em>${T('En pantalla', 'On screen')}</em></span>`;
+        <span class="lab__go">${T('Ver esquema', 'View diagram', 'Vedi schema')} <b aria-hidden="true">→</b><em>${T('En pantalla', 'On screen', 'In primo piano')}</em></span>`;
     };
     $('labs').innerHTML = LABS.map((l, i) =>
       `<article class="lab${l.cat === 'ciber' ? ' lab--ciber' : ''}" data-id="${esc(l.id)}" data-cat="${esc(l.cat)}" tabindex="0" role="button" aria-pressed="false">${cardInner(l, i)}</article>`).join('');
@@ -585,13 +609,13 @@
       cards.forEach((c) => { c.hidden = cat !== 'all' && c.dataset.cat !== cat; });
     }));
 
-    $('pingToggleText').textContent = T('Simular un ping', 'Simulate a ping');
+    $('pingToggleText').textContent = T('Simular un ping', 'Simulate a ping', 'Simula un ping');
     fill(LABS.find((l) => l.default) || LABS[0]);
 
     // Al cambiar de idioma se rehacen los textos del visor y de las tarjetas
     I18N.onChange(() => {
       cards.forEach((c, i) => { c.innerHTML = cardInner(LABS[i], i); });
-      $('pingToggleText').textContent = pingMode ? T('Salir del modo ping', 'Exit ping mode') : T('Simular un ping', 'Simulate a ping');
+      $('pingToggleText').textContent = pingMode ? T('Salir del modo ping', 'Exit ping mode', 'Esci dalla modalità ping') : T('Simular un ping', 'Simulate a ping', 'Simula un ping');
       pingRun++;
       fill(cur);
     });
@@ -611,7 +635,7 @@
   function setFnav(open) {
     fnav.classList.toggle('is-open', open);
     fnavBtn.setAttribute('aria-expanded', String(open));
-    fnavBtn.setAttribute('aria-label', open ? T('Cerrar menú de secciones', 'Close section menu') : T('Abrir menú de secciones', 'Open section menu'));
+    fnavBtn.setAttribute('aria-label', open ? T('Cerrar menú de secciones', 'Close section menu', 'Chiudi il menu delle sezioni') : T('Abrir menú de secciones', 'Open section menu', 'Apri il menu delle sezioni'));
   }
   fnavBtn.addEventListener('click', () => setFnav(!fnav.classList.contains('is-open')));
   document.addEventListener('click', (e) => {
@@ -642,7 +666,7 @@
     if (open) {
       setFnav(false);
       lastFocus = document.activeElement;
-      $('pauseWhere').textContent = (info[currentId] && info[currentId].label) || T('Inicio', 'Home');
+      $('pauseWhere').textContent = (info[currentId] && info[currentId].label) || T('Inicio', 'Home', 'Inizio');
       pause.hidden = false;
       document.documentElement.classList.add('is-paused');
       requestAnimationFrame(() => pause.classList.add('is-open'));
@@ -661,7 +685,7 @@
 
   $('pauseCopy').addEventListener('click', (e) => {
     const b = e.currentTarget, mail = b.dataset.mail;
-    const ok = () => { b.textContent = T('¡Copiado!', 'Copied!'); setTimeout(() => { b.textContent = T('Copiar correo', 'Copy email'); }, 1800); };
+    const ok = () => { b.textContent = T('¡Copiado!', 'Copied!', 'Copiato!'); setTimeout(() => { b.textContent = T('Copiar correo', 'Copy email', 'Copia email'); }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(mail).then(ok, () => { b.textContent = mail; });
     else b.textContent = mail;
   });
@@ -732,13 +756,13 @@
     fnavLinks.forEach((a) => { const id = a.getAttribute('href').slice(1); a.querySelector('span').textContent = info[id].label; });
     pitems.forEach((a) => { const id = a.getAttribute('href').slice(1); a.querySelector('span').textContent = info[id].label; });
     setCurrent(currentId);
-    $('pauseWhere').textContent = (info[currentId] && info[currentId].label) || T('Inicio', 'Home');
-    pauseCopy.textContent = T('Copiar correo', 'Copy email');
+    $('pauseWhere').textContent = (info[currentId] && info[currentId].label) || T('Inicio', 'Home', 'Inizio');
+    pauseCopy.textContent = T('Copiar correo', 'Copy email', 'Copia email');
     setFnav(fnav.classList.contains('is-open'));
   };
   I18N.onChange(langRefresh);
-  pauseCopy.textContent = T('Copiar correo', 'Copy email');
-  $('pauseWhere').textContent = T('Inicio', 'Home');
+  pauseCopy.textContent = T('Copiar correo', 'Copy email', 'Copia email');
+  $('pauseWhere').textContent = T('Inicio', 'Home', 'Inizio');
   setFnav(false);
 
   /* ---------- 9. Año del pie de página ---------- */
