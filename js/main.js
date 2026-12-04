@@ -89,6 +89,8 @@
     // Nombre corto en los menús
     if (info['cursos']) info['cursos'].label = T('Cursos', 'Courses', 'Corsi');
     if (info['laboratorio']) info['laboratorio'].label = T('Redes', 'Labs', 'Reti');
+    if (info['portfolio']) info['portfolio'].label = T('Proyectos', 'Projects', 'Progetti');
+    if (info['asignaturas']) info['asignaturas'].label = T('Asignaturas', 'Coursework', 'Materie');
   };
   buildInfo();
 
@@ -146,7 +148,7 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setFnav(false);
-    if (document.documentElement.classList.contains('is-paused') || document.documentElement.classList.contains('is-gaming')) return;
+    if (document.documentElement.classList.contains('is-paused') || document.documentElement.classList.contains('is-gaming') || document.documentElement.classList.contains('is-viewing')) return;
     const inHero = window.scrollY < window.innerHeight * 0.5;
     if (!inHero || e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = (document.activeElement && document.activeElement.tagName) || '';
@@ -691,7 +693,8 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (document.documentElement.classList.contains('is-gaming')) return;   // el buscaminas usa sus propias teclas
+    // el buscaminas y el visor de trabajos usan sus propias teclas
+    if (document.documentElement.classList.contains('is-gaming') || document.documentElement.classList.contains('is-viewing')) return;
     const open = !pause.hidden;
     if (e.key === 'Escape') {
       if (!open && fnav.classList.contains('is-open')) return;   // primero se cierra el menú flotante
