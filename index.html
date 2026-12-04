@@ -1,195 +1,934 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="estilo.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
-    <title>Misión espacial</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-en="Marco Roblin Bianchi | Portfolio" data-it="Marco Roblin Bianchi | Portfolio">Marco Roblin Bianchi | Portfolio</title>
+  <meta name="description" content="Portfolio de Marco Roblin Bianchi, estudiante de Administración de Sistemas Informáticos en Red (ASIR)." data-en-content="Portfolio of Marco Roblin Bianchi, Network Computer Systems Administration (ASIR) student." data-it-content="Portfolio di Marco Roblin Bianchi, studente di Amministrazione di Sistemi Informatici in Rete (ASIR).">
+  <meta name="theme-color" content="#0d0d0d">
+
+  <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, X, Discord...) -->
+  <link rel="canonical" href="https://mroblinb.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Marco Roblin Bianchi">
+  <meta property="og:url" content="https://mroblinb.github.io/">
+  <meta property="og:title" content="Marco Roblin Bianchi | Portfolio">
+  <meta property="og:description" content="Estudiante de Administración de Sistemas Informáticos en Red (ASIR). Redes, sistemas, bases de datos y desarrollo web.">
+  <meta property="og:image" content="https://mroblinb.github.io/img/og-image.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marco Roblin Bianchi, portfolio de ASIR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Special+Elite&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icono de la pestaña -->
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Número de versión (?v=22): súbelo (v=8, v=9...) cada vez que cambies el CSS o el JS para que los navegadores no usen la versión antigua -->
+  <link rel="stylesheet" href="css/style.css?v=22">
+
+  <!-- Activa las animaciones solo si JavaScript funciona -->
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- Idioma: si la web se va a mostrar en inglés o italiano, se oculta un instante para que no se vea el español antes (js/i18n.js) -->
+  <script>
+    (function () {
+      var l = null; try { l = localStorage.getItem('lang'); } catch (e) {}
+      var b = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').toLowerCase();
+      var g = l || (b.indexOf('es') === 0 ? 'es' : b.indexOf('it') === 0 ? 'it' : 'en');
+      if (g !== 'es') {
+        document.documentElement.lang = g;
+        document.documentElement.classList.add('i18n-wait');
+        setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 2500);
+      }
+    })();
+  </script>
 </head>
 <body>
-    <header>
-        <div>
-            <h1>Portal Misión Espacial</h1>
-            <a href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer" class="enlace-nasa">Agencia Espacial</a>
-            <nav>
-                <ul class="menu">
-                    <li><a class="boton-menu" href="#luna">La Luna</a></li>
-                    <li><a class="boton-menu" href="#marte">Marte</a></li>
-                    <li><a class="boton-menu" href="#estaciones">Estaciones</a></li>
-                    <li><a class="boton-menu" href="#telescopios">Telescopios</a></li>
-                </ul>
-            </nav>
+
+  <a class="skip" href="#sobre-mi" data-en="Skip to content" data-it="Vai al contenuto">Saltar al contenido</a>
+
+  <!-- ===================================================== -->
+  <!-- PORTADA                                               -->
+  <!-- ===================================================== -->
+  <header class="hero" id="inicio">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__slab"></div>
+      <div class="hero__shard hero__shard--1"></div>
+      <div class="hero__shard hero__shard--2"></div>
+    </div>
+
+    <!-- Estrella: tiene un easter egg (js/buscaminas.js) -->
+    <svg class="hero__star" viewBox="0 0 100 100"><polygon points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg>
+
+    <div class="hero__top">
+      <a class="logo" href="#inicio" aria-label="Inicio" data-en-aria-label="Home" data-it-aria-label="Inizio">M<b>R</b>B</a>
+      <button class="pausebtn" id="pauseBtn" type="button" aria-haspopup="dialog" aria-controls="pause"><kbd>Esc</kbd><span data-en="Pause" data-it="Pausa">Pausa</span></button>
+      <!-- Selector de idioma -->
+      <div class="langsw" role="group" aria-label="Idioma · Language">
+        <button type="button" data-set-lang="es" aria-pressed="true" lang="es" title="Español">ES</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+        <button type="button" data-set-lang="it" aria-pressed="false" lang="it" title="Italiano">IT</button>
+      </div>
+      <div class="clock" aria-hidden="true">
+        <div class="clock__time" id="clockTime">00:00</div>
+        <div class="clock__date"><span class="tag" id="clockDate">--/-- ---</span></div>
+      </div>
+    </div>
+
+    <div class="hero__main">
+      <span class="tag tag--red hero__eyebrow">Portfolio · Madrid</span>
+      <h1 class="name">
+        <span class="name__word name__word--1">Marco</span>
+        <span class="name__word name__word--2">Roblin</span>
+        <span class="name__word name__word--3">Bianchi</span>
+        <!-- Estrella hermana mayor (js/estrellas.js) -->
+        <span class="buddy buddy--mayor" data-buddy="mayor" title="La hermana mayor" data-en-title="The big sister" data-it-title="La sorella maggiore"></span>
+      </h1>
+      <p class="tagline">
+        <strong data-en="ASIR student" data-it="Studente di ASIR">Estudiante de ASIR</strong>
+        <span data-en="Network Computer Systems Administration · Networks, systems, databases and web development" data-it="Amministrazione di Sistemi Informatici in Rete · Reti, sistemi, database e sviluppo web">Administración de Sistemas Informáticos en Red · Redes, sistemas, bases de datos y desarrollo web</span>
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--white" href="#portfolio" data-en="View projects" data-it="Vedi progetti">Ver proyectos</a>
+        <a class="btn btn--dark" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf" data-en="Download CV (ES)" data-it="Scarica CV (ES)">Descargar CV</a>
+      </div>
+    </div>
+
+    <!-- Menú principal estilo Persona 5 (ratón o flechas ↑ ↓ y Enter) -->
+    <nav class="menu" id="menu" aria-label="Secciones" data-en-aria-label="Sections" data-it-aria-label="Sezioni">
+      <a class="menu__item" style="--i:0" href="#sobre-mi" data-en="About me &lt;small&gt;01&lt;/small&gt;" data-it="Chi sono &lt;small&gt;01&lt;/small&gt;">Sobre mí <small>01</small></a>
+      <a class="menu__item" style="--i:1" href="#skills" data-en="Skills &lt;small&gt;02&lt;/small&gt;" data-it="Competenze &lt;small&gt;02&lt;/small&gt;">Skills <small>02</small></a>
+      <a class="menu__item" style="--i:2" href="#experiencia" data-en="Experience &lt;small&gt;03&lt;/small&gt;" data-it="Esperienza &lt;small&gt;03&lt;/small&gt;">Experiencia <small>03</small></a>
+      <a class="menu__item" style="--i:3" href="#formacion" data-en="Education &lt;small&gt;04&lt;/small&gt;" data-it="Formazione &lt;small&gt;04&lt;/small&gt;">Formación <small>04</small></a>
+      <a class="menu__item" style="--i:4" href="#cursos" data-en="Courses &lt;small&gt;05&lt;/small&gt;" data-it="Corsi &lt;small&gt;05&lt;/small&gt;">Cursos <small>05</small></a>
+      <a class="menu__item" style="--i:5" href="#portfolio" data-en="Projects &lt;small&gt;06&lt;/small&gt;" data-it="Progetti &lt;small&gt;06&lt;/small&gt;">Proyectos <small>06</small></a>
+      <a class="menu__item" style="--i:6" href="#asignaturas" data-en="Coursework &lt;small&gt;07&lt;/small&gt;" data-it="Materie &lt;small&gt;07&lt;/small&gt;">Asignaturas <small>07</small></a>
+      <a class="menu__item" style="--i:7" href="#laboratorio" data-en="Labs &lt;small&gt;08&lt;/small&gt;" data-it="Reti &lt;small&gt;08&lt;/small&gt;">Redes <small>08</small></a>
+      <a class="menu__item" style="--i:8" href="#idiomas" data-en="Languages &lt;small&gt;09&lt;/small&gt;" data-it="Lingue &lt;small&gt;09&lt;/small&gt;">Idiomas <small>09</small></a>
+      <a class="menu__item" style="--i:9" href="#contacto" data-en="Contact &lt;small&gt;10&lt;/small&gt;" data-it="Contatti &lt;small&gt;10&lt;/small&gt;">Contacto <small>10</small></a>
+    </nav>
+
+    <div class="hints" aria-hidden="true">
+      <span class="hint"><span class="key">↑</span><span class="key">↓</span> <span data-en="Choose" data-it="Scegli">Elegir</span></span>
+      <span class="hint"><span class="key">Enter</span> <span data-en="Confirm" data-it="Conferma">Confirmar</span></span>
+    </div>
+  </header>
+
+  <!-- Banda de skills en movimiento -->
+  <div class="band" aria-hidden="true">
+    <div class="band__track" id="bandTrack"></div>
+  </div>
+
+  <main>
+
+    <!-- ===================================================== -->
+    <!-- 01 · SOBRE MÍ                                         -->
+    <!-- ===================================================== -->
+    <section class="section" id="sobre-mi">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">01</span>
+        <h2 class="section__title" data-en="About me" data-it="Chi sono">Sobre mí</h2>
+        <span class="section__ghost" aria-hidden="true">01</span>
+      </header>
+
+      <div class="about">
+        <figure class="dossier reveal">
+          <span class="tag dossier__label" data-en="Case file" data-it="Fascicolo">Expediente</span>
+          <div class="dossier__photo">
+            <img src="img/foto.jpg" alt="Foto de Marco Roblin Bianchi" data-en-alt="Photo of Marco Roblin Bianchi" data-it-alt="Foto di Marco Roblin Bianchi" onerror="this.remove()">
+          </div>
+          <figcaption class="dossier__caption">
+            <strong>Marco Roblin Bianchi</strong>
+            <span>ASIR · Madrid</span>
+          </figcaption>
+        </figure>
+
+        <div class="panel about__text reveal">
+          <p class="lead" data-en="Network Computer Systems Administration (ASIR) student." data-it="Studente di Amministrazione di Sistemi Informatici in Rete (ASIR).">Estudiante de Administración de Sistemas Informáticos en Red (ASIR).</p>
+          <p data-en="Hard-working and responsible, eager to learn and improve. I adapt well to new work environments and work well in a team thanks to my hands-on experience." data-it="Persona diligente e responsabile, con voglia di imparare e migliorare. Mi adatto bene a nuovi ambienti di lavoro e lavoro bene in squadra grazie alle mie esperienze pratiche.">
+            Persona aplicada y responsable, con ganas de aprender y mejorar.
+            Me adapto bien a entornos de trabajo nuevos y tengo un buen desempeño en equipo
+            gracias a mis experiencias prácticas.
+          </p>
+          <p data-en="I am interested in networks and their administration, databases and web development, and I use this portfolio to show what I am learning and building." data-it="Mi interessano le reti e la loro amministrazione, i database e lo sviluppo web, e uso questo portfolio per mostrare ciò che sto imparando e costruendo.">
+            Me interesan las redes y su administración, las bases de datos y el desarrollo web,
+            y utilizo este portfolio para mostrar lo que voy aprendiendo y construyendo.
+          </p>
+
+          <!-- Datos prácticos: edítalos aquí si cambia algo -->
+          <div class="facts">
+            <span class="tag tag--red facts__label" data-en="Key facts" data-it="Dati pratici">Datos prácticos</span>
+            <dl>
+              <div><dt data-en="Internship" data-it="Tirocinio">Prácticas</dt><dd data-en="From March 2027" data-it="Da marzo 2027">Desde marzo de 2027</dd></div>
+              <div><dt data-en="Availability" data-it="Disponibilità">Disponibilidad</dt><dd data-en="Full-time from the start of the internship" data-it="Totale dall&#x27;inizio del tirocinio">Total desde el inicio de las prácticas</dd></div>
+              <div><dt data-en="Work mode" data-it="Modalità">Modalidad</dt><dd data-en="On-site, hybrid or remote" data-it="In presenza, ibrida o da remoto">Presencial, híbrida o remota</dd></div>
+              <div><dt data-en="Commuting" data-it="Spostamenti">Desplazamiento</dt><dd data-en="Public transport in Madrid" data-it="Mezzi pubblici a Madrid">Transporte público en Madrid</dd></div>
+              <div><dt data-en="ASIR completion" data-it="Fine di ASIR">Fin de ASIR</dt><dd data-en="2027" data-it="2027">2027</dd></div>
+              <div><dt data-en="Driving licence" data-it="Patente di guida">Carnet de conducir</dt><dd data-en="In progress (summer 2027)" data-it="In corso (estate 2027)">En curso (verano de 2027)</dd></div>
+            </dl>
+          </div>
+
+          <!-- Botón para descargar el CV: el PDF está en cv/CV-Marco-Roblin-Bianchi.pdf -->
+          <div class="about__cta">
+            <a class="btn btn--white" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf">
+              <svg class="btn__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v10M3.5 7 8 11.5 12.5 7M2 15h12"/></svg>
+              <span data-en="Download CV" data-it="Scarica CV">Descargar CV</span>
+            </a>
+            <span class="about__note" data-en="PDF in Spanish · Updated 2026" data-it="PDF in spagnolo · Aggiornato 2026">PDF · Actualizado 2026</span>
+          </div>
         </div>
-          <main>
-            <section class="caja">
-            <h2>Exploración del Cosmos</h2>
-            <p>Desde siempre, el <b>universo</b> ha despertado la <i>curiosidad humana</i>, y mirar al cielo nos ha llevado a preguntarnos de dónde venimos y si estamos solos.<br>Gracias a la <span class="texto-destacado">astronomía moderna</span>, hoy sabemos que la idea de una Tierra en el centro del cosmos es una teoría <del>obsoleta</del>, y que <strong>nuestro planeta es solo un pequeño punto entre miles de millones de galaxias</strong>.</p>
-            <div class="dos-columnas">
-                <div class="subcaja">
-                <span class="etiqueta-multimedia">Captura Espacial Profunda</span>
-                <img src="cosmos.jpg_1751628177.jpg" class="foto-espacio" alt="Fotografía del espacio profundo con una nebulosa de gas y polvo iluminada por estrellas jóvenes">
-                <span class="pie-foto">Nebulosa captada por un telescopio espacial, donde se forman nuevas estrellas.</span>
-                </div>
-                <div class="subcaja">
-                <span class="etiqueta-multimedia">Sonido Ambiental del Espacio</span>
-                <p>En el espacio no hay aire, así que el sonido no puede viajar como en la Tierra. Aun así, las sondas registran ondas electromagnéticas y vibraciones que los científicos convierten en sonido para poder escucharlas.</p>
-                <audio controls>
-                    <source src="espacio.mp3" type="audio/mpeg">
-                    Tu navegador no soporta la reproducción de audio.
-                </audio>
-                </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 02 · SKILLS (estadísticas)                            -->
+    <!-- Las áreas y sus skills están en js/main.js (AREAS)     -->
+    <!-- (busca "AREAS")                                       -->
+    <!-- ===================================================== -->
+    <section class="section" id="skills">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">02</span>
+        <h2 class="section__title" data-it="Competenze">Skills</h2>
+        <span class="section__ghost" aria-hidden="true">02</span>
+      </header>
+
+      <div class="stats reveal" id="stats">
+        <span class="tag stats__label" data-en="Stats" data-it="Statistiche">Estadísticas</span>
+        <svg class="radar" id="radar" viewBox="-95 -25 590 450" role="img" aria-label="Rueda de áreas de conocimiento" data-en-aria-label="Wheel of skill areas" data-it-aria-label="Ruota delle aree di competenza"></svg>
+        <div class="stats__side">
+          <div class="statlist" id="statlist" role="tablist" aria-label="Áreas" data-en-aria-label="Areas" data-it-aria-label="Aree"></div>
+          <div class="detail" id="detail" aria-live="polite">
+            <h3 class="detail__title" id="detailTitle"></h3>
+            <ul class="chips" id="detailChips"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Otras skills (fuera del gráfico) -->
+      <div class="extras">
+        <article class="mini reveal">
+          <h3 class="mini__title" data-en="Sustainability applied to the production system" data-it="Sostenibilità applicata al sistema produttivo">Sostenibilidad aplicada al sistema productivo</h3>
+          <ul class="chips chips--static">
+            <li class="chip" data-en="SDGs" data-it="OSS">ODS</li>
+            <li class="chip">Agenda 2030</li>
+            <li class="chip" data-en="ESG" data-it="ESG">ASG</li>
+          </ul>
+        </article>
+        <article class="mini reveal">
+          <h3 class="mini__title" data-en="Other skills" data-it="Altre competenze">Otras skills</h3>
+          <ul class="chips chips--static">
+            <li class="chip">Canva</li>
+            <li class="chip">Notion</li>
+            <li class="chip">GitHub</li>
+            <li class="chip" data-en="AI" data-it="IA">IA</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 03 · EXPERIENCIA LABORAL                              -->
+    <!-- ===================================================== -->
+    <section class="section" id="experiencia">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">03</span>
+        <h2 class="section__title" data-en="Experience" data-it="Esperienza">Experiencia</h2>
+        <span class="section__ghost" aria-hidden="true">03</span>
+      </header>
+
+      <div class="timeline">
+        <article class="entry reveal">
+          <span class="tag entry__date" data-en="June 2026 – August 2026" data-it="Giugno 2026 – Agosto 2026">Junio 2026 – Agosto 2026</span>
+          <div class="entry__body">
+            <h3 class="entry__title" data-en="Hotel receptionist" data-it="Receptionist d&#x27;hotel">Recepcionista de hotel</h3>
+            <p class="entry__org">Jamax Ibiza SL</p>
+            <ul class="list">
+              <li data-en="Meeting customer needs" data-it="Attenzione alle esigenze del cliente">Atención a las necesidades del cliente</li>
+              <li data-en="Customer service" data-it="Servizio clienti">Atención al cliente</li>
+              <li data-en="Booking services" data-it="Prenotazione di servizi">Reserva de servicios</li>
+              <li data-en="Accommodation management" data-it="Gestione degli alloggi">Administración de alojamiento</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry reveal">
+          <span class="tag entry__date" data-en="June 2023 – September 2023" data-it="Giugno 2023 – Settembre 2023">Junio 2023 – Septiembre 2023</span>
+          <div class="entry__body">
+            <h3 class="entry__title" data-en="Personal assistant" data-it="Assistente personale">Asistente personal</h3>
+            <p class="entry__org">Ibiza Exclu SL</p>
+            <ul class="list">
+              <li data-en="Meeting customer needs" data-it="Attenzione alle esigenze del cliente">Atención a las necesidades del cliente</li>
+              <li data-en="Customer service" data-it="Servizio clienti">Atención al cliente</li>
+              <li data-en="Booking services" data-it="Prenotazione di servizi">Reserva de servicios</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry reveal">
+          <span class="tag entry__date" data-en="June 2022 – September 2022" data-it="Giugno 2022 – Settembre 2022">Junio 2022 – Septiembre 2022</span>
+          <div class="entry__body">
+            <h3 class="entry__title">Bartender</h3>
+            <p class="entry__org">CBbC Group</p>
+            <ul class="list">
+              <li data-en="Service preparation" data-it="Preparazione del servizio">Preparación del servicio</li>
+              <li data-en="Serving customers" data-it="Assistenza ai clienti">Atención a clientes</li>
+              <li data-en="Preparing drinks and products" data-it="Preparazione di bevande e prodotti">Elaboración de productos</li>
+              <li data-en="Stock management" data-it="Gestione del magazzino">Gestión de productos en almacén</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 04 · FORMACIÓN ACADÉMICA                              -->
+    <!-- ===================================================== -->
+    <section class="section" id="formacion">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">04</span>
+        <h2 class="section__title" data-en="Education" data-it="Formazione">Formación</h2>
+        <span class="section__ghost" aria-hidden="true">04</span>
+      </header>
+
+      <div class="timeline">
+        <article class="entry reveal">
+          <span class="tag entry__date" data-en="September 2025 – Present" data-it="Settembre 2025 – Oggi">Septiembre 2025 – Actualidad</span>
+          <div class="entry__body">
+            <h3 class="entry__title" data-en="Higher Vocational Diploma in Network Computer Systems Administration (ASIR)" data-it="Diploma di Tecnico Superiore in Amministrazione di Sistemi Informatici in Rete (ASIR)">Grado Superior en Administración de Sistemas Informáticos en Red</h3>
+            <p class="entry__org">Digitech</p>
+          </div>
+        </article>
+
+        <article class="entry reveal">
+          <span class="tag entry__date" data-en="September 2020 – June 2022" data-it="Settembre 2020 – Giugno 2022">Septiembre 2020 – Junio 2022</span>
+          <div class="entry__body">
+            <h3 class="entry__title" data-en="Spanish Baccalaureate · Science track" data-it="Maturità spagnola (Bachillerato) · Indirizzo scientifico">Bachillerato Científico</h3>
+            <p class="entry__org">IES SaSerra</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 05 · CURSOS Y ACREDITACIONES                          -->
+    <!-- ===================================================== -->
+    <section class="section" id="cursos">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">05</span>
+        <h2 class="section__title" data-en="Courses &amp; certifications" data-it="Corsi e certificazioni">Cursos y acreditaciones</h2>
+        <span class="section__ghost" aria-hidden="true">05</span>
+      </header>
+
+      <p class="courses__hint reveal"><span class="hint--hover" data-en="Hover over a card to flip it" data-it="Passa il mouse su una carta per girarla">Pasa el ratón por una tarjeta para darle la vuelta</span><span class="hint--touch" data-en="Tap a card to flip it" data-it="Tocca una carta per girarla">Toca una tarjeta para darle la vuelta</span></p>
+
+      <div class="courses">
+        <article class="flip reveal flip--featured" tabindex="0" aria-label="ASTI Robotics Challenge: logro. Pulsa Enter para girar" data-en-aria-label="ASTI Robotics Challenge: achievement. Press Enter to flip" data-it-aria-label="ASTI Robotics Challenge: risultato. Premi Invio per girare">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">ASTI Talent&amp;Tech Foundation</span>
+              <span class="flip__num" aria-hidden="true">01</span>
+              <h3 class="flip__title">ASTI Robotics Challenge</h3>
+              <p class="flip__count" data-en="&lt;b&gt;Finalist&lt;/b&gt; in a robotics competition" data-it="&lt;b&gt;Finalista&lt;/b&gt; in una gara di robotica"><b>Finalista</b> en competición de robótica</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            <span class="stamp" aria-hidden="true" data-en="Finalist" data-it="Finalista">Finalista</span>
             </div>
-            </section>
-            <hr>
-            <section class="caja" id="luna">
-            <h2>La Luna</h2>
-            <h3>Nuestro satélite natural y la plataforma Artemis</h3>
-            <p>La Luna es el único satélite natural de la Tierra y el único cuerpo celeste que ha pisado el ser humano. Con el programa Artemis, la NASA quiere volver a llevar astronautas a su superficie y preparar una presencia humana estable.</p>
-            <h4>Puntos clave de exploración:</h4>
-            <p>El polo sur lunar es la zona de mayor interés, porque en sus cráteres sombreados podría haber hielo de agua que serviría para obtener agua potable, oxígeno y combustible.</p>
-            </section>
-            <hr>
-            <section class="caja" id="marte">
-            <h2>Marte</h2>
-            <h3>El Planeta Rojo y la búsqueda de vida pasada</h3>
-            <p>Marte es el planeta más estudiado después de la Tierra. Su superficie conserva restos de antiguos ríos y lagos, lo que indica que hace miles de millones de años tuvo agua líquida.</p>
-            <h4>Misiones robóticas activas:</h4>
-            <p>Los rovers Curiosity y Perseverance recorren la superficie analizando rocas y suelo. Perseverance, además, recoge muestras que podrían traerse a la Tierra en futuras misiones.</p>
-            </section>
-            <hr>
-            <section class="caja" id="estaciones">
-            <h2>Estaciones Espaciales</h2>
-            <h3>Laboratorios orbitales de microgravedad</h3>
-            <p>Las estaciones espaciales son laboratorios habitados que orbitan la Tierra. La Estación Espacial Internacional (EEI) lleva más de dos décadas ocupada sin interrupción por tripulaciones de distintos países.</p>
-            <h4>Investigación en órbita baja (LEO):</h4>
-            <p>En microgravedad se estudian los efectos del espacio en el cuerpo humano, nuevos materiales y el crecimiento de plantas. Todo ello es necesario para preparar viajes de larga duración.</p>
-            </section>
-            <hr>
-            <section class="caja" id="telescopios">
-            <h2>Telescopios Espaciales</h2>
-            <h3>Observatorios en el vacío del espacio</h3>
-            <p>Telescopios como el Hubble o el James Webb observan el universo desde fuera de la atmósfera y han captado algunas de las imágenes más lejanas y detalladas del cosmos.</p>
-            <h4>Ventaja astronómica:</h4>
-            <p>Fuera de la atmósfera no hay turbulencias ni contaminación lumínica, y se pueden captar longitudes de onda, como el infrarrojo, que el aire bloquea casi por completo.</p>
-            </section>
-            <hr>
-            <div class="dos-columnas caja">
-            <div>
-                <div class="subcaja">
-                <h3>Planetas del Sistema Solar (Secuencial)</h3>
-                <ol>
-                    <li>Mercurio</li>
-                    <li>Venus</li>
-                    <li>Tierra</li>
-                    <li>Marte</li>
-                    <li>Júpiter</li>
-                    <li>Saturno</li>
-                    <li>Urano</li>
-                    <li>Neptuno</li>
-                </ol>
-                </div>
-                <div class="subcaja">
-                <h3>Misiones Espaciales Históricas</h3>
-                <ul>
-                    <li>Apolo 11 (Alunizaje exitoso)</li>
-                    <li>Voyager 1 (Espacio interestelar)</li>
-                    <li><del>Sputnik 1 (Misión en activo)</del> <span>(Finalizada/Inactiva)</span></li>
-                    <li>Telescopio Espacial Hubble</li>
-                    <li>Artemisa I (Prueba lunar no tripulada)</li>
-                </ul>
-                </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">ASTI Robotics Challenge</span>
+              <ul class="list">
+              <li data-en="Finalist 2026" data-it="Finalista 2026">Finalista 2026</li>
+              <li data-en="10th edition" data-it="10ª edizione">10.ª edición</li>
+              <li data-en="Robot with mecanum wheels, automatic mode and remote control" data-it="Robot con ruote mecanum, modalità automatica e controllo remoto">Robot con ruedas mecanum, modo automático y control remoto</li>
+              </ul>
             </div>
-            <div class="subcaja">
-                <h3>Ubicación Geográfica Espacial</h3>
-                <p>El Centro Espacial Kennedy de la NASA, en Cabo Cañaveral (Florida), es la base de lanzamiento de las misiones tripuladas estadounidenses, desde el programa Apolo hasta Artemis.</p>
-                <iframe
-                src="https://maps.google.com/maps?q=Kennedy%20Space%20Center&output=embed"
-                title="Mapa Centro Espacial Kennedy"
-                width="100%"
-                height="300"
-                style="border:0;"
-                allowfullscreen
-                loading="lazy">
-                </iframe>
+          </div>
+        </article>
+
+        <article class="flip reveal" tabindex="0" aria-label="Redes (CCNA): 3 cursos. Pulsa Enter para girar" data-en-aria-label="Networking (CCNA): 3 courses. Press Enter to flip" data-it-aria-label="Reti (CCNA): 3 corsi. Premi Invio per girare">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">02</span>
+              <h3 class="flip__title" data-en="Networking (CCNA)" data-it="Reti (CCNA)">Redes (CCNA)</h3>
+              <p class="flip__count" data-en="&lt;b&gt;3&lt;/b&gt; courses" data-it="&lt;b&gt;3&lt;/b&gt; corsi"><b>3</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
             </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel" data-en="Networking (CCNA)" data-it="Reti (CCNA)">Redes (CCNA)</span>
+              <ul class="list">
+              <li data-en="CCNA: Introduction to Networks" data-it="CCNA: Introduction to Networks">CCNA: Introducción a las redes</li>
+              <li data-en="CCNA: Switching, Routing and Wireless Essentials" data-it="CCNA: Switching, Routing and Wireless Essentials">CCNA: Fundamentos de conmutación, enrutamiento y redes inalámbricas</li>
+              <li data-en="CCNA: Enterprise Networking, Security and Automation" data-it="CCNA: Enterprise Networking, Security and Automation">CCNA: Redes Empresariales, Seguridad y Automatización</li>
+              </ul>
             </div>
-            <hr>
-            <section class="caja">
-            <h3>Registro Oficial de Tripulación</h3>
-            <table class="tabla-datos">
-                <thead>
-                <tr>
-                    <th>Nombre</th>
-                    <th>Apellido</th>
-                    <th>Base</th>
-                    <th>Especialidad</th>
-                    <th>Misión</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>Neil</td>
-                    <td>Armstrong</td>
-                    <td>Base Tranquilidad</td>
-                    <td>Comandante de Vuelo</td>
-                    <td><span class="insignia">Apolo 11</span></td>
-                </tr>
-                <tr>
-                    <td>Valentina</td>
-                    <td>Tereshkova</td>
-                    <td>Baikonur</td>
-                    <td>Piloto Cosmonauta</td>
-                    <td><span class="insignia">Vostok 6</span></td>
-                </tr>
-                <tr>
-                    <td>Chris</td>
-                    <td>Hadfield</td>
-                    <td>Houston / EEI</td>
-                    <td>Ingeniero de Sistemas</td>
-                    <td><span class="insignia">Expedición 35</span></td>
-                </tr>
-                </tbody>
-            </table>
-            </section>
-            <hr>
-            <section class="caja">
-            <h3>Formulario de Registro de Astronauta</h3>
-            <form action="#" method="get">
-                <label for="codigo-astronauta">Código de astronauta:</label>
-                <input type="text" id="codigo-astronauta" name="codigo_astronauta" placeholder="Ingresa tu código de astronauta" required class="campo-texto" />
-                <fieldset>
-                <legend>Selecciona el tipo de combustible de la nave:</legend>
-                <input type="radio" id="comb-ionizado" name="combustible" value="ionizado" checked>
-                <label for="comb-ionizado">Ionizado</label>
-                <input type="radio" id="comb-hidrogeno" name="combustible" value="hidrogeno">
-                <label for="comb-hidrogeno">Hidrógeno</label>
-                <input type="radio" id="comb-nuclear" name="combustible" value="nuclear">
-                <label for="comb-nuclear">Nuclear</label>
-                </fieldset>
-                <fieldset>
-                <legend>Selecciona el equipamiento adicional a bordo:</legend>
-                <input type="checkbox" id="equipo-casco" name="equipamiento[]" value="casco" checked>
-                <label for="equipo-casco">Casco</label>
-                <input type="checkbox" id="equipo-guantes" name="equipamiento[]" value="guantes">
-                <label for="equipo-guantes">Guantes</label>
-                <input type="checkbox" id="equipo-propulsor" name="equipamiento[]" value="propulsor" checked>
-                <label for="equipo-propulsor">Propulsor</label>
-                </fieldset>
-                <button type="submit" class="boton-enviar">ENVIAR DATOS DE LA MISIÓN</button>
-            </form>
-            </section>
-        </main>
-        <footer>
-            <small>© 2026 Misión Espacial. Todos los derechos reservados. Diseñado para fines educativos.</small>
-            <br>
-            <a href="https://www.esa.int" target="_blank" rel="noopener noreferrer" class="enlace-esa">Agencia Espacial Europea (ESA) - Información Complementaria</a>
-        </footer>
-        <script src="mision.js"></script>
-        </body>
-        </html>
-    </header>
+          </div>
+        </article>
+
+        <article class="flip reveal" tabindex="0" aria-label="Ciberseguridad: 3 cursos. Pulsa Enter para girar" data-en-aria-label="Cybersecurity: 3 courses. Press Enter to flip" data-it-aria-label="Cybersicurezza: 3 corsi. Premi Invio per girare">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">03</span>
+              <h3 class="flip__title" data-en="Cybersecurity" data-it="Cybersicurezza">Ciberseguridad</h3>
+              <p class="flip__count" data-en="&lt;b&gt;3&lt;/b&gt; courses" data-it="&lt;b&gt;3&lt;/b&gt; corsi"><b>3</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel" data-en="Cybersecurity" data-it="Cybersicurezza">Ciberseguridad</span>
+              <ul class="list">
+              <li data-en="Introduction to Cybersecurity" data-it="Introduction to Cybersecurity">Introducción a Ciberseguridad</li>
+              <li data-en="Cybersecurity Essentials" data-it="Cybersecurity Essentials">Fundamentos de Ciberseguridad</li>
+              <li data-en="Ethical Hacker" data-it="Ethical Hacker">Hacker ético</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip reveal" tabindex="0" aria-label="Programación y desarrollo web: 6 cursos. Pulsa Enter para girar" data-en-aria-label="Programming and web development: 6 courses. Press Enter to flip" data-it-aria-label="Programmazione e sviluppo web: 6 corsi. Premi Invio per girare">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">04</span>
+              <h3 class="flip__title" data-en="Programming &amp; web development" data-it="Programmazione e sviluppo web">Programación y desarrollo web</h3>
+              <p class="flip__count" data-en="&lt;b&gt;6&lt;/b&gt; courses" data-it="&lt;b&gt;6&lt;/b&gt; corsi"><b>6</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel" data-en="Programming &amp; web development" data-it="Programmazione e sviluppo web">Programación y desarrollo web</span>
+              <ul class="list">
+              <li data-en="Python Essentials 1" data-it="Python Essentials 1">Fundamentos de Python 1</li>
+              <li data-en="Python Essentials 2" data-it="Python Essentials 2">Fundamentos de Python 2</li>
+              <li>JavaScript Essentials 1</li>
+              <li>JavaScript Essentials 2</li>
+              <li>HTML Essentials</li>
+              <li>CSS Essentials</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip reveal" tabindex="0" aria-label="Inteligencia artificial y datos: 4 cursos. Pulsa Enter para girar" data-en-aria-label="Artificial intelligence and data: 4 courses. Press Enter to flip" data-it-aria-label="Intelligenza artificiale e dati: 4 corsi. Premi Invio per girare">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">05</span>
+              <h3 class="flip__title" data-en="AI &amp; data" data-it="IA e dati">Inteligencia artificial y datos</h3>
+              <p class="flip__count" data-en="&lt;b&gt;4&lt;/b&gt; courses" data-it="&lt;b&gt;4&lt;/b&gt; corsi"><b>4</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel" data-en="AI &amp; data" data-it="IA e dati">Inteligencia artificial y datos</span>
+              <ul class="list">
+              <li data-en="Introduction to Modern AI" data-it="Introduction to Modern AI">Introducción a la IA moderna</li>
+              <li data-en="AI Fundamentals: Foundations for understanding AI" data-it="Fondamenti di IA: basi per comprendere l&#x27;IA">Fundamentos de IA: Bases para comprender la IA</li>
+              <li data-en="AI Fundamentals: Language and Vision in AI" data-it="Fondamenti di IA: linguaggio e visione nell&#x27;IA">Fundamentos de IA: Lenguajes y Visión en la IA</li>
+              <li data-en="Data Analytics Essentials" data-it="Data Analytics Essentials">Fundamentos de Análisis de Datos</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip reveal" tabindex="0" aria-label="Inglés técnico: 2 cursos. Pulsa Enter para girar" data-en-aria-label="Technical English: 2 courses. Press Enter to flip" data-it-aria-label="Inglese tecnico: 2 corsi. Premi Invio per girare">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">Cisco Networking Academy</span>
+              <span class="flip__num" aria-hidden="true">06</span>
+              <h3 class="flip__title" data-en="Technical English" data-it="Inglese tecnico">Inglés técnico</h3>
+              <p class="flip__count" data-en="&lt;b&gt;2&lt;/b&gt; courses" data-it="&lt;b&gt;2&lt;/b&gt; corsi"><b>2</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel" data-en="Technical English" data-it="Inglese tecnico">Inglés técnico</span>
+              <ul class="list">
+              <li>English for IT 1</li>
+              <li>English for IT 2</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="flip reveal" tabindex="0" aria-label="AWS Fundamentals: 2 cursos. Pulsa Enter para girar" data-en-aria-label="AWS Fundamentals: 2 courses. Press Enter to flip" data-it-aria-label="AWS Fundamentals: 2 corsi. Premi Invio per girare">
+          <div class="flip__inner">
+            <div class="flip__face flip__front">
+              <span class="tag tag--red card__label">AWS Skill Builder</span>
+              <span class="flip__num" aria-hidden="true">07</span>
+              <h3 class="flip__title">AWS Fundamentals</h3>
+              <p class="flip__count" data-en="&lt;b&gt;2&lt;/b&gt; courses" data-it="&lt;b&gt;2&lt;/b&gt; corsi"><b>2</b> cursos</p>
+              <span class="flip__turn" aria-hidden="true">↻</span>
+            </div>
+            <div class="flip__face flip__back">
+              <span class="flip__backlabel">AWS Fundamentals</span>
+              <ul class="list">
+              <li>Introduction to AWS Identity and Access Management (IAM)</li>
+              <li data-en="Introduction to Amazon Simple Storage Service (S3) (Spanish)" data-it="Introduction to Amazon Simple Storage Service (S3) (in spagnolo)">Introduction to Amazon Simple Storage Service (S3) (Español de España)</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 06 · PROYECTOS                                        -->
+    <!-- ===================================================== -->
+    <section class="section" id="portfolio">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">06</span>
+        <h2 class="section__title" data-en="Featured projects" data-it="Progetti in evidenza">Proyectos destacados</h2>
+        <span class="section__ghost" aria-hidden="true">06</span>
+      </header>
+
+      <div class="projects">
+
+        <article class="project reveal">
+          <div class="project__img">
+            <img src="img/proyecto-asti.jpg" alt="Robot del equipo en el ASTI Robotics Challenge 2026" data-en-alt="Our team's robot at the ASTI Robotics Challenge 2026" data-it-alt="Il robot della nostra squadra all&#x27;ASTI Robotics Challenge 2026" loading="lazy">
+            <span class="project__num">01</span>
+          </div>
+          <div class="project__info">
+            <span class="tag tag--red" data-en="Finalist 2026" data-it="Finalista 2026">Finalista 2026</span>
+            <h3 class="project__title">ASTI Robotics Challenge 2026</h3>
+            <p data-en="Finalists in the 10th ASTI Robotics Challenge with a mecanum-wheel robot designed, programmed and tested by our team: automatic mode for 8 challenges (line follower, sumo, skittles...) and remote control with an Xbox controller over WiFi." data-it="Finalisti della 10ª edizione dell&#x27;ASTI Robotics Challenge con un robot a ruote mecanum progettato, programmato e testato dalla nostra squadra: modalità automatica per 8 prove (inseguitore di linea, sumo, birilli...) e controllo remoto con un controller Xbox via WiFi.">Finalistas de la 10.ª edición del ASTI Robotics Challenge con un robot de ruedas mecanum diseñado, programado y probado por nuestro equipo: modo automático para 8 pruebas (siguelíneas, sumo, tirabolos...) y control remoto con mando de Xbox por WiFi.</p>
+            <ul class="list">
+              <li data-en="Team work design and organisation" data-it="Progettazione e organizzazione del lavoro di squadra">Diseño y organización del trabajo del equipo</li>
+              <li data-en="Project presentation and pseudocode of the program" data-it="Presentazione del progetto e pseudocodice della programmazione">Presentación del proyecto y pseudocódigo de la programación</li>
+              <li data-en="Research of materials and budgeting" data-it="Ricerca dei materiali e preparazione del preventivo">Investigación de materiales y elaboración del presupuesto</li>
+              <li data-en="Project funding model" data-it="Modello di finanziamento del progetto">Modelo de financiación del proyecto</li>
+            </ul>
+            <ul class="chips chips--static chips--small">
+              <li class="chip">Arduino</li>
+              <li class="chip">Python</li>
+              <li class="chip">WiFi</li>
+              <li class="chip">UDP</li>
+              <li class="chip" data-en="Electronics" data-it="Elettronica">Electrónica</li>
+              <li class="chip" data-en="Robotics" data-it="Robotica">Robótica</li>
+              <li class="chip" data-en="Competition" data-it="Competizione">Competición</li>
+              <li class="chip" data-en="Finalist" data-it="Finalista">Finalista</li>
+            </ul>
+            <div class="project__links">
+              <a class="link" href="https://github.com/mroblinb/ASTI-Robotic-Challenge-2026" target="_blank" rel="noopener" data-en="View on GitHub →" data-it="Vedi su GitHub →">Ver en GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__img">
+            <img src="img/proyecto-twojeys.jpg" alt="Página de inicio de la web no oficial de TwoJeys" data-en-alt="Home page of the unofficial TwoJeys website" data-it-alt="Home page del sito non ufficiale di TwoJeys" loading="lazy">
+            <span class="project__num">02</span>
+          </div>
+          <div class="project__info">
+            <span class="tag tag--red" data-en="Markup Languages" data-it="Linguaggi di markup">Lenguajes de Marcas</span>
+            <h3 class="project__title" data-en="TwoJeys · Unofficial website" data-it="TwoJeys · Sito non ufficiale">TwoJeys · Web no oficial</h3>
+            <p data-en="Recreation of the TwoJeys brand online shop, hand-built with HTML, CSS and JavaScript as the final project of the module: 44 pages with catalogue, collections, product pages and cart." data-it="Ricreazione del negozio online del marchio TwoJeys, fatta a mano con HTML, CSS e JavaScript come progetto finale del modulo: 44 pagine con catalogo, collezioni, schede prodotto e carrello.">Recreación de la tienda online de la marca TwoJeys, hecha a mano con HTML, CSS y JavaScript como trabajo final del módulo: 44 páginas con catálogo, colecciones, fichas de producto y carrito.</p>
+            <ul class="list">
+              <li data-en="CSS-only drop-down mega menu" data-it="Mega menu a tendina fatto solo con CSS">Mega menú desplegable hecho solo con CSS</li>
+              <li data-en="Cart with dynamic quantity and price" data-it="Carrello con quantità e prezzo dinamici">Carrito con cantidad y precio dinámicos</li>
+              <li data-en="Contact form with JavaScript validation" data-it="Modulo di contatto con validazione in JavaScript">Formulario de contacto con validación en JavaScript</li>
+              <li data-en="Video intro, cookie notice and product zoom" data-it="Intro video, avviso dei cookie e zoom del prodotto">Intro de vídeo, aviso de cookies y zoom de producto</li>
+            </ul>
+            <ul class="chips chips--static chips--small">
+              <li class="chip">HTML</li>
+              <li class="chip">CSS</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip" data-en="Web design" data-it="Web design">Diseño web</li>
+              <li class="chip">E-commerce</li>
+              <li class="chip">GitHub Pages</li>
+            </ul>
+            <div class="project__links">
+              <a class="link" href="https://mroblinb.github.io/twojeys-web/" target="_blank" rel="noopener" data-en="View site →" data-it="Vedi sito →">Ver web →</a>
+              <a class="link" href="https://github.com/mroblinb/twojeys-web" target="_blank" rel="noopener" data-en="View on GitHub →" data-it="Vedi su GitHub →">Ver en GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__img">
+            <img src="img/proyecto-hoteles.jpg" alt="Página de inicio del buscador de hoteles HotelBooking" data-en-alt="Home page of the HotelBooking hotel search engine" data-it-alt="Home page del motore di ricerca di hotel HotelBooking" loading="lazy">
+            <span class="project__num">03</span>
+          </div>
+          <div class="project__info">
+            <span class="tag tag--red" data-en="Databases" data-it="Database">Bases de Datos</span>
+            <h3 class="project__title">HotelBooking</h3>
+            <p data-en="Hotel search and booking system: a web app to search hotels by city and dates, check availability and book, connected to MySQL through a Flask API and deployed with Docker Compose in 4 containers." data-it="Motore di ricerca e sistema di prenotazione di hotel: un&#x27;applicazione web per cercare hotel per città e date, consultarne la disponibilità e prenotare, collegata a MySQL tramite un&#x27;API in Flask e distribuita con Docker Compose in 4 container.">Buscador y sistema de reservas de hoteles: aplicación web para buscar hoteles por ciudad y fechas, consultar su disponibilidad y reservar, conectada a MySQL a través de una API en Flask y desplegada con Docker Compose en 4 contenedores.</p>
+            <ul class="list">
+              <li data-en="Stored procedure that checks availability and creates the booking" data-it="Stored procedure che verifica la disponibilità e crea la prenotazione">Procedimiento almacenado que comprueba la disponibilidad y crea la reserva</li>
+              <li data-en="Trigger that logs every booking in an audit table" data-it="Trigger che registra ogni prenotazione in una tabella di audit">Trigger que registra cada reserva en una tabla de auditoría</li>
+              <li data-en="REST API with validation and SQL injection protection" data-it="API REST con validazioni e protezione da SQL injection">API REST con validaciones y protección frente a inyección SQL</li>
+              <li data-en="Nginx as reverse proxy and phpMyAdmin for the database" data-it="Nginx come reverse proxy e phpMyAdmin per il database">Nginx como proxy inverso y phpMyAdmin para la base de datos</li>
+              <li data-en="Built with AI assistance (OpenCode)" data-it="Sviluppato con l&#x27;aiuto dell&#x27;IA (OpenCode)">Desarrollado con ayuda de IA (OpenCode)</li>
+            </ul>
+            <ul class="chips chips--static chips--small">
+              <li class="chip">Docker</li>
+              <li class="chip">MySQL</li>
+              <li class="chip">Python</li>
+              <li class="chip">Flask</li>
+              <li class="chip">Nginx</li>
+              <li class="chip">SQL</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip" data-en="AI" data-it="IA">IA</li>
+            </ul>
+            <div class="project__links">
+              <a class="link" href="https://github.com/mroblinb/buscador-hoteles" target="_blank" rel="noopener" data-en="View on GitHub →" data-it="Vedi su GitHub →">Ver en GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__img">
+            <img src="img/proyecto-infopc.jpg" alt="Panel de Phantom Monitor en modo demo" data-en-alt="Phantom Monitor dashboard in demo mode" data-it-alt="Pannello di Phantom Monitor in modalità demo" loading="lazy">
+            <span class="project__num">04</span>
+          </div>
+          <div class="project__info">
+            <span class="tag tag--red" data-en="System monitor" data-it="Monitor di sistema">Monitor del sistema</span>
+            <h3 class="project__title">Phantom Monitor · InfoPC</h3>
+            <p data-en="Real-time PC performance monitor in Persona 5 style: CPU per core, RAM, GPU, network, disks, processes and battery. The site is published on GitHub Pages and reads the data from a Python agent running on the computer itself." data-it="Monitor delle prestazioni del PC in tempo reale in stile Persona 5: CPU per core, RAM, GPU, rete, dischi, processi e batteria. Il sito è pubblicato su GitHub Pages e legge i dati da un agente Python che gira sul computer stesso.">Monitor de rendimiento del PC en tiempo real con estilo Persona 5: CPU por núcleo, RAM, GPU, red, discos, procesos y batería. La web está publicada en GitHub Pages y lee los datos de un agente en Python que se ejecuta en el propio equipo.</p>
+            <ul class="list">
+              <li data-en="Local Python agent with psutil that serves the metrics as JSON" data-it="Agente locale in Python con psutil che fornisce le metriche in JSON">Agente local en Python con psutil que sirve las métricas en JSON</li>
+              <li data-en="Three modes: agent, browser (nothing to install) and demo" data-it="Tre modalità: agente, browser (senza installare nulla) e demo">Tres modos: agente, navegador (sin instalar nada) y demo</li>
+              <li data-en="Privacy: listens only on 127.0.0.1 and only answers the official site (CORS)" data-it="Privacy: ascolta solo su 127.0.0.1 e risponde solo al sito ufficiale (CORS)">Privacidad: solo escucha en 127.0.0.1 y solo responde a la web oficial (CORS)</li>
+              <li data-en="GPU usage on Windows through PowerShell performance counters" data-it="Uso della GPU su Windows tramite i contatori di prestazioni di PowerShell">Uso de GPU en Windows con contadores de rendimiento de PowerShell</li>
+              <li data-en="Built with AI assistance (Claude Code)" data-it="Sviluppato con l&#x27;aiuto dell&#x27;IA (Claude Code)">Desarrollado con ayuda de IA (Claude Code)</li>
+            </ul>
+            <ul class="chips chips--static chips--small">
+              <li class="chip">Python</li>
+              <li class="chip">psutil</li>
+              <li class="chip">JavaScript</li>
+              <li class="chip">HTML</li>
+              <li class="chip">CSS</li>
+              <li class="chip">PowerShell</li>
+              <li class="chip">GitHub Pages</li>
+              <li class="chip" data-en="AI" data-it="IA">IA</li>
+            </ul>
+            <div class="project__links">
+              <a class="link" href="https://mroblinb.github.io/InfoPC/" target="_blank" rel="noopener" data-en="View site →" data-it="Vedi sito →">Ver web →</a>
+              <a class="link" href="https://github.com/mroblinb/InfoPC" target="_blank" rel="noopener" data-en="View on GitHub →" data-it="Vedi su GitHub →">Ver en GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 07 · TRABAJOS POR ASIGNATURA (datos en js/trabajos.js) -->
+    <!-- ===================================================== -->
+    <section class="section" id="asignaturas">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">07</span>
+        <h2 class="section__title" data-en="Coursework" data-it="Lavori per materia">Trabajos por asignatura</h2>
+        <span class="section__ghost" aria-hidden="true">07</span>
+      </header>
+
+      <p class="lab__intro reveal" data-en="Practicals, assignments and presentations from 2nd year of ASIR, grouped by subject. Open any of them to read it or flip through its slides without leaving the page." data-it="Esercitazioni, compiti e presentazioni del 2° anno di ASIR, raggruppati per materia. Aprine uno per leggerlo o sfogliarne le slide senza uscire dalla pagina.">Prácticas, tareas y presentaciones de 2.º de ASIR agrupadas por asignatura. Abre cualquiera para leerla o pasar sus diapositivas sin salir de la página.</p>
+
+      <div class="subjects reveal" id="subjTabs" role="tablist" aria-label="Asignaturas" data-en-aria-label="Subjects" data-it-aria-label="Materie"></div>
+      <div class="subj" id="subjPanel" role="tabpanel"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 08 · LABORATORIO DE REDES (Cisco Packet Tracer)       -->
+    <!-- ===================================================== -->
+    <section class="section" id="laboratorio">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">08</span>
+        <h2 class="section__title" data-en="Network lab" data-it="Laboratorio di reti">Laboratorio de redes</h2>
+        <span class="section__ghost" aria-hidden="true">08</span>
+      </header>
+
+      <p class="lab__intro reveal" data-en="Networks I have designed and configured in &lt;strong&gt;Cisco Packet Tracer&lt;/strong&gt; during the course: routing and switching (CCNA) and network security. The diagrams come from my own files: real device positions, cables and configuration." data-it="Reti che ho progettato e configurato in &lt;strong&gt;Cisco Packet Tracer&lt;/strong&gt; durante il corso: routing e switching (CCNA) e sicurezza di rete. Gli schemi provengono dai miei file: posizione reale di ogni dispositivo, cavi e configurazione.">Redes que he diseñado y configurado en <strong>Cisco Packet Tracer</strong> durante el ciclo: enrutamiento y conmutación (CCNA) y seguridad de red. Los esquemas salen de mis propios archivos: posición de cada equipo, cables y configuración reales.</p>
+
+      <!-- Visor: muestra el laboratorio elegido (se rellena desde js/labs.js) -->
+      <article class="netcase reveal" id="visor" aria-live="polite">
+        <div class="netcase__info">
+          <span class="tag tag--red" id="vTag"></span>
+          <h3 class="netcase__title" id="vTitle"></h3>
+          <p id="vDesc"></p>
+          <ul class="netcase__stats" id="vStats"></ul>
+          <ul class="list" id="vBullets"></ul>
+          <ul class="chips chips--static chips--small" id="vChips"></ul>
+        </div>
+
+        <div class="netcase__map">
+          <span class="tag netcase__maptag" data-en="Real topology · click a device" data-it="Topologia reale · clicca un dispositivo">Topología real · pincha un equipo</span>
+          <svg class="netmap" id="netmap" role="img" aria-label="Topología del laboratorio" data-en-aria-label="Lab topology" data-it-aria-label="Topologia del laboratorio"></svg>
+          <div class="ping" id="ping">
+            <button class="ping__toggle" id="pingToggle" type="button" aria-pressed="false" aria-controls="pingCtrl">
+              <span class="ping__icon" aria-hidden="true">✉</span><span id="pingToggleText">Simular un ping</span>
+            </button>
+            <div class="ping__ctrl" id="pingCtrl" hidden>
+              <label><span data-en="Source" data-it="Origine">Origen</span><select id="pingFrom"></select></label>
+              <span class="ping__arrow" aria-hidden="true">→</span>
+              <label><span data-en="Destination" data-it="Destinazione">Destino</span><select id="pingTo"></select></label>
+              <button class="ping__go" id="pingGo" type="button" data-en="Send" data-it="Invia">Enviar</button>
+            </div>
+          </div>
+          <ul class="legend" id="legend" aria-label="Leyenda" data-en-aria-label="Legend" data-it-aria-label="Legenda"></ul>
+          <div class="readout" id="readout"></div>
+        </div>
+        <div class="netcase__wipe" aria-hidden="true"></div>
+      </article>
+
+      <!-- Selector de laboratorios -->
+      <div class="labs__bar reveal">
+        <h3 class="labs__title" data-en="Choose a lab" data-it="Scegli un laboratorio">Elige un laboratorio</h3>
+        <div class="labs__filter" role="group" aria-label="Filtrar laboratorios" data-en-aria-label="Filter labs" data-it-aria-label="Filtra i laboratori">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true"><span data-en="All" data-it="Tutti">Todos</span> <small id="cAll"></small></button>
+          <button class="filter" type="button" data-filter="ccna" aria-pressed="false">CCNA <small id="cCcna"></small></button>
+          <button class="filter" type="button" data-filter="ciber" aria-pressed="false"><span data-en="Cybersecurity" data-it="Cybersicurezza">Ciberseguridad</span> <small id="cCiber"></small></button>
+        </div>
+      </div>
+
+      <div class="labs" id="labs"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 08 · IDIOMAS                                          -->
+    <!-- ===================================================== -->
+    <section class="section" id="idiomas">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">09</span>
+        <h2 class="section__title" data-en="Languages" data-it="Lingue">Idiomas</h2>
+        <span class="section__ghost" aria-hidden="true">09</span>
+      </header>
+
+      <div class="languages">
+        <div class="lang reveal" style="--w:100%">
+          <h3 class="lang__name" data-en="Spanish" data-it="Spagnolo">Castellano</h3>
+          <span class="tag lang__level" data-en="Native" data-it="Madrelingua">Nativo</span>
+          <div class="lang__bar"><i></i></div>
+        </div>
+        <div class="lang reveal" style="--w:100%">
+          <h3 class="lang__name" data-en="Italian" data-it="Italiano">Italiano</h3>
+          <span class="tag lang__level" data-en="Native" data-it="Madrelingua">Nativo</span>
+          <div class="lang__bar"><i></i></div>
+        </div>
+        <div class="lang reveal" style="--w:85%">
+          <h3 class="lang__name" data-en="Catalan" data-it="Catalano">Catalán</h3>
+          <span class="tag lang__level">C1</span>
+          <div class="lang__bar"><i></i></div>
+        </div>
+        <div class="lang reveal" style="--w:65%">
+          <h3 class="lang__name" data-en="English" data-it="Inglese">Inglés</h3>
+          <span class="tag lang__level">B2</span>
+          <div class="lang__bar"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 09 · CONTACTO (tarjeta de presentación)               -->
+    <!-- ===================================================== -->
+    <section class="section section--contact" id="contacto">
+      <header class="section__head reveal">
+        <span class="tag tag--red section__num">10</span>
+        <h2 class="section__title" data-en="Contact" data-it="Contatti">Contacto</h2>
+        <span class="section__ghost" aria-hidden="true">10</span>
+      </header>
+
+      <div class="contact">
+        <div class="card-call-wrap reveal">
+        <!-- Estrella hermana pequeña (js/estrellas.js) -->
+        <span class="buddy buddy--pequena" data-buddy="pequena" title="La hermana pequeña" data-en-title="The little sister" data-it-title="La sorella minore"></span>
+        <div class="card-call">
+          <span class="tag card-call__label" data-en="Business card" data-it="Biglietto da visita">Tarjeta de presentación</span>
+          <p class="card-call__intro" data-en="Let's talk" data-it="Parliamone?">¿Hablamos?</p>
+          <a class="card-call__mail" href="mailto:marcoroblinbianchi@gmail.com">marcoroblinbianchi@gmail.com</a>
+          <ul class="card-call__list">
+            <li><span data-en="Phone" data-it="Telefono">Teléfono</span><a href="tel:+34695802295">695 802 295</a></li>
+            <li><span data-en="Address" data-it="Indirizzo">Dirección</span><p>Madrid, 28007</p></li>
+          </ul>
+          <span class="card-call__sign">— Marco Roblin Bianchi</span>
+        </div>
+        </div>
+
+        <div class="socials reveal">
+          <span class="tag tag--red" data-en="Links" data-it="Link">Enlaces</span>
+          <a class="social" href="https://www.linkedin.com/in/marco-roblin-bianchi/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+          <a class="social" href="https://github.com/mroblinb" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+          <a class="social" href="https://peppered-winter-ddd.notion.site/Marco-Roblin-Bianchi-Portfolio-40098716bb2e8279abde015f22424ef2?pvs=74" target="_blank" rel="noopener">Notion <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Marco Roblin Bianchi</p>
+    <a href="#inicio" data-en="Back to top ↑" data-it="Torna su ↑">Volver arriba ↑</a>
+  </footer>
+
+  <!-- Menú flotante (aparece al salir de la portada) -->
+  <div class="fnav" id="fnav">
+    <nav class="fnav__menu" id="fnavMenu" aria-label="Ir a una sección" data-en-aria-label="Go to a section" data-it-aria-label="Vai a una sezione"></nav>
+    <button class="fnav__btn" id="fnavBtn" type="button" aria-expanded="false" aria-controls="fnavMenu" aria-label="Abrir menú de secciones">
+      <span class="fnav__num" id="fnavNum">00</span>
+      <span class="fnav__label" id="fnavLabel">Inicio</span>
+      <span class="fnav__icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Estrella hermana mediana: te acompaña por toda la web (js/estrellas.js) -->
+  <span class="buddy buddy--mediana" data-buddy="mediana" title="La hermana mediana" data-en-title="The middle sister" data-it-title="La sorella di mezzo"></span>
+
+  <!-- Botón de pausa flotante (visible al bajar de la portada) -->
+  <button class="pausefab" id="pauseFab" type="button" aria-haspopup="dialog" aria-controls="pause" aria-label="Abrir menú de pausa" data-en-aria-label="Open pause menu" data-it-aria-label="Apri il menu di pausa">
+    <span class="pausefab__bars" aria-hidden="true"><i></i><i></i></span><span class="pausefab__txt" data-en="Pause" data-it="Pausa">Pausa</span>
+  </button>
+
+  <!-- Menú de pausa estilo Persona 5 (se abre con Esc) -->
+  <div class="pause" id="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+    <div class="pause__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="pause__inner">
+      <header class="pause__head">
+        <h2 class="pause__title" id="pauseTitle" data-en="Pause" data-it="Pausa">Pausa</h2>
+        <p class="pause__where"><span data-en="You are in" data-it="Sei in">Estás en</span> <b id="pauseWhere">Inicio</b></p>
+      </header>
+
+      <nav class="pause__menu" id="pauseMenu" aria-label="Secciones" data-en-aria-label="Sections" data-it-aria-label="Sezioni"></nav>
+
+      <aside class="pause__side">
+        <div class="pause__card">
+          <span class="tag tag--red" data-en="Profile" data-it="Scheda">Ficha</span>
+          <strong>Marco Roblin Bianchi</strong>
+          <span data-en="ASIR student · Madrid" data-it="Studente di ASIR · Madrid">Estudiante de ASIR · Madrid</span>
+          <span data-en="Internship from March 2027" data-it="Tirocinio da marzo 2027">Prácticas desde marzo de 2027</span>
+        </div>
+        <div class="langsw langsw--pause" role="group" aria-label="Idioma · Language">
+          <button type="button" data-set-lang="es" aria-pressed="true" lang="es">Español</button>
+          <button type="button" data-set-lang="en" aria-pressed="false" lang="en">English</button>
+          <button type="button" data-set-lang="it" aria-pressed="false" lang="it">Italiano</button>
+        </div>
+        <div class="pause__actions">
+          <a class="pact" href="cv/CV-Marco-Roblin-Bianchi.pdf" download="CV-Marco-Roblin-Bianchi.pdf" data-en="Download CV (ES)" data-it="Scarica CV (ES)">Descargar CV</a>
+          <button class="pact" id="pauseCopy" type="button" data-mail="marcoroblinbianchi@gmail.com">Copiar correo</button>
+          <a class="pact" href="https://www.linkedin.com/in/marco-roblin-bianchi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="pact" href="https://github.com/mroblinb" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </aside>
+
+      <footer class="pause__keys">
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-en="Choose" data-it="Scegli">Elegir</span></span>
+        <span><kbd>Enter</kbd> <span data-en="Go" data-it="Vai">Ir</span></span>
+        <button class="pause__close" id="pauseClose" type="button"><kbd>Esc</kbd> <span data-en="Back" data-it="Indietro">Volver</span></button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- EASTER EGG: tarjeta de la estrella + BUSCAMINAS       -->
+  <!-- ===================================================== -->
+  <div class="egg" id="eggPrompt" role="dialog" aria-labelledby="eggTitle" hidden>
+    <span class="tag tag--red egg__tag" data-en="Secret found" data-it="Segreto trovato">Secreto encontrado</span>
+    <p class="egg__title" id="eggTitle" data-en="Up for a challenge?" data-it="Accetti la sfida?">¿Aceptas el reto?</p>
+    <p class="egg__text" data-en="You filled the star. A game of Minesweeper awaits." data-it="Hai riempito la stella. Ti aspetta un Campo minato.">Has llenado la estrella. Te espera un buscaminas.</p>
+    <div class="egg__btns">
+      <button class="egg__play" id="eggPlay" type="button" data-en="Play" data-it="Gioca">Jugar</button>
+      <button class="egg__later" id="eggLater" type="button" data-en="Not now" data-it="Non ora">Ahora no</button>
+    </div>
+  </div>
+
+  <div class="mines" id="mines" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="mines__bg" aria-hidden="true"><i></i><i></i></div>
+    <div class="mines__inner">
+      <header class="mines__head">
+        <h2 class="mines__title" id="mTitle" data-en="Minesweeper" data-it="Campo minato">Buscaminas</h2>
+        <button class="mines__back" id="mBack" type="button" data-en="← Back to the portfolio" data-it="← Torna al portfolio">← Volver al portfolio</button>
+      </header>
+
+      <div class="mines__bar">
+        <div class="mlevels" role="group" aria-label="Nivel" data-en-aria-label="Level" data-it-aria-label="Livello">
+          <button class="mlevel" type="button" data-level="beginner"><span data-en="Beginner" data-it="Principiante">Principiante</span> <small>8×8 · 10</small></button>
+          <button class="mlevel" type="button" data-level="intermediate"><span data-en="Intermediate" data-it="Intermedio">Intermedio</span> <small>16×16 · 40</small></button>
+          <button class="mlevel" type="button" data-level="expert"><span data-en="Expert" data-it="Esperto">Experto</span> <small>16×30 · 99</small></button>
+          <button class="mlevel" type="button" data-level="custom"><span data-en="Custom" data-it="Personalizzato">Personalizado</span></button>
+        </div>
+        <div class="mopts">
+          <button class="mopt" id="mFlagMode" type="button" aria-pressed="false" title="Al activarlo, tocar una casilla pone bandera" data-en-title="When on, tapping a square places a flag" data-it-title="Se attivo, toccare una casella mette una bandierina" data-en="🚩 Flag mode" data-it="🚩 Modalità bandierina">🚩 Modo bandera</button>
+          <button class="mopt" id="mQ" type="button" aria-pressed="true" title="Segundo clic derecho pone una interrogación" data-en-title="A second right click places a question mark" data-it-title="Un secondo clic destro mette un punto interrogativo" data-en="? Marks" data-it="? Segni">? Marcas</button>
+          <button class="mopt" id="mPauseBtn" type="button" aria-pressed="false" data-en="II Pause" data-it="II Pausa">II Pausa</button>
+        </div>
+      </div>
+
+      <form class="mcustom" id="mCustom" hidden>
+        <label><span data-en="Rows" data-it="Righe">Filas</span> <input id="mRows" type="number" min="5" max="24" inputmode="numeric"></label>
+        <label><span data-en="Columns" data-it="Colonne">Columnas</span> <input id="mCols" type="number" min="5" max="30" inputmode="numeric"></label>
+        <label><span data-en="Mines" data-it="Mine">Minas</span> <input id="mMines" type="number" min="1" max="711" inputmode="numeric"></label>
+        <button class="mopt" type="submit" data-en="Apply" data-it="Applica">Aplicar</button>
+      </form>
+
+      <div class="mscroll" id="mScroll">
+        <div class="mboard" id="mBoard">
+          <div class="mboard__top">
+            <output class="led" id="mCount" aria-label="Minas restantes" data-en-aria-label="Mines left" data-it-aria-label="Mine rimanenti">010</output>
+            <button class="mface" id="mFace" type="button" data-face="smile" aria-label="Nueva partida" data-en-aria-label="New game" data-it-aria-label="Nuova partita">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="15" class="f-skin"/>
+                <g class="f-eyes"><circle cx="15" cy="16" r="2"/><circle cx="25" cy="16" r="2"/></g>
+                <g class="f-dead"><path d="M12 13l5 5M17 13l-5 5M23 13l5 5M28 13l-5 5"/></g>
+                <g class="f-cool"><path d="M8 15h24"/><path d="M10 15h8v3a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3zM22 15h8v3a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z"/></g>
+                <path class="f-smile" d="M13 24q7 6 14 0"/>
+                <circle class="f-oh" cx="20" cy="26" r="3"/>
+                <path class="f-sad" d="M13 28q7-6 14 0"/>
+              </svg>
+            </button>
+            <output class="led" id="mTime" aria-label="Segundos" data-en-aria-label="Seconds" data-it-aria-label="Secondi">000</output>
+          </div>
+          <div class="mgrid" id="mGrid" role="grid" aria-label="Tablero" data-en-aria-label="Board" data-it-aria-label="Tavoliere"></div>
+          <div class="mboard__pause" aria-hidden="true" data-en="Paused" data-it="In pausa">Pausa</div>
+        </div>
+      </div>
+
+      <div class="mresult" id="mResult" hidden>
+        <p class="mresult__title" id="mResultTitle"></p>
+        <p class="mresult__text" id="mResultText"></p>
+        <div class="mresult__btns">
+          <button class="egg__play" id="mRetry" type="button" data-en="Try again" data-it="Riprova">Reintentar</button>
+          <button class="egg__later" id="mResultBack" type="button" data-en="Back to the portfolio" data-it="Torna al portfolio">Volver al portfolio</button>
+        </div>
+      </div>
+
+      <footer class="mines__help">
+        <p data-en="&lt;b&gt;Click&lt;/b&gt; reveals · &lt;b&gt;Right click&lt;/b&gt; or &lt;b&gt;long press&lt;/b&gt; places a flag · &lt;b&gt;Click a number&lt;/b&gt; with all its flags to open the squares around it · &lt;b&gt;F2&lt;/b&gt; new game · &lt;b&gt;P&lt;/b&gt; pause · The face restarts" data-it="&lt;b&gt;Clic&lt;/b&gt; scopre · &lt;b&gt;Clic destro&lt;/b&gt; o &lt;b&gt;pressione prolungata&lt;/b&gt; mette una bandierina · &lt;b&gt;Clic su un numero&lt;/b&gt; con tutte le sue bandierine apre le caselle intorno · &lt;b&gt;F2&lt;/b&gt; nuova partita · &lt;b&gt;P&lt;/b&gt; pausa · La faccina ricomincia"><b>Clic</b> descubre · <b>Clic derecho</b> o <b>mantener pulsado</b> pone bandera · <b>Clic en un número</b> con todas sus banderas abre las de alrededor · <b>F2</b> nueva partida · <b>P</b> pausa · La carita reinicia</p>
+        <p class="mines__best" id="mBest"></p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Visor de trabajos: presentaciones, documentos, webs y código -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vwTitle" hidden>
+    <div class="viewer__bg" data-close></div>
+    <div class="viewer__win">
+      <header class="viewer__bar">
+        <div class="viewer__head">
+          <span class="tag tag--red" id="vwSubject"></span>
+          <h3 class="viewer__title" id="vwTitle"></h3>
+        </div>
+        <button class="viewer__close" type="button" data-close aria-label="Cerrar" data-en-aria-label="Close" data-it-aria-label="Chiudi">✕</button>
+      </header>
+      <div class="viewer__stage" id="vwStage"></div>
+      <footer class="viewer__nav" id="vwNav">
+        <button class="viewer__btn" id="vwPrev" type="button" aria-label="Anterior" data-en-aria-label="Previous" data-it-aria-label="Precedente">◀</button>
+        <input class="viewer__range" id="vwRange" type="range" min="1" value="1" aria-label="Página" data-en-aria-label="Page" data-it-aria-label="Pagina">
+        <output class="viewer__count" id="vwCount">1 / 1</output>
+        <button class="viewer__btn" id="vwNext" type="button" aria-label="Siguiente" data-en-aria-label="Next" data-it-aria-label="Successiva">▶</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Cortinilla de transición entre secciones -->
+  <div class="wipe" id="wipe" aria-hidden="true"><i></i><i></i><div class="wipe__text" id="wipeText"></div></div>
+
+  <script src="js/i18n.js?v=22"></script>
+  <script src="js/labs.js?v=22"></script>
+  <script src="js/main.js?v=22"></script>
+  <script src="js/buscaminas.js?v=22"></script>
+  <script src="js/estrellas.js?v=22"></script>
+  <script src="js/trabajos.js?v=22"></script>
+  <script src="js/asignaturas.js?v=22"></script>
 </body>
 </html>
